@@ -2,12 +2,33 @@
   overflow: hidden;
 
   &__main-swiper {
+    @include media-breakpoint-down(xxl) {
+      height: 100%;
+    }
+
     .swiper-slide {
       .product-detail__image {
+        @include media-breakpoint-down(xxl) {
+          height: 100%;
+        }
+
+        @include media-breakpoint-down(lg) {
+          height: auto;
+        }
 
         .image-ratio {
           padding-top: 104%;
           width: 100%;
+
+          @include media-breakpoint-down(xxl) {
+            padding-top: 0;
+            height: 100%;
+          }
+
+          @include media-breakpoint-down(lg) {
+            padding-top: 112%;
+            height: auto;
+          }
         }
       }
     }
@@ -15,6 +36,14 @@
 
   &__swiper {
     position: relative;
+
+    @include media-breakpoint-down(xxl) {
+      height: 100%;
+    }
+
+    @include media-breakpoint-down(lg) {
+      height: auto;
+    }
 
     .swiper-button-next,
     .swiper-button-prev {
@@ -27,11 +56,19 @@
     }
 
     .swiper-button-next {
-      right: 78px;
+      right: 100px;
+
+      @include media-breakpoint-down(lg) {
+        right: 20px;
+      }
     }
 
     .swiper-button-prev {
       left: 100px;
+
+      @include media-breakpoint-down(lg) {
+        left: 20px;
+      }
     }
 
 
@@ -44,6 +81,16 @@
       left: 50%;
       transform: translateX(-50%);
 
+      @include media-breakpoint-down(lg) {
+        max-width: none;
+        position: relative;
+        bottom: auto;
+        left: 0;
+        transform: none;
+        padding: 24px 20px 0;
+
+      }
+
       .swiper-slide {
         width: 100%;
         max-width: 50px;
@@ -52,8 +99,24 @@
         cursor: pointer;
         border: 2px solid transparent;
 
+        @include media-breakpoint-down(lg) {
+          max-width: 110px;
+          max-height: 110px;
+          border: none;
+          opacity: .5;
+        }
+
+        @include media-breakpoint-down(md) {
+          max-width: 64px;
+          max-height: 64px;
+        }
+
         @include not-last {
           margin-right: 25px;
+
+          @include media-breakpoint-down(md) {
+            margin-right: 16px;
+          }
         }
 
         .thumb-img {
@@ -63,6 +126,10 @@
 
       .swiper-slide-thumb-active {
         border-color: $white;
+
+        @include media-breakpoint-down(lg) {
+          opacity: 1;
+        }
       }
     }
 
@@ -73,22 +140,59 @@
       z-index: 1;
       width: 100%;
       max-width: 170px;
+
+      @include media-breakpoint-down(xxl) {
+        top: 32px;
+        right: 30px;
+        max-width: 110px;
+      }
     }
   }
 
   &__content {
     width: 100%;
     max-width: 855px;
-    padding-left: 135px;
+    padding: 60px 20px 60px 135px;
+
+    @include desktop-lg {
+      padding-left: 40px;
+    }
+
+    @include media-breakpoint-down(lg) {
+      padding: 32px 20px 48px;
+    }
+
+    .product-title {
+
+      h1 {
+
+        @include desktop-lg {
+          font-size: 55px;
+        }
+      }
+    }
 
     .product-swatches {
       padding-top: 43px;
       display: flex;
       align-items: center;
 
+      @include media-breakpoint-down(lg) {
+        flex-direction: column;
+        padding-top: 0;
+      }
+
       .product-swatches__btns {
+        @include media-breakpoint-down(lg) {
+          margin-top: 16px;
+        }
+
         ul {
           display: flex;
+
+          @include media-breakpoint-down(lg) {
+            padding-left: 0;
+          }
 
           li {
             padding: 7px 20px;
@@ -97,6 +201,14 @@
 
             @include not-last {
               margin-right: 28px;
+
+              @include media-breakpoint-down(lg) {
+                margin-right: 8px;
+              }
+            }
+
+            @include media-breakpoint-down(lg) {
+              margin: 0 8px;
             }
 
             &:hover {
@@ -114,10 +226,51 @@
 
     .btn-wrapper {
       padding-top: 42px;
+
+      @include media-breakpoint-down(lg) {
+        padding-top: 32px;
+      }
+
+      .btn {
+        @include media-breakpoint-down(lg) {
+          width: 100%;
+        }
+
+      }
     }
 
     .content-block {
       padding-top: 93px;
+
+      @include desktop-lg {
+        padding-top: 42px;
+      }
+
+      @include media-breakpoint-down(lg) {
+        padding-top: 40px;
+        text-align: center;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    }
+  }
+
+  .product-meta__wrapper {
+    @include media-breakpoint-down(lg) {
+      padding: 64px 0 48px;
+    }
+  }
+
+  .breadcrumb-wrapper {
+    .breadcrumb {
+      .breadcrumb-item {
+        &+.breadcrumb-item {
+          &::before {
+            color: $charcoal;
+          }
+        }
+      }
     }
   }
 }
