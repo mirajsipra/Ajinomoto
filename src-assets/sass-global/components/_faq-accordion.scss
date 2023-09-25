@@ -65,17 +65,14 @@
 
             .faq-image-left {
                 position: absolute;
-                left: -245px;
-            }
-
-            .faq-image-right {
-                padding-top: 100px;
-                margin-right: -280px;
-
-                .image-ratio {
-                    padding-top: 78%;
-                }
+                left: -14%;
             }
         }
+    }
+
+    .faq-image-right {
+        display: flex;
+        justify-content: flex-end;
+        margin-right: -8%
     }
 }
