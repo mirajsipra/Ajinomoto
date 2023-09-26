@@ -1,8 +1,16 @@
 .customer-care {
     padding-top: 123px;
 
+    @include media-breakpoint-down(lg) {
+        padding: 56px 0;
+    }
+
     &__title-block {
         padding-bottom: 56px;
+
+        @include media-breakpoint-down(lg) {
+            padding-bottom: 16px;
+        }
     }
 
     &__info {
@@ -19,6 +27,10 @@
 
         .image-ratio {
             padding-top: 68%;
+        }
+
+        @include media-breakpoint-down(lg) {
+            display: none;
         }
     }
 }
