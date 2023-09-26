@@ -1,25 +1,67 @@
 .brand-detail {
-    padding: 205px 0 90px;
-    overflow: hidden;
+  position: relative;
+  padding: 205px 0;
+  overflow: hidden;
 
-    .left-image {
-        margin-left: -210px;
+  .left-image {
+    margin-left: -210px;
+  }
+
+  &__text-content {
+    width: 100%;
+    max-width: 590px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+
+    h6 {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.33;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      @extend .font-helvetica;
+      color: inherit;
     }
 
-    .content-block {
-        width: 100%;
-        max-width: 590px;
-
-        h6 {
-            padding-bottom: 28px;
-        }
-
-        p {
-            padding-top: 63px;
-        }
+    p {
+      margin-top: 63px;
     }
 
     .btn-wrapper {
-        margin-top: 58px;
+      margin-top: 58px;
     }
+  }
+
+  &__images {
+    pointer-events: none;
+
+    &--1 {
+      width: 100%;
+      max-width: 41%;
+      position: absolute;
+      top: 4%;
+      left: -11%;
+
+      img {
+        object-fit: contain;
+      }
+    }
+
+    &--2 {
+      width: 100%;
+      max-width: 29.83%;
+      position: absolute;
+      bottom: 10%;
+      right: 5%;
+
+      .image-ratio {
+        padding-top: 125%;
+
+        img {
+          object-fit: contain;
+        }
+      }
+    }
+  }
 }
