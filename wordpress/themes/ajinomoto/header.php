@@ -47,6 +47,7 @@
       </button>
       <div class="collapse navbar-collapse" id="siteNavigation">
         <div class="navbar-nav-wrapper w-100 d-flex align-items-lg-center justify-content-between">
+          
         <?php
           if (has_nav_menu('primary')) {
             echo wp_nav_menu(
@@ -58,11 +59,13 @@
               ]
             );
           }
+
+          if ($button = get_field('button_shop', 'option')){
+            echo ' <div class="btn-wrapper d-none d-lg-block"><a href="' . $button['url'] . '" class="btn btn-primary">' . $button['title'] . '</a></div>';
+          }
+
           ?>
          
-          <div class="btn-wrapper d-none d-lg-block">
-            <a href="#" class="btn btn-primary">Shop Now</a>
-          </div>
         </div>
       </div>
     </nav>

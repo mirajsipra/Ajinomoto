@@ -7,33 +7,8 @@ function ajinomoto_scripts() {
 
   // Styles
 
-  //wp_enqueue_style( 'ajinomoto-fonts', get_template_directory_uri() . '/assets/css/fonts.css', false, filemtime(get_template_directory() . '/assets/css/fonts.css') );
 
   wp_enqueue_style( 'ajinomoto-main-style', get_template_directory_uri() . '/assets/css/main.css', false, filemtime(get_template_directory() . '/assets/css/main.css') );
-
-  //wp_enqueue_style( 'aos', get_template_directory_uri() . '/assets/css/vendor/aos.css', false, filemtime(get_template_directory() . '/assets/css/vendor/aos.css') );
-
- // wp_enqueue_style( 'fontawesome', get_template_directory_uri() . '/assets/css/vendor/fontawesome.css', false, filemtime(get_template_directory() . '/assets/css/vendor/fontawesome.css') );
-  
- // wp_enqueue_style( 'hamburgers', get_template_directory_uri() . '/assets/css/vendor/hamburgers.css', false, filemtime(get_template_directory() . '/assets/css/vendor/hamburgers.css') );
-
-  // JavaScript
-
-  // Vanila JS
-
-  //wp_enqueue_script( 'lodash-throttle', get_template_directory_uri() . '/assets/js/vendor/lodash-throttle.js', array(), filemtime(get_template_directory() . '/assets/js/vendor/lodash-throttle.js'), true );
-
-  //wp_enqueue_script( 'aos', get_template_directory_uri() . '/assets/js/vendor/aos.js', array(), filemtime(get_template_directory() . '/assets/js/vendor/aos.js'), true );
-
-  // jQuery Based
-
-  //wp_enqueue_script( 'jquery-debouncedresize', get_template_directory_uri() . '/assets/js/vendor/jquery-debouncedresize.js', array('jquery'), filemtime(get_template_directory() . '/assets/js/vendor/jquery-debouncedresize.js'), true );
-
- // wp_enqueue_script( 'jquery-match-height', get_template_directory_uri() . '/assets/js/vendor/jquery-match-height.js', array('jquery'), filemtime(get_template_directory() . '/assets/js/vendor/jquery-match-height.js'), true );
-
-  //wp_enqueue_script( 'fitvids', get_template_directory_uri() . '/assets/js/vendor/fitvids.js', array('jquery'), filemtime(get_template_directory() . '/assets/js/vendor/fitvids.js'), true );
-
-  //wp_enqueue_script( 'ajinomoto-onload', get_template_directory_uri() . '/assets/js/onload.js', array('jquery'), filemtime(get_template_directory() . '/assets/js/onload.js'), true );
 
   wp_enqueue_script( 'ajinomoto-script', get_template_directory_uri() . '/assets/js/main.js', array('jquery'), filemtime(get_template_directory() . '/assets/js/main.js'), true );
 
@@ -85,13 +60,3 @@ function admin_style() {
   wp_enqueue_style( 'admin-acf-blocks', get_template_directory_uri() . '/assets/css/admin-acf-blocks.css', false, filemtime(get_template_directory() . '/assets/css/admin-acf-blocks.css') );
 }
 add_action('admin_enqueue_scripts', 'admin_style');
-
-// Disable default WordPress Block Styles if it allowed in the settings
-
-// function action_disable_block_styles() {
-// 	wp_dequeue_style( 'wp-block-library' );
-// }
-
-// if(get_field('default_wordpress_block_styles') == false) {
-//   //add_action( 'wp_enqueue_scripts', 'action_disable_block_styles' );
-// }
