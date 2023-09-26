@@ -123,19 +123,32 @@ var instaFeedSwiper = new Swiper(".insta-feed .swiper-init", {
 
 // Featured Product: pdp.html
 
-var swiper = new Swiper(".recommended-products .swiper-init", {
-  slidesPerView: 3.2,
+var recommendedProductSwiper = new Swiper(".recommended-products .swiper-init", {
+  slidesPerView: 2.2,
   spaceBetween: 15,
   //   loop: true,
   grabCursor: true,
+  breakpoints: {
+    992: {
+      slidesPerView: 2.5,
+    },
+    1400: {
+      slidesPerView: 3.2,
+    },
+  },
 });
 
 // Product Detail Gallery: pdp.html
 
 var productThumbNav = new Swiper(".product-detail .product-detail__thumbs-nav", {
-  slidesPerView: 6,
+  slidesPerView: 'auto',
   freeMode: true,
   watchSlidesProgress: true,
+  breakpoints: {
+    992: {
+      slidesPerView: 6,
+    },
+  },
 });
 
 var productMainSwiper = new Swiper(".product-detail .product-detail__main-swiper", {
@@ -170,7 +183,6 @@ var brandStory = new Swiper(".brandStory", {
   grabCursor: true,
 });
 
-
 //  Product Usage on Brand Page: product-usage.html
 var productUsage = new Swiper(".productUsage", {
   modules: [Navigation],
@@ -183,10 +195,14 @@ var productUsage = new Swiper(".productUsage", {
   },
 });
 
-
 //  Discover More: discover-more.html
 var discoverMore = new Swiper(".discover-more__swiper .discoverMore", {
   slidesPerView: 4,
   spaceBetween: 16,
+  grabCursor: true,
+});
+
+var featuredRecipeSwiper = new Swiper(".featured-recipes__swiper .swiper-init", {
+  slidesPerView: 'auto',
   grabCursor: true,
 });

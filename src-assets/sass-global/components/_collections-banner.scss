@@ -6,14 +6,43 @@
   min-height: calc(100vh - var(--header-height));
   position: relative;
   z-index: 2;
+  overflow-x: clip;
+
+  @include media-breakpoint-down(lg) {
+    background: none;
+    min-height: auto;
+  }
 
   .content-block {
     padding: 117px 0;
     width: 100%;
     max-width: 650px;
 
+    @include media-breakpoint-down(xl) {
+      max-width: 500px;
+    }
+
+    @include media-breakpoint-down(lg) {
+      max-width: 100%;
+      padding: 40px 0;
+    }
+
     h2 {
       margin-bottom: 30px;
+      color: $white;
+
+      @include media-breakpoint-down(lg) {
+        margin-bottom: 24px;
+        color: $black;
+      }
+    }
+
+    p {
+      color: $white;
+
+      @include media-breakpoint-down(lg) {
+        color: $black;
+      }
     }
   }
 
@@ -21,10 +50,21 @@
     position: absolute;
     width: 60.5%;
     top: -6.6%;
-    right: -16%;
+    right: -10%;
+
+    @include media-breakpoint-down(xl) {
+      position: absolute;
+      width: 90%;
+      top: -5%;
+      right: -32%;
+    }
 
     .image-ratio {
       padding-top: 71%;
+    }
+
+    @include media-breakpoint-down(lg) {
+      display: none;
     }
   }
 }

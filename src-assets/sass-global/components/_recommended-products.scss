@@ -1,11 +1,28 @@
 .recommended-products {
   padding: 92px 0 140px;
 
+  @include media-breakpoint-down(lg) {
+    padding: 64px 0;
+  }
+
+  .container {
+    &.absolute-center {
+      @include media-breakpoint-down(lg) {
+        position: static;
+        transform: none;
+      }
+    }
+  }
+
   .content-block {
     width: 100%;
     max-width: 355px;
     position: relative;
     z-index: 2;
+
+    @include media-breakpoint-down(lg) {
+      margin-bottom: 40px;
+    }
 
     .btn-wrapper {
       margin-top: 50px;
@@ -17,6 +34,10 @@
     max-width: 1365px;
     margin-left: auto;
     overflow: hidden;
+
+    @include media-breakpoint-down(lg) {
+      padding: 0 20px;
+    }
 
     .swiper {
       overflow: visible;
@@ -35,6 +56,10 @@
     border-radius: 15px;
     height: 100%;
 
+    @include media-breakpoint-down(md) {
+      padding: 23px 18px 32px;
+    }
+
     &--inner {
       display: flex;
       flex-direction: column;
@@ -43,6 +68,16 @@
 
     .image-wrapper {
       margin-bottom: 68px;
+
+      @include media-breakpoint-down(lg) {
+        margin-bottom: 18px;
+      }
+
+      @include media-breakpoint-down(md) {
+        width: 100%;
+        max-width: 94px;
+        margin: 0 auto 18px;
+      }
     }
 
     .product-meta {
@@ -50,6 +85,22 @@
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
+
+      h5 {
+        @include media-breakpoint-down(md) {
+          font-size: 14px;
+          font-weight: 500;
+        }
+      }
+
+      .btn-wrapper {
+        .btn {
+          @include media-breakpoint-down(md) {
+            font-size: 12px;
+            padding: 5px 14px;
+          }
+        }
+      }
     }
   }
 }

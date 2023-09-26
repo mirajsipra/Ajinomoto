@@ -164,6 +164,10 @@ img {
           content: '>';
           color: $red;
           font-size: 19px;
+
+          @include media-breakpoint-down(lg) {
+            font-size: 14px;
+          }
         }
       }
     }
