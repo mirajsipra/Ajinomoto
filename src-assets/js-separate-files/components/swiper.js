@@ -196,10 +196,18 @@ var productUsage = new Swiper(".productUsage", {
 });
 
 //  Discover More: discover-more.html
-var discoverMore = new Swiper(".discover-more__swiper .discoverMore", {
-  slidesPerView: 4,
+var discoverMoreSwiper = new Swiper(".discover-more-recipe__swiper .discover-more", {
+  slidesPerView: 2.2,
   spaceBetween: 16,
   grabCursor: true,
+  breakpoints: {
+    992: {
+      slidesPerView: 2.5,
+    },
+    1400: {
+      slidesPerView: 3.2,
+    },
+  },
 });
 
 var featuredRecipeSwiper = new Swiper(".featured-recipes__swiper .swiper-init", {

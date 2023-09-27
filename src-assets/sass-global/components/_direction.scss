@@ -1,9 +1,17 @@
 .direction {
     padding: 127px 0 102px;
 
+    @include media-breakpoint-down(lg) {
+        padding: 56px 0 64px;
+    }
+
     &__content {
         .content-block {
             padding-top: 55px;
+
+            @include media-breakpoint-down(lg) {
+                padding-top: 32px;
+            }
 
             ul {
                 padding-left: 0;
@@ -11,12 +19,19 @@
                 li {
                     @include not-last {
                         margin-bottom: 45px;
+
+                        @include media-breakpoint-down(lg) {
+                            margin-bottom: 30px;
+                        }
                     }
                 }
             }
         }
 
         .video-block {
+            @include media-breakpoint-down(lg) {
+                margin-top: 40px;
+            }
 
             .video-wrapper {
                 position: relative;
@@ -39,6 +54,13 @@
 
                     &--pause {
                         display: none;
+                    }
+
+                    svg {
+                        @include media-breakpoint-down(lg) {
+                            width: 80px;
+                            height: 80px;
+                        }
                     }
                 }
             }

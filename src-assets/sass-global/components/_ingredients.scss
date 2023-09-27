@@ -22,11 +22,21 @@
         position: relative;
         z-index: 2;
 
+        @include media-breakpoint-down(lg) {
+            padding: 56px 0;
+        }
+
         .ingredients-desp {
+            @include media-breakpoint-down(lg) {
+                padding-top: 32px;
+            }
+
             ul {
+                padding-left: 0;
+
                 li {
                     @include not-last {
-                        margin-bottom: 14px;
+                        margin-bottom: 12px;
                     }
                 }
             }
@@ -42,7 +52,24 @@
         padding: 94px 50px 65px;
         text-align: center;
 
+        @include media-breakpoint-down(xl) {
+            padding: 50px;
+        }
+
+        @include media-breakpoint-down(lg) {
+            margin-top: 40px;
+            padding: 48px 24px;
+            margin-left: 0;
+        }
+
         .image-wrapper {
+
+            @include media-breakpoint-down(lg) {
+                width: 100%;
+                max-width: 138px;
+                margin: 0 auto;
+            }
+
             .image-ratio {
                 padding-top: 145%;
             }
@@ -50,10 +77,32 @@
 
         .product-title {
             margin-top: 30px;
+
+            @include media-breakpoint-down(lg) {
+                margin-top: 16px;
+            }
+
+            h5 {
+                font-weight: 500;
+
+                @include media-breakpoint-down(lg) {
+                    font-weight: bold;
+                }
+            }
         }
 
         .btn-wrapper {
             margin-top: 30px;
+
+            @include media-breakpoint-down(lg) {
+                margin-top: 24px;
+            }
+
+            a {
+                @include media-breakpoint-down(lg) {
+                    padding: 8px 20px;
+                }
+            }
         }
     }
 }

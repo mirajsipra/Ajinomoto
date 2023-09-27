@@ -1,9 +1,17 @@
-.discover-more {
+.discover-more-recipe {
     padding: 125px 0 105px;
     overflow: hidden;
 
+    @include media-breakpoint-down(lg) {
+        padding: 56px 0;
+    }
+
     &__swiper {
         padding-top: 50px;
+
+        @include media-breakpoint-down(lg) {
+            padding-top: 40px;
+        }
 
         .swiper {
             overflow: visible;
@@ -21,6 +29,18 @@
 
                     .text-wrapper {
                         padding-top: 26px;
+
+                        h4 {
+                            @include media-breakpoint-down(lg) {
+                                font-size: 16px;
+                            }
+
+                            p {
+                                @include media-breakpoint-down(lg) {
+                                    font-size: 13px;
+                                }
+                            }
+                        }
                     }
                 }
             }
