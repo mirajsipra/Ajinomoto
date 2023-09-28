@@ -24,6 +24,18 @@ function register_acf_block_types() {
       'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
       'block_preview_img'  => 'block.jpg'
     ],
+    [
+      'name'               => 'product-collection',
+      'title'              => 'Product Collection',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'featured-products',
+      'title'              => 'Featured Products',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
     
   ];
 
