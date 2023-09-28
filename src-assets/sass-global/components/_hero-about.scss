@@ -18,6 +18,14 @@
       margin-bottom: 70px;
       color: inherit;
 
+      @include media-breakpoint-down(xxl){
+        margin-bottom: 42px;
+      }
+
+      @include media-breakpoint-down(lg){
+        margin-bottom: 32px;
+      }
+
       @include media-breakpoint-down(md){
         margin-bottom: 16px;
       }

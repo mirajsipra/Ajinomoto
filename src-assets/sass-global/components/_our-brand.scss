@@ -9,7 +9,11 @@
   }
 
   @include media-breakpoint-down(md) {
-    padding: 250px 0;
+    padding-bottom: 280px;
+  }
+
+  @include media-breakpoint-down(sm) {
+    padding: 230px 0 260px;
   }
 
   .container {
@@ -35,6 +39,10 @@
       @extend .font-helvetica;
       color: inherit;
 
+      @include media-breakpoint-down(xxl){
+        margin-bottom: 24px;
+      }
+
       @include media-breakpoint-down(md) {
         font-size: 13px;
         letter-spacing: 2px;
@@ -47,6 +55,10 @@
       margin-bottom: 57px;
       color: inherit;
 
+      @include media-breakpoint-down(xxl){
+        margin-bottom: 42px;
+      }
+
       @include media-breakpoint-down(md) {
         margin-bottom: 24px;
       }
@@ -56,12 +68,25 @@
   &__image {
     margin-top: 220px;
 
+    @include media-breakpoint-down(md) {
+      margin-top: 70px;
+    }
+
     .image-wrapper {
       width: 100%;
       max-width: 25.1%;
       transform: rotate(20deg);
       margin-left: auto;
       margin-right: -4%;
+
+      @include media-breakpoint-down(md) {
+        max-width: 45%;
+        margin-right: -7%;
+      }
+
+      @include media-breakpoint-down(md) {
+        max-width: 168px;
+      }
 
       .image-ratio {
         padding-top: 103%;
@@ -89,6 +114,15 @@
       opacity: 0.1;
       mix-blend-mode: multiply;
 
+      @include media-breakpoint-down(sm) {
+        width: 762px;
+        max-width: 762px;
+        bottom: -20px;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
       .image-ratio {
         padding-top: 74%;
       }
@@ -98,6 +132,14 @@
       max-width: 94%;
       bottom: 0;
       left: -36%;
+
+      @include media-breakpoint-down(xl) {
+        // max: 60px;
+      }
+
+      @include media-breakpoint-down(md) {
+        bottom: 60px;
+      }
 
       .image-ratio {
         padding-top: 87.8%;

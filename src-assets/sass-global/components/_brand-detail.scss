@@ -3,6 +3,14 @@
   padding: 205px 0;
   overflow: hidden;
 
+  @include media-breakpoint-down(xxl) {
+    padding: 150px 0;
+  }
+
+  @include media-breakpoint-down(md) {
+    padding: 64px 0;
+  }
+
   .left-image {
     margin-left: -210px;
   }
@@ -22,19 +30,42 @@
       margin-bottom: 28px;
       @extend .font-helvetica;
       color: inherit;
+
+      @include media-breakpoint-down(md) {
+        font-size: 13px;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+      }
     }
 
     p {
       margin-top: 63px;
+
+      @include media-breakpoint-down(lg) {
+        margin-top: 36px;
+      }
+
+      @include media-breakpoint-down(md) {
+        margin-top: 24px;
+      }
     }
 
     .btn-wrapper {
       margin-top: 58px;
+
+
+      @include media-breakpoint-down(md) {
+        margin-top: 32px;
+      }
     }
   }
 
   &__images {
     pointer-events: none;
+
+    @include media-breakpoint-down(md) {
+      margin-top: 40px;
+    }
 
     &--1 {
       width: 100%;
@@ -42,6 +73,14 @@
       position: absolute;
       top: 4%;
       left: -11%;
+
+      @include desktop-lg {
+        max-width: 34%;
+      }
+
+      @include media-breakpoint-down(lg) {
+        max-width: 25%;
+      }
 
       img {
         object-fit: contain;
@@ -54,6 +93,21 @@
       position: absolute;
       bottom: 10%;
       right: 5%;
+
+      @include desktop-lg {
+        max-width: 25%;
+      }
+
+      @include media-breakpoint-down(lg) {
+        max-width: 20%;
+      }
+
+      @include media-breakpoint-down(md) {
+        position: relative;
+        bottom: unset;
+        right: unset;
+        max-width: 100%;
+      }
 
       .image-ratio {
         padding-top: 125%;

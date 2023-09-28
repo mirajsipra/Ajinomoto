@@ -267,7 +267,9 @@
       .breadcrumb-item {
         &+.breadcrumb-item {
           &::before {
-            color: $charcoal;
+            @include media-breakpoint-down(lg){
+                color: $charcoal;
+            }
           }
         }
       }
