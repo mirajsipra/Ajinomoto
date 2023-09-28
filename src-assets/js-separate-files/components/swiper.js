@@ -178,9 +178,21 @@ var productUsageSwiper = new Swiper(".product-how-to-use .product-usage-swiper",
 
 //  Brand Story: brand-story.html
 var brandStory = new Swiper(".brandStory", {
-  slidesPerView: 4,
+  slidesPerView: 1.15,
   spaceBetween: 16,
   grabCursor: true,
+
+  breakpoints: {
+    768: {
+      slidesPerView: 2,
+    },
+    992: {
+      slidesPerView: 3,
+    },
+    1200: {
+      slidesPerView: 4,
+    },
+  },
 });
 
 //  Product Usage on Brand Page: product-usage.html
@@ -196,10 +208,18 @@ var productUsage = new Swiper(".productUsage", {
 });
 
 //  Discover More: discover-more.html
-var discoverMore = new Swiper(".discover-more__swiper .discoverMore", {
-  slidesPerView: 4,
+var discoverMoreSwiper = new Swiper(".discover-more-recipe__swiper .discover-more", {
+  slidesPerView: 2.2,
   spaceBetween: 16,
   grabCursor: true,
+  breakpoints: {
+    992: {
+      slidesPerView: 2.5,
+    },
+    1400: {
+      slidesPerView: 3.2,
+    },
+  },
 });
 
 var featuredRecipeSwiper = new Swiper(".featured-recipes__swiper .swiper-init", {

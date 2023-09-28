@@ -2,26 +2,87 @@
     overflow: hidden;
 
     &__image {
+
+        @include media-breakpoint-down(xxl) {
+            height: 100%;
+        }
+
         .image-ratio {
             padding-top: 102.2%;
+
+            @include media-breakpoint-down(xxl) {
+                padding-top: 0;
+                height: 100%;
+            }
+
+            @include media-breakpoint-down(lg) {
+                padding-top: 100%;
+            }
         }
     }
 
     &__inner {
         width: 100%;
         max-width: 720px;
-        margin-left: 135px;
+        padding: 60px 20px 60px 135px;
+
+        @include media-breakpoint-down(xxl) {
+            padding: 60px 110px 60px 80px;
+        }
+
+        @include media-breakpoint-down(xl) {
+            padding: 60px;
+        }
+
+        @include media-breakpoint-down(lg) {
+            padding: 64px 20px 56px;
+        }
+
+        .breadcrumb-wrapper {
+            padding-bottom: 16px;
+
+            a {
+                @include media-breakpoint-down(lg) {
+                    font-size: 13px;
+                }
+            }
+        }
+
+        &--title {
+            @include media-breakpoint-down(lg) {
+                width: 100%;
+                max-width: 248px;
+            }
+        }
 
         &--content {
             padding-top: 23px;
+
+            @include media-breakpoint-down(lg) {
+                padding-top: 16px;
+            }
         }
 
         &--btns {
             margin-top: 35px;
 
+            @include media-breakpoint-down(lg) {
+                margin-top: 24px;
+            }
+
             a {
+                @include media-breakpoint-down(lg) {
+                    padding: 8px 20px;
+                    font-size: 16px;
+                    line-height: 1.5;
+                }
+
                 @include not-last {
                     margin-right: 12px;
+
+                    @include media-breakpoint-down(lg) {
+                        margin-right: 8px;
+                    }
                 }
             }
         }
@@ -35,6 +96,19 @@
             align-items: center;
             height: 100%;
 
+            @include media-breakpoint-down(lg) {
+                margin-top: 24px;
+                justify-content: flex-start;
+            }
+
+            .title-block {
+                @include media-breakpoint-down(lg) {
+                    font-size: 13px;
+                    line-height: 2.1;
+                    max-width: fit-content;
+                }
+            }
+
             .social-icons {
                 ul {
                     display: flex;
@@ -42,6 +116,10 @@
                     li {
                         @include not-last {
                             margin-right: 27px;
+
+                            @include media-breakpoint-down(lg) {
+                                margin-right: 24px;
+                            }
                         }
                     }
                 }
@@ -51,6 +129,10 @@
         &--meta {
             padding-top: 90px;
 
+            @include media-breakpoint-down(lg) {
+                padding-top: 24px;
+            }
+
             ul {
                 padding-left: 0;
 
@@ -59,13 +141,30 @@
                     padding: 29px 0;
                     border-bottom: 1px solid #000;
 
+                    @include media-breakpoint-down(lg) {
+                        padding: 24px 0;
+                    }
+
                     p {
+                        @include media-breakpoint-down(lg) {
+                            font-size: 13px;
+                            line-height: 2.1;
+                        }
+
                         @include not-last {
                             margin-right: 33px;
+
+                            @include media-breakpoint-down(lg) {
+                                margin-right: 24px;
+                            }
                         }
                     }
                 }
             }
         }
+    }
+
+    .for-mobile {
+        padding: 0px 20px 66px;
     }
 }
