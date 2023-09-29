@@ -1,96 +1,114 @@
 .get-in-touch {
+  position: relative;
+  background-color: rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+
+  @include media-breakpoint-down(lg) {
+    margin-top: 0px;
+  }
+
+  &__inner{
     position: relative;
-    background-color: rgba(0, 0, 0, 0.9);
-    margin-top: -30px;
-    overflow: hidden;
+    z-index: 2;
+  }
+
+  &__pattern {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 30%;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+
+    @include media-breakpoint-down(xl) {
+      max-width: 30%;
+    }
 
     @include media-breakpoint-down(lg) {
-        margin-top: 0px;
+      max-width: 50%;
     }
 
-    &__pattern {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        width: 100%;
-        max-width: 30%;
-        mix-blend-mode: multiply;
-        pointer-events: none;
+    @include media-breakpoint-down(md) {
+      max-width: 66.1%;
+    }
+  }
 
-        @include media-breakpoint-down(xl) {
-            max-width: 30%;
-        }
+  &__image {
+    height: 100%;
+    pointer-events: none;
 
-        @include media-breakpoint-down(lg) {
-            max-width: 50%;
-        }
+    .image-ratio {
+      padding-top: 63%;
+      height: 100%;
+    }
+  }
 
-        @include media-breakpoint-down(md) {
-            max-width: 66.1%;
-        }
+  &__info {
+    position: relative;
+    padding: 125px;
+    height: 100%;
+    z-index: 0;
+
+    @include media-breakpoint-down(xxl) {
+      padding: 40px;
     }
 
-    &__image {
-        height: 100%;
-
-        .image-ratio {
-            padding-top: 66%;
-            height: 100%;
-        }
+    @include media-breakpoint-down(lg) {
+      padding: 64px 20px 80px;
     }
 
-    &__info {
-        padding: 128px 0 127px 152px;
-        position: relative;
-        z-index: 0;
+    .contact-box {
+      padding-top: 53px;
 
-        @include media-breakpoint-down(xxl) {
-            padding: 40px;
+      @include media-breakpoint-down(lg) {
+        padding-top: 24px;
+      }
+
+      p {
+        @include not-last {
+          padding-bottom: 35px;
+
+          @include media-breakpoint-down(lg) {
+            padding-bottom: 24px;
+          }
         }
-
-        @include media-breakpoint-down(lg) {
-            padding: 64px 20px 80px;
-        }
-
-        .contact-box {
-            padding-top: 53px;
-
-            @include media-breakpoint-down(lg) {
-                padding-top: 24px;
-            }
-
-            p {
-                @include not-last {
-                    padding-bottom: 35px;
-
-                    @include media-breakpoint-down(lg) {
-                        padding-bottom: 24px;
-                    }
-                }
-            }
-        }
-
-        .social-icons {
-            padding-top: 51px;
-
-            @include media-breakpoint-down(lg) {
-                padding-top: 24px;
-            }
-
-            ul {
-                display: flex;
-                padding-left: 0;
-
-                li {
-                    @include not-last {
-                        margin-right: 35px;
-
-                        @include media-breakpoint-down(lg) {
-                            margin-right: 24px;
-                        }
-                    }
-                }
-            }
-        }
+      }
     }
+
+    .social-icons {
+      padding-top: 51px;
+
+      @include media-breakpoint-down(lg) {
+        padding-top: 24px;
+      }
+
+      ul {
+        display: flex;
+        padding-left: 0;
+
+        li {
+          @include not-last {
+
+            a {
+              color: $white;
+
+              &:hover {
+                color: $red;
+              }
+            }
+
+            @include not-last {
+              margin-right: 35px;
+
+              @include media-breakpoint-down(lg) {
+                margin-right: 24px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }

@@ -1,85 +1,140 @@
 .news-articles {
-    padding: 132px 0;
+  padding: 132px 0 142px;
+
+  @include media-breakpoint-down(xl) {
+    padding: 100px 0;
+  }
+
+  @include media-breakpoint-down(lg) {
+    padding: 64px 0;
+  }
+
+  @include media-breakpoint-down(md) {
+    padding: 56px 0 40px;
+  }
+
+  .container {
+    max-width: 1464px;
+  }
+
+  &__wrapper {
 
     @include media-breakpoint-down(lg) {
-        padding: 64px 0;
+      display: flex;
+      flex-direction: column;
     }
 
-    &__wrapper {
+    .articles-title {
+      width: 100%;
+      max-width: 855px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .article-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      margin-top: 68px;
+      color: rgba($black, 0.44);
+
+      @include media-breakpoint-down(xl) {
+        margin-top: 48px;
+      }
+
+      @include media-breakpoint-down(md) {
+        order: -1;
+        margin: 0 0 16px;
+      }
+
+      p,
+      a {
+        @include media-breakpoint-down(md) {
+          font-size: 13px;
+        }
+      }
+    }
+
+    .article-featured-image {
+      border-radius: 15px;
+      overflow: hidden;
+      margin: 92px 0;
+
+      @include media-breakpoint-down(xl) {
+        margin: 56px 0;
+      }
+
+      @include media-breakpoint-down(lg){
+        margin: 56px 0 32px;
+      }
+
+      @include media-breakpoint-down(md) {
+        border-radius: 6px;
+        margin: 32px 0 8px;
+      }
+
+      .image-ratio {
+        padding-top: 58%;
+      }
+    }
+
+    .generic-content {
+      margin-top: 92px;
+
+      @include media-breakpoint-down(xl) {
+        margin-top: 62px;
+      }
+
+      @include media-breakpoint-down(lg) {
+        margin-top: 0px;
+      }
+
+      h2,
+      p,
+      a,
+      h1,
+      h2,
+      h3,
+      h5,
+      h6,
+      h4,
+      img,
+      ul,
+      ol {
+        margin: 40px 0;
+
+        @include media-breakpoint-down(xl) {
+          margin: 32px 0;
+        }
 
         @include media-breakpoint-down(lg) {
-            display: flex;
-            flex-direction: column;
+          margin: 24px 0;
         }
+      }
 
-        .articles-title {
-            width: 100%;
-            max-width: 855px;
-            margin: 0 auto;
-            text-align: center;
-            padding-top: 34px;
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        @extend .fw-bold;
+        color: inherit;
+      }
 
-            @include media-breakpoint-down(lg) {
-                padding-top: 0;
-            }
+      ul,
+      ol {
+        padding: 0;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 3rem;
+        width: fit-content;
+
+        @include media-breakpoint-down(md) {
+          padding-left: 2.4rem;
         }
-
-        .article-meta {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 34px 0 46px;
-            opacity: 44%;
-            font-weight: bold;
-
-            @include media-breakpoint-down(lg) {
-                order: -1;
-                padding: 0 0 16px;
-            }
-
-            p {
-                @include media-breakpoint-down(lg) {
-                    font-size: 13px;
-                }
-            }
-
-            a {
-                @include media-breakpoint-down(lg) {
-                    font-size: 13px;
-                }
-            }
-        }
-
-        .article-featured-image {
-            border-radius: 15px;
-            overflow: hidden;
-            margin-top: 46px;
-
-            .image-ratio {
-                padding-top: 58%;
-            }
-        }
-
-        .generic-content {
-            margin-top: 95px;
-
-            @include media-breakpoint-down(lg) {
-                margin-top: 32px;
-            }
-
-            p {
-                @include not-last {
-                    margin-bottom: 62px;
-
-                    @include media-breakpoint-down(lg) {
-                        margin-bottom: 40px;
-                    }
-                }
-            }
-
-            ul {
-                padding-left: 0;
-            }
-        }
+      }
     }
+  }
 }
