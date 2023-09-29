@@ -4,7 +4,7 @@
     .hero-brand-wrapper {
         display: flex;
         flex-direction: column;
-        min-height: 100vh;
+        min-height: calc(100vh - var(--header-height));
 
         .hero-image {
             img {
@@ -20,9 +20,13 @@
 
         .hero-caption {
             position: relative;
-            padding: 250px 0 110px;
+            padding: 110px 0;
             margin-top: auto;
             z-index: 2;
+
+            @include media-breakpoint-down(md){
+                padding: 88px 0;
+            }
 
             .content-block {
                 width: 100%;
@@ -30,6 +34,10 @@
 
                 h1 {
                     margin-bottom: 42px;
+
+                    @include media-breakpoint-down(md){
+                        margin-bottom: 24px;
+                    }
                 }
 
                 p {
@@ -39,6 +47,16 @@
 
                 .btn-wrapper {
                     margin-top: 40px;
+
+                    @include media-breakpoint-down(md){
+                        margin-top: 32px;
+                    }
+
+                    .btn{
+                        @include not-last{
+                            margin-right: 16px;
+                        }
+                    }
                 }
             }
         }

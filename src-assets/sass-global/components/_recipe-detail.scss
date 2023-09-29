@@ -2,13 +2,14 @@
     overflow: hidden;
 
     &__image {
-
+        height: calc(100vh - var(--header-height));
         @include media-breakpoint-down(xxl) {
             height: 100%;
         }
 
         .image-ratio {
             padding-top: 102.2%;
+            height: 100%;
 
             @include media-breakpoint-down(xxl) {
                 padding-top: 0;

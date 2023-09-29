@@ -14,7 +14,7 @@
 
     @include media-breakpoint-down(lg) {
       position: relative;
-      margin-top: 120px;
+      margin-top: 48px;
     }
 
     .swiper-wrapper {
@@ -25,6 +25,10 @@
         max-width: 620px;
         padding: 0 30px;
 
+        @include media-breakpoint-down(xl) {
+          padding: 0 16px;
+        }
+
         @include media-breakpoint-down(md) {
           max-width: 312px;
           padding: 0 8px;
@@ -33,6 +37,7 @@
         .product-use__card {
           border-radius: 15px;
           background-color: $white;
+          display: block;
 
           .image-wrapper {
             .image-ratio {
@@ -47,6 +52,19 @@
               padding: 32px 24px 40px;
             }
 
+            h6 {
+              font-family: $body_font;
+              font-weight: bold;
+              color: rgba($black, 0.44);
+              margin-bottom: 30px;
+              line-height: 1.2;
+
+              @include media-breakpoint-down(md) {
+                font-size: 13px;
+                margin-bottom: 8px;
+              }
+            }
+
             h4 {
               font-size: 30px;
               font-weight: bold;
@@ -55,11 +73,17 @@
 
               @include media-breakpoint-down(md) {
                 margin-bottom: 8px;
+                font-size: 20px;
               }
             }
 
             p {
               line-height: 1.2;
+
+              @include media-breakpoint-down(md) {
+                font-size: 13px;
+                line-height: 1.5;
+              }
             }
           }
         }
@@ -68,18 +92,20 @@
 
     .swiper-button-wrapper {
       position: absolute;
-      top: 150px;
+      top: 10%;
       left: 50%;
       transform: translateX(-50%);
       pointer-events: none;
       min-height: 86px;
 
       @include media-breakpoint-down(lg) {
+        position: relative;
         min-height: 48px;
+        margin-bottom: 40px;
         display: flex;
         flex-direction: row-reverse;
         justify-content: center;
-        top: 24px;
+        top: 0;
       }
     }
 
@@ -138,7 +164,7 @@
     padding: 120px 0;
 
     @include media-breakpoint-down(lg) {
-      padding: 64px 0;
+      padding: 64px 0 80px;
     }
 
     @include media-breakpoint-down(md) {
@@ -151,6 +177,10 @@
         max-width: 560px;
         padding: 0 8px;
 
+        @include media-breakpoint-down(xl) {
+          max-width: 460px;
+        }
+
         @include media-breakpoint-down(md) {
           max-width: 312px;
           padding: 0 8px;
@@ -159,8 +189,34 @@
     }
 
     .product-usage-swiper {
-      .product-use__card {
-        color: $black;
+      .swiper-wrapper {
+        .swiper-slide {
+          .product-use__card {
+            color: $black;
+
+            .content-block {
+              padding: 30px 30px 36px 30px;
+
+              @include media-breakpoint-down(md) {
+                padding: 32px 26px 40px;
+              }
+
+              h4 {
+                font-weight: 500;
+                margin-bottom: 33px;
+                line-height: 1.21;
+
+                @include media-breakpoint-down(md) {
+                  margin-bottom: 8px;
+                }
+              }
+
+              p {
+                line-height: 1.5;
+              }
+            }
+          }
+        }
       }
     }
 
