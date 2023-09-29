@@ -9,6 +9,10 @@
   box-shadow: 10px 0px 10px rgba(0, 0, 0, .23);
   z-index: 99;
 
+  @include media-breakpoint-down(md) {
+    padding: 12px 0;
+  }
+
   .page-home &,
   .page-brand & {
     position: fixed;
@@ -30,7 +34,7 @@
 
   .site-logo {
     @include media-breakpoint-down(lg) {
-      max-width: 76px;
+      max-width: 70px;
     }
   }
 
@@ -60,7 +64,7 @@
       path {
         fill: none;
         transition: stroke-dashoffset 0.5s cubic-bezier(0.25, -0.25, 0.75, 1.25), stroke-dasharray 0.5s cubic-bezier(0.25, -0.25, 0.75, 1.25);
-        stroke-width: 22px;
+        stroke-width: 32px;
         stroke-linecap: round;
         stroke: currentColor;
         stroke-dashoffset: 0px;

@@ -1,36 +1,64 @@
 .customer-care {
-    padding-top: 123px;
+  position: relative;
+  padding: 140px 0;
+  z-index: 2;
+
+  @include media-breakpoint-down(xl) {
+    padding: 100px 0;
+  }
+
+  @include media-breakpoint-down(lg) {
+    padding: 80px 0;
+  }
+
+  @include media-breakpoint-down(md) {
+    padding: 56px 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__text-content {
+    width: 100%;
+    max-width: 700px;
+
+    .title-block {
+      margin-bottom: 56px;
+
+      @include media-breakpoint-down(xl) {
+        margin-bottom: 40px;
+      }
+
+      @include media-breakpoint-down(lg) {
+        margin-bottom: 32px;
+      }
+
+      @include media-breakpoint-down(md) {
+        margin-bottom: 16px;
+      }
+    }
+  }
+
+  &__image {
+    position: absolute;
+    pointer-events: none;
+    width: 100%;
+    max-width: 28%;
+    right: 20%;
+    bottom: -7%;
+
+    @include media-breakpoint-down(xxl) {
+      right: 8%;
+    }
+
+    .image-ratio {
+      padding-top: 68%;
+    }
 
     @include media-breakpoint-down(lg) {
-        padding: 56px 0;
+      display: none;
     }
-
-    &__title-block {
-        padding-bottom: 56px;
-
-        @include media-breakpoint-down(lg) {
-            padding-bottom: 16px;
-        }
-    }
-
-    &__info {
-        width: 100%;
-        max-width: 700px;
-    }
-
-    &__image {
-        width: 100%;
-        max-width: 540px;
-        padding-top: 240px;
-        position: relative;
-        z-index: 1;
-
-        .image-ratio {
-            padding-top: 68%;
-        }
-
-        @include media-breakpoint-down(lg) {
-            display: none;
-        }
-    }
+  }
 }
