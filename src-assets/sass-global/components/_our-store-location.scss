@@ -1,6 +1,14 @@
 .our-store-location {
     padding: 105px 0 82px;
 
+    @include media-breakpoint-down(lg){
+        padding: 64px 0;
+    }
+
+    @include media-breakpoint-down(md){
+        padding: 56px 0;
+    }
+
     .image-wrapper {
         .image-ratio {
             padding-top: 60%;
