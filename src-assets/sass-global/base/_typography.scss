@@ -221,7 +221,7 @@ p {
     padding: 13px 25px;
   }
 
-  @include media-breakpoint-down(md){
+  @include media-breakpoint-down(md) {
     font-size: 16px;
     padding: 9px 20px 10px;
   }
@@ -233,6 +233,23 @@ p {
 
     @include media-breakpoint-down(lg) {
       padding: 9px 19px;
+    }
+  }
+
+  &-white {
+    &:hover {
+      color: $white;
+      background: $black;
+      border-color: $black;
+    }
+  }
+
+  &-black,
+  &-secondary {
+    &:hover {
+      color: $white;
+      background: $red;
+      border-color: $red;
     }
   }
 

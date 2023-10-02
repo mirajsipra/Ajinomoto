@@ -9,10 +9,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    line-height: 1;
 
     .products-count {
       p {
-        font-size: 14px;
+        @include media-breakpoint-down(md) {
+          font-size: 14px;
+        }
       }
     }
 
@@ -26,6 +29,7 @@
           line-height: 20px;
           text-decoration: underline !important;
           text-underline-offset: 3px;
+          opacity: 1;
         }
       }
     }
