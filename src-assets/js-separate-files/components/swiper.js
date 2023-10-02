@@ -3,6 +3,7 @@ import Swiper from 'swiper';
 import {
   Autoplay,
   EffectFade,
+  EffectCards,
   Pagination,
   Navigation,
   Thumbs,
@@ -10,7 +11,7 @@ import {
 } from 'swiper/modules';
 
 const heroBgSwiper = new Swiper(".hero-bg-swiper .swiper", {
-  modules: [Pagination, Autoplay, EffectFade],
+  modules: [Pagination, Autoplay, EffectFade, EffectCards],
   speed: 1000,
   loop: true,
   slidesPerView: "auto",
@@ -217,7 +218,7 @@ var discoverMoreSwiper = new Swiper(".discover-more-recipe__swiper .discover-mor
       slidesPerView: 2.5,
     },
     1400: {
-      slidesPerView: 3.2,
+      slidesPerView: 4,
     },
   },
 });
@@ -226,3 +227,27 @@ var featuredRecipeSwiper = new Swiper(".featured-recipes__swiper .swiper-init", 
   slidesPerView: 'auto',
   grabCursor: true,
 });
+
+
+var usageImages = new Swiper(".product-usage .swiper--images", {
+  modules: [Navigation, EffectCards, Controller],
+  effect: "cards",
+  grabCursor: true,
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev",
+  },
+});
+var usageTextContent = new Swiper(".product-usage .swiper--text-content", {
+  modules: [Navigation, Controller],
+  slidesPerView: 'auto',
+  autoHeight: true,
+  grabCursor: true,
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev",
+  },
+});
+
+usageTextContent.controller.control = usageImages;
+usageImages.controller.control = usageTextContent;
