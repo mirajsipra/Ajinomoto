@@ -11,13 +11,30 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
   if (!empty($block['data']['block_preview_img']))
     echo '<img src="' . get_template_directory_uri() . '/assets/img/block-preview/' . $block['data']['block_preview_img'] . '" alt="">';
 
+    $selected_terms = get_field('categories');
+
+foreach($selected_terms as $term){
+ 
+    $term_id = $term['category'];
+    echo $term_id;
+
+   $term =  get_term($term_id);
+ 
+   echo $term->name;
+
+   $image = get_field('category_image', $term);
+  
+}
   ?>
 
 <section class="collections">
     <div class="container">
-        <div class="title-block">
-            <h2>Key brand messaging encouraging product discovery</h2>
-        </div>
+        <?php 
+        if ($heading = get_field('heading')) {
+          echo '<div class="title-block"><h2>' . $heading . '</h2></div>';
+        }
+        ?>
+       
         <div class="collections-swiper">
             <div class="swiper-init swiper">
                 <div class="swiper-wrapper">

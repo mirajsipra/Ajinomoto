@@ -36,6 +36,36 @@ function register_acf_block_types() {
       'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
       'block_preview_img'  => 'block.jpg'
     ],
+    [
+      'name'               => 'content-with-background',
+      'title'              => 'Content With Background',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'brands',
+      'title'              => 'Brands',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'testimonials',
+      'title'              => 'Testimonials',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'content-with-image',
+      'title'              => 'Content With Image',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'insta-feeds',
+      'title'              => 'Insta Feeds',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
     
   ];
 
