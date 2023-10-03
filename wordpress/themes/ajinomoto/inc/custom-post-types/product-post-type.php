@@ -35,7 +35,7 @@ function product_post_type()
     ],
     'menu_position' => null,
     'exclude_from_search' => false,
-    'show_in_rest' => true,
+    'show_in_rest' => false,
     'supports' => array('title', 'editor', 'thumbnail', 'custom-fields', 'revisions', 'excerpt'),
   );
 

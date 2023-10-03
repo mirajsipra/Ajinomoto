@@ -54,7 +54,7 @@ class Header_Nav_Menu extends Walker_Nav_Menu {
             
             if ($this->submenu_item_count > 4 ) {
                 $output .= <<<HTML
-                <div class="btn-wrapper">
+                <div class="btn-wrapper mt-4">
                     <a href="{$this->parent_url}" class="btn btn-secondary">
                         View All {$this->parent_title}
                     </a>

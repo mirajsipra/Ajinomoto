@@ -11,65 +11,41 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
   if (!empty($block['data']['block_preview_img']))
     echo '<img src="' . get_template_directory_uri() . '/assets/img/block-preview/' . $block['data']['block_preview_img'] . '" alt="">';
 
+    $row_direction = (get_field('reverse_column')) ? 'flex-lg-row-reverse' : '';
+   
   ?>
 <section class="content-with-image">
   <div class="container-xl px-0">
-    <div class="row g-0">
+    <div class="row g-0 <?php echo $row_direction; ?>">
       <div class="col-lg-6">
-        <div class="content-block bg-red text-white">
+        <div class="content-block <?php the_field('content_background'); ?> text-white">
           <div class="content-block__inner">
-            <h2 class="h1">Recipe ideas</h2>
-            <p>Aliquam lacinia est ultrices, ultricies magna maximus, tincidunt lectus. In viverra erat ligula, a
-              fringilla tellus dictum vel. Aliquam erat volutpat. Aliquam lacinia est ultrices, ultricies magna maximus,
-              tincidunt lectus. In viverra erat ligula, a fringilla tellus dictum vel. Aliquam erat volutpat.
-            </p>
-            <div class="btn-wrapper mt-4 pt-lg-3">
-              <a href="#" class="btn btn-secondary">Call to Action</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-6">
-        <div class="image-wrapper">
-          <div class="image-ratio image-ratio--square">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/recipe-img.png" alt="">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+            <?php 
+            if ($heading = get_field('heading')) {
+              echo '<h2 class="h1">' . $heading . '</h2>';
+            }
+            if ($description = get_field('description')) {
+              echo '<p>' . $description . '</p>';
+            }
 
-<!---- In Reverse Direction ---->
-<section class="content-with-image">
-  <div class="container-xl px-0">
-    <div class="row g-0 flex-lg-row-reverse">
-      <div class="col-lg-6">
-        <div class="content-block bg-charcoal text-white">
-          <div class="content-block__inner">
-            <h2 class="h1">Where to Buy</h2>
-            <p>Aliquam lacinia est ultrices, ultricies magna maximus, tincidunt lectus. In viverra erat ligula, a
-              fringilla tellus dictum vel. Aliquam erat volutpat. Aliquam lacinia est ultrices, ultricies magna maximus,
-              tincidunt lectus. In viverra erat ligula, a fringilla tellus dictum vel. Aliquam erat volutpat.
-            </p>
-            <div class="btn-wrapper mt-4 pt-lg-3">
-              <a href="#" class="btn btn-primary">Call to Action</a>
-            </div>
+            if ($button = get_field('button')) {
+              $target =  ($button['target']) ? 'target="_blank"' : '' ;
+              echo '<div class="btn-wrapper mt-4 pt-lg-3"><a href="' . $button['url'] . '" class="btn ' . get_field('button_type') . '" ' . $target . '>' . $button['title'] . '</a></div>';
+              }
+
+            ?>
           </div>
         </div>
       </div>
       <div class="col-lg-6">
-        <div class="image-wrapper">
-          <div class="image-ratio image-ratio--square">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/meal-img.png" alt="">
-          </div>
-        </div>
+        <?php 
+          if ($image = get_field('image')){
+            echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square">';
+            echo wp_get_attachment_image($image, 'full', false, ['class' => 'full d-none d-lg-block']);
+            echo '</div></div>';
+          }
+        ?>
       </div>
-    </div>
-  </div>
-  <div class="content-with-image--bottom-image">
-    <div class="image-ratio image-ratio--square image-ratio--contain">
-      <img src="<?php echo get_template_directory_uri(); ?>/assets/img/content-with-image-bottom-img.png" alt="">
     </div>
   </div>
 </section>

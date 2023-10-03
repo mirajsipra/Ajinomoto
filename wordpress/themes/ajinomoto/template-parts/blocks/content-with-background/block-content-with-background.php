@@ -10,29 +10,53 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
     if (!empty($block['data']['block_preview_img']))
         echo '<img src="' . get_template_directory_uri() . '/assets/img/block-preview/' . $block['data']['block_preview_img'] . '" alt="">';
+    
+    $heading = get_field('heading');
+    $description = get_field('description');
+    $button = get_field('button');
+    $target =  ($button['target']) ? 'target="_blank"' : '' ;
 
+    $image = get_field('image');
+    $mobile_image = get_field('mobile_image');
     ?>
+
     <section class="content-with-bg">
-        <div class="container">
-            <div class="content-block text-white">
-                <h2 class="h1">Ajinomoto brings the best of Asian flavors to your home kitchen.</h2>
-                <p>Aliquam lacinia est ultrices, ultricies magna maximus, tincidunt lectus. In viverra erat ligula, a
-                    fringilla
-                    tellus dictum vel. Aliquam erat volutpat. Aliquam lacinia est ultrices, ultricies magna maximus,
-                    tincidunt
-                    lectus. In viverra erat ligula, a fringilla tellus dictum vel. Aliquam erat volutpat.
-                </p>
-                <div class="btn-wrapper mt-4">
-                    <a href="#" class="btn btn-secondary">
-                        Call to Action
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="content-with-bg__image">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/home-kitchen-bg.png" alt="" class="d-none d-lg-block">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/home-kitchen-bg--mobile.png" alt="" class="d-lg-none">
-        </div>
+      <?php
+
+        // Content Section
+        if ($heading || $description || $button){
+            echo '<div class="container"><div class="content-block text-white">';
+
+            if ($heading) {
+              echo '<h2 class="h1">' . $heading . '</h2>';
+            }
+
+            if ($description) {
+              echo '<div class="description">' . $description . '</div>';
+            }
+
+            if ($button) {
+            echo '<div class="btn-wrapper mt-4"><a href="' . $button['url'] . '" class="btn btn-secondary" ' . $target . '>' . $button['title'] . '</a></div>';
+            }
+
+            echo '</div></div>';
+        }
+
+        // Image Section
+        if ($image || $mobile_image){
+
+            echo '<div class="content-with-bg__image">';
+            if ($image){
+              echo wp_get_attachment_image($image, 'full', false, ['class' => 'full d-none d-lg-block']);
+            }
+
+            if ($mobile_image){
+              echo wp_get_attachment_image($mobile_image, 'full', false, ['class' => 'full d-lg-none']);
+            }
+            echo '</div>';
+        }
+      ?>
+
     </section>
 
     <?php
