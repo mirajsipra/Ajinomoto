@@ -127,6 +127,20 @@
       &::after {
         display: none;
       }
+
+      svg {
+        transition: .2s all ease;
+
+        &:hover {
+          g {
+            fill: $dim_black;
+
+            path {
+              color: $white;
+            }
+          }
+        }
+      }
     }
 
     .swiper-button-next,
@@ -213,6 +227,23 @@
 
               p {
                 line-height: 1.5;
+              }
+            }
+          }
+        }
+      }
+
+      .swiper-button-next,
+      .swiper-button-prev {
+        svg {
+          transition: .2s all ease;
+
+          &:hover {
+            g {
+              fill: $white;
+
+              path {
+                color: $dim_black;
               }
             }
           }

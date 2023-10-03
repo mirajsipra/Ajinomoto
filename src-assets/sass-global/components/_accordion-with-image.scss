@@ -1,6 +1,6 @@
 .accordion-with-image {
   padding: 75px 0;
-  background-image: url(/assets/img/bg-pattern.png);
+  background-image: url("/assets/img/bg-pattern.png");
   background-repeat: no-repeat;
   background-size: auto;
 
@@ -42,16 +42,23 @@
               color: $white;
               box-shadow: none;
               padding: 28px 0;
+              padding-right: 40px;
               font-weight: 400;
               word-break: break-all;
+              position: relative;
 
               @include media-breakpoint-down(lg) {
                 padding: 16px 0;
+                padding-right: 28px;
               }
 
               &:not(.collapsed) {
                 h4 {
                   font-weight: bold !important;
+                }
+
+                &::after {
+                  transform: translateY(-50%) rotate(180deg);
                 }
               }
 
@@ -60,7 +67,17 @@
                 width: 25px;
                 height: 15px;
                 background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25.439' height='14.5' viewBox='0 0 25.439 14.5'%3E%3Cg id='Border' transform='translate(0)'%3E%3Cpath id='Border-2' data-name='Border' d='M14.5,12.719,1.826,25.439,0,23.607,10.929,12.69.029,1.8,1.826,0Z' transform='translate(25.438) rotate(90)' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E%0A") !important;
-                margin-top: 10px;
+                background-size: contain;
+                position: absolute;
+                top: 50%;
+                right: 0;
+                left: auto;
+                transform: translateY(-50%);
+
+                @include media-breakpoint-down(md){
+                    width: 19px;
+                    height: 10px;
+                }
               }
             }
           }
@@ -78,10 +95,9 @@
 
     .product-icons {
       width: 100%;
-      max-width: 300px;
       margin-top: 29px;
       display: flex;
-      justify-content: space-between;
+      align-items: center;
 
       @include media-breakpoint-down(lg) {
         justify-content: flex-start;
@@ -89,19 +105,34 @@
       }
 
       .social-icons {
+        margin-left: 65px;
+
+        @include media-breakpoint-down(lg) {
+          margin-left: 24px;
+        }
+
         ul {
           display: flex;
-
-          @include media-breakpoint-down(lg) {
-            padding-left: 24px;
-          }
+          line-height: 1;
+          padding: 0;
+          padding-top: 2px;
 
           li {
+            line-height: 1;
+
             @include not-last {
               margin-right: 27px;
 
               @include media-breakpoint-down(lg) {
                 margin-right: 24px;
+              }
+            }
+
+            a {
+              color: $white;
+
+              &:hover {
+                color: $black;
               }
             }
           }
