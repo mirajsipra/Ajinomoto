@@ -8,7 +8,10 @@ class Header_Nav_Menu extends Walker_Nav_Menu {
     // Add custom CSS classes to the sub-menu ul element
     function start_lvl(&$output, $depth = 0, $args = null) {
         $indent = str_repeat("\t", $depth);
-        $output .= "\n$indent<div class=\"dropdown-menu mega-menu bg-light\"><div class=\"container\"><div class=\"row g-4\">\n";
+
+        $nav_title = strtolower($this->parent_title);
+
+        $output .= "\n$indent<div class=\"dropdown-menu mega-menu mega-menu--{$nav_title} bg-light\"><div class=\"container\"><div class=\"row gy-4 gx-3 g-lg-4\">\n";
     }
 
     function start_el(&$output, $item, $depth = 0, $args = null, $id = 0) {
@@ -50,11 +53,11 @@ class Header_Nav_Menu extends Walker_Nav_Menu {
 
     function end_lvl(&$output, $depth = 0, $args = null) {
         if ($depth === 0) {
-            $output .= '</div></div>';
+            $output .= '</div>';
             
             if ($this->submenu_item_count > 4 ) {
                 $output .= <<<HTML
-                <div class="btn-wrapper mt-4">
+                <div class="btn-wrapper text-center text-lg-start mt-5">
                     <a href="{$this->parent_url}" class="btn btn-secondary">
                         View All {$this->parent_title}
                     </a>
@@ -62,7 +65,7 @@ class Header_Nav_Menu extends Walker_Nav_Menu {
                HTML;
             }
             
-            $output .= '</div>';
+            $output .= '</div></div>';
             $this->submenu_item_count = 0;
         }
     }

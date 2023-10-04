@@ -20,10 +20,19 @@
   }
 
   &__swiper {
+
+    @include media-breakpoint-down(md) {
+      margin-left: 20px;
+    }
+
     .swiper-slide {
       width: 100%;
       max-width: 262px;
       margin-right: 20px;
+
+      @include media-breakpoint-down(md) {
+        max-width: 200px;
+      }
     }
   }
 }

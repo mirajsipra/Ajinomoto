@@ -44,10 +44,10 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
     // Brands
     if ($brands) {
-      echo '<div class="row">';
+      echo '<div class="row gx-3">';
 
       foreach ($brands as $brand_id) {
-        echo '<div class="col-lg-3 col-md-6 py-3"><div class="our-brands__block"><div class="our-brands__block--inner bg-white">';
+        echo '<div class="col-lg-3 col-md-6 py-md-3"><div class="our-brands__block"><div class="our-brands__block--inner bg-white">';
 
         // Title
         echo '<h4>' . get_the_title($brand_id) . '</h4>';

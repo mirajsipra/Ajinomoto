@@ -10,6 +10,12 @@
   }
 
   &__logo {
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+
     @include media-breakpoint-down(md) {
       width: 100%;
       max-width: 140px;
@@ -20,6 +26,7 @@
     margin-bottom: 24px;
     @extend .font-bold;
     @extend .text-capitalize;
+    font-family: $body_font;
 
     @include media-breakpoint-down(lg) {
       margin-bottom: 16px;
@@ -98,6 +105,10 @@
       }
 
       .input-group {
+        &>p {
+          @extend .input-group;
+        }
+
         .form-control {
           padding: 14px 24px;
           font-size: 20px;
@@ -135,6 +146,9 @@
           border-left: none;
           border-radius: 15px;
           padding: 14px 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
 
           @include media-breakpoint-down(md) {
             height: 48px;
