@@ -82,7 +82,7 @@
                 {
                     "key": "field_6515aef51a99d",
                     "label": "Image",
-                    "name": "imgage",
+                    "name": "image",
                     "aria-label": "",
                     "type": "image",
                     "instructions": "",
@@ -218,5 +218,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1695924009
+    "modified": 1696420707
 }
