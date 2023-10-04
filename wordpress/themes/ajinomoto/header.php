@@ -61,7 +61,8 @@
           }
 
           if ($button = get_field('button_shop', 'option')){
-            echo ' <div class="btn-wrapper d-none d-lg-block"><a href="' . $button['url'] . '" class="btn btn-primary">' . $button['title'] . '</a></div>';
+            $target = ($button['target']) ? 'target="blank"' : '' ;
+            echo ' <div class="btn-wrapper d-none d-lg-block"><a href="' . $button['url'] . '" class="btn btn-primary" ' . $target . '>' . $button['title'] . '</a></div>';
           }
 
           ?>
