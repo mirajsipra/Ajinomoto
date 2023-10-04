@@ -85,6 +85,7 @@
     width: 100%;
     max-width: 25.3%;
     z-index: 1;
+    pointer-events: none;
 
     @include media-breakpoint-down(lg) {
       display: none;

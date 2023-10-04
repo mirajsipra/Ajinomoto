@@ -30,6 +30,7 @@
       max-width: 180px;
       z-index: 2;
       mix-blend-mode: difference;
+      pointer-events: none;
 
       @include media-breakpoint-down(xl) {
         top: -75px;
