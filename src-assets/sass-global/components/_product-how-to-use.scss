@@ -4,9 +4,18 @@
   position: relative;
   // overflow: hidden;
 
+  @include media-breakpoint-down(lg) {
+    padding: 64px 0 56px;
+  }
+
   .product-usage-swiper {
     position: static;
-    padding-top: 85px;
+    margin-top: 85px;
+
+    @include media-breakpoint-down(lg) {
+      position: relative;
+      margin-top: 48px;
+    }
 
     .swiper-wrapper {
       position: static;
@@ -16,9 +25,19 @@
         max-width: 620px;
         padding: 0 30px;
 
+        @include media-breakpoint-down(xl) {
+          padding: 0 16px;
+        }
+
+        @include media-breakpoint-down(md) {
+          max-width: 312px;
+          padding: 0 8px;
+        }
+
         .product-use__card {
           border-radius: 15px;
           background-color: $white;
+          display: block;
 
           .image-wrapper {
             .image-ratio {
@@ -29,8 +48,42 @@
           .content-block {
             padding: 30px 30px 85px 30px;
 
+            @include media-breakpoint-down(md) {
+              padding: 32px 24px 40px;
+            }
+
+            h6 {
+              font-family: $body_font;
+              font-weight: bold;
+              color: rgba($black, 0.44);
+              margin-bottom: 30px;
+              line-height: 1.2;
+
+              @include media-breakpoint-down(md) {
+                font-size: 13px;
+                margin-bottom: 8px;
+              }
+            }
+
             h4 {
-              padding-bottom: 37px;
+              font-size: 30px;
+              font-weight: bold;
+              margin-bottom: 35px;
+              font-family: $body_font;
+
+              @include media-breakpoint-down(md) {
+                margin-bottom: 8px;
+                font-size: 20px;
+              }
+            }
+
+            p {
+              line-height: 1.2;
+
+              @include media-breakpoint-down(md) {
+                font-size: 13px;
+                line-height: 1.5;
+              }
             }
           }
         }
@@ -39,11 +92,21 @@
 
     .swiper-button-wrapper {
       position: absolute;
-      top: 150px;
+      top: 10%;
       left: 50%;
       transform: translateX(-50%);
       pointer-events: none;
       min-height: 86px;
+
+      @include media-breakpoint-down(lg) {
+        position: relative;
+        min-height: 48px;
+        margin-bottom: 40px;
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: center;
+        top: 0;
+      }
     }
 
     .swiper-button-next,
@@ -54,9 +117,35 @@
       margin: 0;
       pointer-events: all;
 
+      @include media-breakpoint-down(lg) {
+        width: 48px;
+        height: 48px;
+        position: static;
+        margin: 0 8px;
+      }
+
       &::after {
         display: none;
       }
+
+      svg {
+        transition: .2s all ease;
+
+        &:hover {
+          g {
+            fill: $dim_black;
+
+            path {
+              color: $white;
+            }
+          }
+        }
+      }
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+      color: inherit;
     }
 
     .swiper-button-prev {
@@ -71,12 +160,99 @@
   .product-bottom-image {
     position: absolute;
     right: 0;
-    bottom: -100px;
+    bottom: -8%;
     width: 100%;
     max-width: 27.5%;
 
+    @include media-breakpoint-down(lg) {
+      display: none;
+    }
+
     .image-ratio {
       padding-top: 72%;
+    }
+  }
+
+  &.bg-charcoal {
+    color: $white;
+    padding: 120px 0;
+
+    @include media-breakpoint-down(lg) {
+      padding: 64px 0 80px;
+    }
+
+    @include media-breakpoint-down(md) {
+      padding: 56px 0;
+    }
+
+    .swiper-wrapper {
+      .swiper-slide {
+        width: 100%;
+        max-width: 560px;
+        padding: 0 8px;
+
+        @include media-breakpoint-down(xl) {
+          max-width: 460px;
+        }
+
+        @include media-breakpoint-down(md) {
+          max-width: 312px;
+          padding: 0 8px;
+        }
+      }
+    }
+
+    .product-usage-swiper {
+      .swiper-wrapper {
+        .swiper-slide {
+          .product-use__card {
+            color: $black;
+
+            .content-block {
+              padding: 30px 30px 36px 30px;
+
+              @include media-breakpoint-down(md) {
+                padding: 32px 26px 40px;
+              }
+
+              h4 {
+                font-weight: 500;
+                margin-bottom: 33px;
+                line-height: 1.21;
+
+                @include media-breakpoint-down(md) {
+                  margin-bottom: 8px;
+                }
+              }
+
+              p {
+                line-height: 1.5;
+              }
+            }
+          }
+        }
+      }
+
+      .swiper-button-next,
+      .swiper-button-prev {
+        svg {
+          transition: .2s all ease;
+
+          &:hover {
+            g {
+              fill: $white;
+
+              path {
+                color: $dim_black;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .product-bottom-image {
+      display: none;
     }
   }
 }

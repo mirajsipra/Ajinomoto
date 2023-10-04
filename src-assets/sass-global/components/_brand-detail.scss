@@ -1,25 +1,121 @@
 .brand-detail {
-    padding: 205px 0 90px;
-    overflow: hidden;
+  position: relative;
+  padding: 205px 0;
+  overflow: hidden;
 
-    .left-image {
-        margin-left: -210px;
+  @include media-breakpoint-down(xxl) {
+    padding: 150px 0;
+  }
+
+  @include media-breakpoint-down(md) {
+    padding: 64px 0;
+  }
+
+  .left-image {
+    margin-left: -210px;
+  }
+
+  &__text-content {
+    width: 100%;
+    max-width: 590px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+
+    h6 {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.33;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      @extend .font-helvetica;
+      color: inherit;
+
+      @include media-breakpoint-down(md) {
+        font-size: 13px;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+      }
     }
 
-    .content-block {
-        width: 100%;
-        max-width: 590px;
+    p {
+      margin-top: 63px;
 
-        h6 {
-            padding-bottom: 28px;
-        }
+      @include media-breakpoint-down(lg) {
+        margin-top: 36px;
+      }
 
-        p {
-            padding-top: 63px;
-        }
+      @include media-breakpoint-down(md) {
+        margin-top: 24px;
+      }
     }
 
     .btn-wrapper {
-        margin-top: 58px;
+      margin-top: 58px;
+
+
+      @include media-breakpoint-down(md) {
+        margin-top: 32px;
+      }
     }
+  }
+
+  &__images {
+    pointer-events: none;
+
+    @include media-breakpoint-down(md) {
+      margin-top: 40px;
+    }
+
+    &--1 {
+      width: 100%;
+      max-width: 41%;
+      position: absolute;
+      top: 4%;
+      left: -11%;
+
+      @include desktop-lg {
+        max-width: 34%;
+      }
+
+      @include media-breakpoint-down(lg) {
+        max-width: 25%;
+      }
+
+      img {
+        object-fit: contain;
+      }
+    }
+
+    &--2 {
+      width: 100%;
+      max-width: 29.83%;
+      position: absolute;
+      bottom: 10%;
+      right: 5%;
+
+      @include desktop-lg {
+        max-width: 25%;
+      }
+
+      @include media-breakpoint-down(lg) {
+        max-width: 20%;
+      }
+
+      @include media-breakpoint-down(md) {
+        position: relative;
+        bottom: unset;
+        right: unset;
+        max-width: 100%;
+      }
+
+      .image-ratio {
+        padding-top: 125%;
+
+        img {
+          object-fit: contain;
+        }
+      }
+    }
+  }
 }

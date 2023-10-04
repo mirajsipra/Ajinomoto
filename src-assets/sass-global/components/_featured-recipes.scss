@@ -1,16 +1,59 @@
 .featured-recipes {
-    padding: 108px 0 125px;
-    background-image: url('/assets/img/Featured-bg.png');
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: cover;
+  padding: 108px 0 125px;
+  background-image: url('/assets/img/Featured-bg.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  overflow-x: hidden;
 
-    &__cards {
+  @include media-breakpoint-down(lg) {
+    padding: 64px 0;
+  }
 
-        .image-wrapper {
-            border-radius: 15px;
-            overflow: hidden;
-            margin-bottom: 28px;
-        }
+  &__swiper {
+    margin: 0 -8px;
+
+    @include media-breakpoint-down(lg) {
+      margin: 0 -12px;
     }
+
+    .swiper-init {
+      @include media-breakpoint-down(lg) {
+        overflow: visible;
+      }
+    }
+
+    .swiper-slide {
+      width: 33.3%;
+      padding: 0 8px;
+
+      @include media-breakpoint-down(lg) {
+        width: 42%;
+        padding: 0 12px;
+      }
+
+      @include media-breakpoint-down(md) {
+        width: 85%;
+      }
+    }
+  }
+
+  &__card {
+
+    .image-wrapper {
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 28px;
+
+      @include media-breakpoint-down(md) {
+        margin-bottom: 16px;
+      }
+
+      .image-ratio {
+        @include media-breakpoint-down(md) {
+          padding-top: 95%;
+        }
+      }
+    }
+  }
 }

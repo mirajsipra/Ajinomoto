@@ -22,3 +22,21 @@ if (dropdownElementList) {
     }
   })
 }
+
+let playVideo = document.querySelector(".direction .direction-video-cta");
+let productVideo = document.getElementById("direction-video");
+
+if (playVideo) {
+    playVideo.addEventListener("click", function () {
+        playVideo.classList.add("active");
+        if (productVideo.paused == true) {
+            productVideo.play();
+        } else {
+            productVideo.pause();
+        }
+        let controls = playVideo.querySelectorAll("svg");
+        controls.forEach(element => {
+            element.classList.toggle("show");
+        });
+    });
+}

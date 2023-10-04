@@ -1,31 +1,135 @@
 .content-with-full-image {
-    padding: 165px 0 90px;
-    position: relative;
+  position: relative;
+  padding: 150px 0 90px;
+  display: flex;
+  flex-direction: column;
 
-    .pattern-bg {
-        position: absolute;
-        left: 0;
-        top: 0;
-        mix-blend-mode: multiply;
-        opacity: 14%;
-    }
+  @include media-breakpoint-down(xl) {
+    padding: 80px 0;
+  }
 
+  @include media-breakpoint-down(md) {
+    padding: 64px 0 0;
+  }
+
+  &__text-content {
     .title-block {
-        width: 100%;
-        max-width: 600px;
+      width: 100%;
+      max-width: 600px;
+
+      @include media-breakpoint-down(md) {
+        margin-bottom: 24px;
+      }
     }
 
     .btn-wrapper {
-        margin-top: 40px;
+      margin-top: 40px;
+
+      @include media-breakpoint-down(md) {
+        margin-top: 32px;
+      }
+    }
+
+    &.bg-charcoal,
+    &.bg-red {
+      color: $white;
+    }
+
+    &.bg-charcoal {
+      .btn-wrapper {
+        .btn {
+          @extend .btn-red;
+        }
+      }
+    }
+  }
+
+  &__image {
+    @include media-breakpoint-down(md) {
+      .container {
+        padding: 0;
+      }
     }
 
     .image-wrapper {
-        margin-top: 73px;
-        border-radius: 15px;
-        overflow: hidden;
+      margin-top: 73px;
+      border-radius: 15px;
+      overflow: hidden;
+
+      @include media-breakpoint-down(md) {
+        border-radius: 0;
+        margin-top: 56px;
+      }
+
+      .image-ratio {
+        padding-top: 47%;
+
+        @include media-breakpoint-down(md) {
+          padding-top: 85%;
+        }
+      }
+    }
+  }
+
+  &__pattern {
+    display: none;
+  }
+
+  &--filled {
+    padding: 0;
+
+    .content-with-full-image__text-content {
+      position: relative;
+      padding: 150px 0;
+      overflow: hidden;
+
+      @include media-breakpoint-down(xl) {
+        padding: 80px 0;
+      }
+
+      @include media-breakpoint-down(md) {
+        padding: 64px 0 80px;
+      }
+    }
+
+    .content-with-full-image__image {
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .image-wrapper {
+        margin: 0;
+        border-radius: 0;
 
         .image-ratio {
-            padding-top: 47%;
+          padding-top: 42.4%;
+
+          @include media-breakpoint-down(md) {
+            padding-top: 85%;
+          }
         }
+      }
     }
+
+    .content-with-full-image__pattern {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      mix-blend-mode: multiply;
+      opacity: 14%;
+      width: 100%;
+      max-width: 64.4%;
+      pointer-events: none;
+      display: block;
+
+      @include media-breakpoint-down(lg) {
+        transform: rotate(180deg);
+        bottom: 0;
+        right: 0;
+        left: auto;
+        max-width: 88%;
+      }
+    }
+  }
 }

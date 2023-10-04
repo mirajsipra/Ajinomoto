@@ -1,6 +1,178 @@
 .product-usage {
-  padding: 105px 0 100px;
+  padding: 130px 0;
   position: relative;
+
+  @include media-breakpoint-down(md) {
+    padding: 72px 0 120px;
+  }
+
+  &__showcase {
+    padding: 0 75px;
+
+    @include media-breakpoint-down(sm) {
+      padding: 0 35px;
+    }
+
+    .swiper {
+      width: 100%;
+      max-width: 600px;
+      margin-left: 0;
+
+      @include media-breakpoint-down(lg) {
+        margin: 0 auto;
+      }
+
+      .swiper-slide {
+        border-radius: 15px;
+
+        .image-wrapper {
+          width: 100%;
+
+          .image-ratio {
+            padding-top: 125%;
+
+            img {
+              border-radius: 15px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &__text-content {
+
+    @include media-breakpoint-down(lg) {
+      margin-top: 32px;
+    }
+
+    .content-block {
+      width: 100%;
+      max-width: 705px;
+
+      @include media-breakpoint-down(xl) {
+        text-align: center;
+      }
+
+      @include media-breakpoint-down(lg) {
+        margin: 0 auto;
+      }
+
+      h5 {
+        margin-bottom: 52px;
+        text-transform: uppercase;
+        font-family: $body_font;
+        font-weight: 700;
+        letter-spacing: 3.6px;
+
+        @include media-breakpoint-down(xl) {
+          font-size: 13px;
+          margin-bottom: 16px;
+          letter-spacing: 2px;
+        }
+      }
+
+      h2 {
+        @include media-breakpoint-down(xl) {
+          font-size: 40px;
+        }
+      }
+
+      p {
+        font-size: 24px;
+        line-height: 1.5;
+        margin-top: 55px;
+
+        @include media-breakpoint-down(xl) {
+          font-size: 16px;
+          line-height: 1.7;
+          margin-top: 24px;
+        }
+      }
+    }
+  }
+
+  .swiper-navigations {
+    display: flex;
+    align-items: center;
+    min-height: 86px;
+    margin-top: 80px;
+
+    @include media-breakpoint-down(xl) {
+      margin-top: 40px;
+      min-height: 48px;
+      justify-content: center;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      width: 100%;
+      max-width: 86px;
+      height: 100%;
+      cursor: pointer;
+      position: relative;
+      top: unset;
+      left: unset;
+      right: unset;
+      transform: unset;
+      color: $dim_black;
+      margin: 0;
+
+      @include media-breakpoint-down(xl) {
+        max-width: 48px;
+      }
+
+      &::after {
+        display: none;
+      }
+
+      svg {
+        width: 100%;
+        height: auto;
+
+        &:hover {
+          g {
+            fill: $dim_black;
+
+            path {
+              color: $white;
+            }
+          }
+        }
+      }
+    }
+
+    .swiper-button-prev {
+      margin-right: 22px;
+
+      @include media-breakpoint-down(xl) {
+        margin-right: 16px;
+      }
+    }
+  }
+
+  &__pattern {
+    width: 100%;
+    max-width: 38%;
+    position: absolute;
+    bottom: -10%;
+    right: -6.45%;
+    pointer-events: none;
+
+    @include media-breakpoint-down(md) {
+      bottom: -4%;
+      max-width: 53%;
+    }
+
+    .image-ratio {
+      padding-top: 55.3%;
+
+      img {
+        object-fit: contain;
+      }
+    }
+  }
+
 
   &__blocks {
     .image-wrapper {
