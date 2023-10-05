@@ -11,25 +11,8 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
   if (!empty($block['data']['block_preview_img'])) {
     echo '<img src="' . get_template_directory_uri() . '/assets/img/block-preview/' . $block['data']['block_preview_img'] . '" alt="">';
   }
-  $brands = [];
+  $brands = get_field('brands');
 
-  if (get_field('data_type') == 'custom') {
-    while (have_rows('brands')) {
-      the_row();
-      $brands[] = get_sub_field('brand');
-    }
-  } else {
-    $args = [
-      'post_type' => 'brand',
-      'posts_per_page' => -1,
-    ];
-
-    $brands_query = new WP_Query($args);
-    while ($brands_query->have_posts()) {
-      $brands_query->the_post();
-      $brands[] = get_the_ID();
-    }
-  }
   ?>
 
   <section class="our-brands" style="background-image: url(<?php the_field('background'); ?>)">
@@ -46,28 +29,36 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     if ($brands) {
       echo '<div class="row">';
 
-      foreach ($brands as $brand_id) {
-        echo '<div class="col-lg-3 col-md-6 py-3"><div class="our-brands__block"><div class="our-brands__block--inner bg-white">';
+      foreach ($brands as $brand) {
+        $term_id = $brand['brand'];
+        $term = get_term($term_id);
+        $image = get_field('term_image', $term);
+        
+        if ($brand)  {
+          echo '<div class="col-lg-3 col-md-6 py-3"><div class="our-brands__block"><div class="our-brands__block--inner bg-white">';
 
-        // Title
-        echo '<h4>' . get_the_title($brand_id) . '</h4>';
-
-        // Excerpt
-        echo '<p>' . get_the_excerpt($brand_id) . '</p>';
-
-        // Imaege
-        if (has_post_thumbnail($brand_id)) {
-          echo '<div class="image-wrapper">';
-          echo wp_get_attachment_image(get_post_thumbnail_id($brand_id), 'full', false, ['class' => 'full']);
+          // Title
+          echo '<h4>' . esc_html($term->name) . '</h4>';
+  
+          // Description
+          if ($term->description) {
+           echo '<p>' . esc_html($term->description) . '</p>';
+          }
+          // Imaege
+          if ($image) {
+            echo '<div class="image-wrapper">';
+            echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
+            echo '</div>';
+          }
+  
+          // Button
+          echo '<div class="btn-wrapper mt-auto">';
+          echo '<a href="" class="btn btn-secondary btn-sm">' . __('Learn More', 'ajinomoto') . '</a>';
           echo '</div>';
+  
+          echo '</div></div></div>';
         }
-
-        // Button
-        echo '<div class="btn-wrapper mt-auto">';
-        echo '<a href="' . get_the_permalink($brand_id) . '" class="btn btn-secondary btn-sm">' . __('Learn More', 'ajinomoto') . '</a>';
-        echo '</div>';
-
-        echo '</div></div></div>';
+       
       }
 
       echo '</div>';

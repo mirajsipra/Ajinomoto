@@ -42,16 +42,34 @@ function product_post_type()
   register_post_type('product', $ags);
 
   register_taxonomy(
-    'product_cat',
+    'product_type',
     'product',
     array(
       'labels' => array(
-        'name' => 'Product Categories',
-        'add_new_item' => 'Add New category',
-        'new_item_name' => "New category"
+        'name' => 'Types',
+        'add_new_item' => 'Add New Type',
+        'new_item_name' => "New Type"
       ),
       'rewrite' => [
-        'slug' => 'product-category',
+        'slug' => 'product-type',
+      ],
+      'show_ui' => true,
+      'show_admin_column' => true,
+      'hierarchical' => true
+    )
+  );
+
+  register_taxonomy(
+    'product_brand',
+    'product',
+    array(
+      'labels' => array(
+        'name' => 'Brands',
+        'add_new_item' => 'Add New brand',
+        'new_item_name' => "New brand"
+      ),
+      'rewrite' => [
+        'slug' => 'product-brand',
       ],
       'show_ui' => true,
       'show_admin_column' => true,

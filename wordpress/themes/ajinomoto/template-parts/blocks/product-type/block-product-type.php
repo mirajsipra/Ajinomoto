@@ -20,8 +20,8 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             }
 
             // Category Swiper
-            $categories = get_field('categories');
-            if (!empty($categories)):
+            $types = get_field('types');
+            if (!empty($types)):
             ?>
 
             <div class="collections-swiper">
@@ -29,11 +29,11 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
                     <div class="swiper-wrapper">
 
                     <?php
-                    foreach ($categories as $category) {
-                        $term_id = $category['category'];
-                        $badge = $category['badge'];
+                    foreach ($types as $type) {
+                        $term_id = $type['type'];
+                        $badge = $type['badge'];
                         $term = get_term($term_id);
-                        $image = get_field('category_image', $term);
+                        $image = get_field('term_image', $term);
 
                         if (!empty($term)) {
                             echo '<div class="swiper-slide"><div class="collection-card has-badge"><a href="#" class="collection-card__inner d-block">';

@@ -1,6 +1,6 @@
 {
     "key": "group_6516fe63875f8",
-    "title": "Block - Product Categories",
+    "title": "Block - Product Types",
     "fields": [
         {
             "key": "field_6516fe6434e1d",
@@ -24,8 +24,8 @@
         },
         {
             "key": "field_6516feb434e1e",
-            "label": "Categories",
-            "name": "categories",
+            "label": "Types",
+            "name": "types",
             "aria-label": "",
             "type": "repeater",
             "instructions": "",
@@ -46,8 +46,8 @@
             "sub_fields": [
                 {
                     "key": "field_6516fecd34e1f",
-                    "label": "Category",
-                    "name": "category",
+                    "label": "Type",
+                    "name": "type",
                     "aria-label": "",
                     "type": "taxonomy",
                     "instructions": "",
@@ -58,7 +58,7 @@
                         "class": "",
                         "id": ""
                     },
-                    "taxonomy": "product_cat",
+                    "taxonomy": "product_type",
                     "add_term": 0,
                     "save_terms": 0,
                     "load_terms": 0,
@@ -97,7 +97,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf\/product-collection"
+                "value": "acf\/product-type"
             }
         ]
     ],
@@ -110,5 +110,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1696422212
+    "modified": 1696526303
 }

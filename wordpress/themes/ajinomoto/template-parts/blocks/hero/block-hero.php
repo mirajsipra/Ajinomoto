@@ -75,7 +75,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         </div>
       </div>
     </div>
-    <?php if ($image_pattern = get_sub_field('image_pattern')) : ?>
+    <?php if ($image_pattern = get_field('image_pattern')) : ?>
     <div class="hero-bottom-image">
       <div class="image-ratio image-ratio--square image-ratio--contain">
         <?php echo wp_get_attachment_image($image_pattern, 'full', false, ['class'=> 'full']); ?>

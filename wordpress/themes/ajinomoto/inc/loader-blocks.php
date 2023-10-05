@@ -25,8 +25,8 @@ function register_acf_block_types() {
       'block_preview_img'  => 'block.jpg'
     ],
     [
-      'name'               => 'product-collection',
-      'title'              => 'Product Collection',
+      'name'               => 'product-type',
+      'title'              => 'Product Types',
       'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
       'block_preview_img'  => 'block.jpg'
     ],
@@ -43,8 +43,8 @@ function register_acf_block_types() {
       'block_preview_img'  => 'block.jpg'
     ],
     [
-      'name'               => 'brands',
-      'title'              => 'Brands',
+      'name'               => 'product-brands',
+      'title'              => 'Product Brands',
       'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
       'block_preview_img'  => 'block.jpg'
     ],
@@ -63,6 +63,54 @@ function register_acf_block_types() {
     [
       'name'               => 'insta-feeds',
       'title'              => 'Insta Feeds',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'hero-about',
+      'title'              => 'Hero About',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'brand-info-about',
+      'title'              => 'Brand Info About',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'single-brand-detail',
+      'title'              => 'Single Brand Detail',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'content-with-full-image',
+      'title'              => 'Content With Full Image',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'hero-inner-page',
+      'title'              => 'Hero Inner Page',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'accordion',
+      'title'              => 'Accordion',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'customer-care',
+      'title'              => 'Customer Cre',
+      'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+      'block_preview_img'  => 'block.jpg'
+    ],
+    [
+      'name'               => 'get-in-touch',
+      'title'              => 'Get In Touch',
       'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
       'block_preview_img'  => 'block.jpg'
     ],
