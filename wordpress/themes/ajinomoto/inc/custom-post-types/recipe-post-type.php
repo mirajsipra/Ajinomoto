@@ -30,7 +30,7 @@ function recipe_post_type()
     'hierarchical' => true,
     'has_archive' => true,
     'rewrite' => [
-      'slug' => 'Recipes',
+      'slug' => 'recipes',
       'with_front' => true,
     ],
     'menu_position' => null,
