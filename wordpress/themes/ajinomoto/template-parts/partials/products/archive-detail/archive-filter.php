@@ -64,18 +64,19 @@ if(!$hide_filter) :
               $term_name = esc_html($term->name);
               $term_slug = esc_attr($term->slug);
               $image_url = get_field('term_image', $term);
-
+              $term_img = wp_get_attachment_image( $image_url );
+             
               // Check if the term is selected in the form submission
               $checked = isset($_GET[$taxonomy_name]) && in_array($term->slug, (array)$_GET[$taxonomy_name]) ? 'checked' : '';
 
               // Output the filter block HTML
               ?>
-            <input type="radio" name="<?php echo esc_attr($taxonomy_name); ?>" value="<?php echo esc_attr($term->slug); ?>" <?php echo esc_attr($checked); ?>> <?php echo esc_html($term->name); ?>
+            <input type="radio" name="<?php echo esc_attr($taxonomy_name); ?>" value="<?php echo esc_attr($term->slug); ?>" <?php echo esc_attr($checked); ?>>
             <div class="filter-block">
                 <a href="#" class="filter-block__inner">
                     <div class="image-wrapper">
                         <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($term_name); ?>">
+                           <?php echo $term_img; ?>
                         </div>
                     </div>
                     <div class="filter-meta">

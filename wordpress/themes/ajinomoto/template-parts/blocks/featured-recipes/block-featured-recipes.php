@@ -10,59 +10,46 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
   if (!empty($block['data']['block_preview_img']))
     echo '<img src="' . get_template_directory_uri() . '/assets/img/block-preview/' . $block['data']['block_preview_img'] . '" alt="">';
-
+    
+    $recipes = [];
+    while (have_rows('recipes')) {
+      the_row();
+      $recipes[] = get_sub_field('recipe');
+  }
   ?>
 
-<section class="featured-recipes">
+<section class="featured-recipes" style="background-image:url(<?php the_field('background_image'); ?>)">
   <div class="container">
-    <div class="title-block text-white mb-lg-5 mb-4 pb-3">
-      <h2>Featured Recipes</h2>
-    </div>
+    <?php
+    if ($heading = get_field('heading')) {
+      echo '<div class="title-block text-white mb-lg-5 mb-4 pb-3"><h2>' . $heading . '</h2>';
+    }
+    ?>
+  
     <div class="featured-recipes__swiper">
       <div class="swiper-init swiper">
         <div class="swiper-wrapper">
+
+        <?php foreach ($recipes as $recipe_id) : ?>
           <div class="swiper-slide">
             <div class="featured-recipes__card">
-              <div class="image-wrapper">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/featured-recipe-1.png" alt="">
-                </div>
-              </div>
+            <?php
+            if (has_post_thumbnail($recipe_id)) {
+                echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square">';
+                echo wp_get_attachment_image(get_post_thumbnail_id($recipe_id), 'full', false, ['class' => 'full']);
+                echo '</div></div>';
+            }
+            ?>
+  
               <div class="featured-meta text-white">
-                <h4 class="fw-bold pb-lg-4 pb-2">Recipe Title</h4>
+                <h4 class="fw-bold pb-lg-4 pb-2"><?php echo get_the_title($recipe_id); ?></h4>
                 <p>Serving Size: 3</p>
                 <p class="pb-lg-2 mb-lg-1">Pre Time: 60 mins</p>
               </div>
             </div>
           </div>
-          <div class="swiper-slide">
-            <div class="featured-recipes__card">
-              <div class="image-wrapper">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/featured-recipe-2.png" alt="">
-                </div>
-              </div>
-              <div class="featured-meta text-white">
-                <h4 class="fw-bold pb-lg-4 pb-2">Recipe Title</h4>
-                <p>Serving Size: 3</p>
-                <p class="pb-lg-2 mb-lg-1">Pre Time: 60 mins</p>
-              </div>
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="featured-recipes__card">
-              <div class="image-wrapper">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/featured-recipe-3.png" alt="">
-                </div>
-              </div>
-              <div class="featured-meta text-white">
-                <h4 class="fw-bold pb-lg-4 pb-2">Recipe Title</h4>
-                <p>Serving Size: 3</p>
-                <p class="pb-lg-2 mb-lg-1">Pre Time: 60 mins</p>
-              </div>
-            </div>
-          </div>
+        <?php endforeach; ?>
+
         </div>
       </div>
     </div>

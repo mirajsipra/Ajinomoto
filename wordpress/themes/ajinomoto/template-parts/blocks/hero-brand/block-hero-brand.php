@@ -12,25 +12,42 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     echo '<img src="' . get_template_directory_uri() . '/assets/img/block-preview/' . $block['data']['block_preview_img'] . '" alt="">';
 
   ?>
-<section class="hero-brand">
+  
+  <section class="hero-brand">
     <div class="hero-brand-wrapper">
-        <div class="hero-image">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/brand-page.png" alt="">
-        </div>
-        <div class="hero-caption">
-            <div class="container">
-                <div class="content-block text-white">
-                    <h1>Ajinomoto® Frozen Food</h1>
-                    <p>Aliquam lacinia est ultrices, ultricies magna maximus, tincidunt lectus. In viverra erat ligula, a fringilla tellus dictum vel. Aliquam erat volutpat.</p>
-                    <div class="btn-wrapper">
-                        <a href="#" class="btn btn-white">Get in Touch</a>
-                        <a href="#" class="btn btn-outline-white">View Products</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-</section>
-<?php
+      <?php
+
+      if ($image = get_field('banner_image')) {
+        echo '<div class="hero-image">';
+        echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
+        echo '</div>';
+      }
+
+      echo '<div class="hero-caption"><div class="container"><div class="content-block text-white">';
+
+      if ($heading = get_field('heading')) {
+        echo '<h1>' . $heading . '</h1>';
+      }
+
+      if ($description = get_field('description')) {
+        echo '<p>' . $description . '</p>';
+      }
+
+      if ($button = get_field('button')) {
+
+        $type = get_field('button_type');
+        $target = ($button['target']) ? 'target="_blank"' : '';
+
+        echo '<div class="btn-wrapper">';
+        echo '<a href="' . $button['url'] . '" class="btn ' . $type . '" ' . $target . '>' . $button['title'] . '</a>';
+        echo '</div>';
+      }
+      echo '</div></div></div>';
+      ?>
+
+    </div>
+  </section>
+  <?php
 endif;
 require get_template_directory() . '/inc/block-end.php';
 ?>

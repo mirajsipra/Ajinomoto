@@ -11,141 +11,63 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
   if (!empty($block['data']['block_preview_img']))
     echo '<img src="<?php echo get_template_directory_uri(); ?>/' . get_template_directory_uri() . '/assets/img/block-preview/' . $block['data']['block_preview_img'] . '" alt="">';
 
-  $row_direction = (get_field('reverse_column')) ? 'flex-lg-row-reverse' : '';
+  $full_width_image = (get_field('full_width_image')) ? 'content-with-full-image--filled' : '';
+  $row_direction = (get_field('column_reverse')) ? 'flex-column-reverse' : '';
 
+  $description = get_field('description');
+  $button = get_field('button');
   ?>
- <section class="content-with-full-image">
-  <div class="content-with-full-image__text-content">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-5">
-          <div class="title-block">
-            <h1>We help Asian Restaurants grow and thrive</h1>
-          </div>
-        </div>
-        <div class="col-md-7">
-          <div class="content-block">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris tempus lectus felis, eget ornare magna
-            congue vel. Cras bibendum lobortis felis, sit amet ullamcorper metus
-            tristique quis. Phasellus
-            commodo mauris libero.<br><br>
 
-            Fusce aliquet tortor vitae ante efficitur, ac convallis Leo tempus. Suspendisse potenti. Pellentesque
-            interdum mollis ipsum nec pellentesque. Mauris scelerisque feugiat purus eu
-            ultricies. Vestibulum
-            pharetra nibh id felis tempus dapibus.
-          </div>
-          <div class="btn-wrapper">
-            <a href="#" class="btn btn-black">Call to Action</a>
-          </div>
-        </div>
+  <section class="content-with-full-image <?php echo $full_width_image; ?> <?php echo $row_direction; ?>">
+
+    <div class="content-with-full-image__text-content <?php the_field('background_color'); ?>">
+      <div class="container">
+
+        <?php
+        echo '<div class="row">';
+        // Heading
+        if ($heading = get_field('heading')) {
+          echo '<div class="col-md-5"><div class="title-block"><h1>' . $heading . '</h1></div></div>';
+        }
+
+        // Content
+        if ($description || $button) {
+          echo '<div class="col-md-7">';
+          if ($description) {
+            echo '<div class="content-block">' . $description . '</div>';
+          }
+
+          if ($button) {
+            $target = ($button['target']) ? 'target="_blank"' : '';
+            echo '<div class="btn-wrapper "><a href="' . $button['url'] . '" class="btn btn-black" ' . $target . '>' . $button['title'] . '</a></div>';
+          }
+          echo '</div>';
+        }
+
+        echo '</div>';
+
+        if ($pattern = get_field('show_content_pattern_image')) {
+          echo ' <div class="content-with-full-image__pattern"><div class="image-ratio image-ratio--square">';
+          echo '<img src="' . get_template_directory_uri() . '/assets/img/content-with-full-image--pattern.png" alt="">';
+          echo '</div></div>';
+        }
+
+        ?>
       </div>
     </div>
-  </div>
-  <div class="content-with-full-image__image">
-    <div class="container">
-      <div class="image-wrapper">
-        <div class="image-ratio image-ratio--square">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/img/static-banner.png" alt="">
-        </div>
+
+    <div class="content-with-full-image__image">
+      <div class="container">
+        <?php
+        if ($image = get_field('image')) {
+          echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square">';
+          echo wp_get_attachment_image($image, 'full', false, ['class' => 'full d-none d-lg-block']);
+          echo '</div></div>';
+        }
+        ?>
       </div>
     </div>
-  </div>
-</section>
- <!-- Two BG option for __text-content if content-with-full-image--filled class is added
-    BG options are --------- bg-charcoal or bg-red -------->
-<!-- <section class="content-with-full-image content-with-full-image--filled flex-column-reverse">
-
-   <div class="content-with-full-image__text-content bg-charcoal">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-5">
-          <div class="title-block">
-            <h1>We help Asian Restaurants grow and thrive</h1>
-          </div>
-        </div>
-        <div class="col-md-7">
-          <div class="content-block">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris tempus lectus felis, eget ornare magna
-            congue vel. Cras bibendum lobortis felis, sit amet ullamcorper metus
-            tristique quis. Phasellus
-            commodo mauris libero.<br><br>
-
-            Fusce aliquet tortor vitae ante efficitur, ac convallis Leo tempus. Suspendisse potenti. Pellentesque
-            interdum mollis ipsum nec pellentesque. Mauris scelerisque feugiat purus eu
-            ultricies. Vestibulum
-            pharetra nibh id felis tempus dapibus.
-          </div>
-          <div class="btn-wrapper">
-            <a href="#" class="btn btn-black">Call to Action</a>
-          </div>
-        </div>
-      </div>
-      <div class="content-with-full-image__pattern">
-        <div class="image-ratio image-ratio--square">
-          <img src="<?php //echo get_template_directory_uri(); ?>/assets/img/content-with-full-image--pattern.png" alt="">
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="content-with-full-image__image">
-    <div class="container">
-      <div class="image-wrapper">
-        <div class="image-ratio image-ratio--square">
-          <img src="<?php //echo get_template_directory_uri(); ?>/assets/img/static-banner.png" alt="">
-        </div>
-      </div>
-    </div>
-  </div> 
-</section> -->
-
-  <!-- Two BG option for __text-content if content-with-full-image--filled class is added
-      BG options are --------- bg-charcoal or bg-red -------->
-      
-<!-- <section class="content-with-full-image content-with-full-image--filled">
-  <div class="content-with-full-image__text-content bg-red">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-5">
-          <div class="title-block">
-            <h1>We help Asian Restaurants grow and thrive</h1>
-          </div>
-        </div>
-        <div class="col-md-7">
-          <div class="content-block">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris tempus lectus felis, eget ornare magna
-            congue vel. Cras bibendum lobortis felis, sit amet ullamcorper metus
-            tristique quis. Phasellus
-            commodo mauris libero.<br><br>
-
-            Fusce aliquet tortor vitae ante efficitur, ac convallis Leo tempus. Suspendisse potenti. Pellentesque
-            interdum mollis ipsum nec pellentesque. Mauris scelerisque feugiat purus eu
-            ultricies. Vestibulum
-            pharetra nibh id felis tempus dapibus.
-          </div>
-          <div class="btn-wrapper">
-            <a href="#" class="btn btn-black">Call to Action</a>
-          </div>
-        </div>
-      </div>
-      <div class="content-with-full-image__pattern">
-        <div class="image-ratio image-ratio--square">
-          <img src="<?php //echo get_template_directory_uri(); ?>/assets/img/content-with-full-image--pattern.png" alt="">
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="content-with-full-image__image">
-    <div class="container">
-      <div class="image-wrapper">
-        <div class="image-ratio image-ratio--square">
-          <img src="<?php //echo get_template_directory_uri(); ?>/assets/img/static-banner.png" alt="">
-        </div>
-      </div>
-    </div>
-  </div>
-</section> -->
-
+  </section>
 
   <?php
 endif;

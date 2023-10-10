@@ -145,8 +145,8 @@ function register_acf_block_types() {
       'block_preview_img'  => 'block.jpg'
     ],
     [
-      'name'               => 'recomended-products',
-      'title'              => 'Recomended Prodcuts',
+      'name'               => 'recommended-products',
+      'title'              => 'Recommended Products',
       'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
       'block_preview_img'  => 'block.jpg'
     ],

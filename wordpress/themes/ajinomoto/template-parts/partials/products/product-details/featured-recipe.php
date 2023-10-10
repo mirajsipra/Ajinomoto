@@ -1,3 +1,4 @@
+
 <section class="featured-recipes">
   <div class="container">
     <div class="title-block text-white mb-lg-5 mb-4 pb-3">

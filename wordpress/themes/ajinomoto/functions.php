@@ -65,47 +65,47 @@ require get_template_directory() . '/inc/wordpress-menu-nav-walker.php';
 // Custom Post Type
 require get_template_directory() . '/inc/custom-posts-type-init.php';
 
-function filter_recipes_callback() {
-    // Retrieve selected taxonomy values from the AJAX request
-    $selected_values = $_POST['selectedValues'];
+// function filter_recipes_callback() {
+//     // Retrieve selected taxonomy values from the AJAX request
+//     $selected_values = $_POST['selectedValues'];
   
-    $args = array(
-      'post_type' => 'product',
-      'posts_per_page' => -1,
-      'tax_query' => array(
-        'relation' => 'AND',
-      ),
-    );
+//     $args = array(
+//       'post_type' => 'product',
+//       'posts_per_page' => -1,
+//       'tax_query' => array(
+//         'relation' => 'AND',
+//       ),
+//     );
   
-    // Build the tax_query based on selected values
-    foreach ($selected_values as $taxonomy_name => $selected_terms) {
-      if (!empty($selected_terms)) {
-        $args['tax_query'][] = array(
-          'taxonomy' => $taxonomy_name,
-          'field' => 'slug',
-          'terms' => $selected_terms,
-        );
-      }
-    }
+//     // Build the tax_query based on selected values
+//     foreach ($selected_values as $taxonomy_name => $selected_terms) {
+//       if (!empty($selected_terms)) {
+//         $args['tax_query'][] = array(
+//           'taxonomy' => $taxonomy_name,
+//           'field' => 'slug',
+//           'terms' => $selected_terms,
+//         );
+//       }
+//     }
   
-    $recipes = new WP_Query($args);
+//     $recipes = new WP_Query($args);
   
-    if ($recipes->have_posts()):
-      while ($recipes->have_posts()):
-        $recipes->the_post();
-        // Display recipe content here
-        the_title();
-        // Add other recipe information you want to display
-      endwhile;
-    else:
-      echo 'No recipes found.';
-    endif;
+//     if ($recipes->have_posts()):
+//       while ($recipes->have_posts()):
+//         $recipes->the_post();
+//         // Display recipe content here
+//         the_title();
+//         // Add other recipe information you want to display
+//       endwhile;
+//     else:
+//       echo 'No recipes found.';
+//     endif;
   
-    wp_reset_postdata();
+//     wp_reset_postdata();
   
-    die();
-  }
+//     die();
+//   }
   
-  add_action('wp_ajax_filter_recipes', 'filter_recipes_callback');
-  add_action('wp_ajax_nopriv_filter_recipes', 'filter_recipes_callback');
+//   add_action('wp_ajax_filter_recipes', 'filter_recipes_callback');
+//   add_action('wp_ajax_nopriv_filter_recipes', 'filter_recipes_callback');
   
