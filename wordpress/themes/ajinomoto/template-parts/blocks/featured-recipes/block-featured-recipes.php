@@ -22,7 +22,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
   <div class="container">
     <?php
     if ($heading = get_field('heading')) {
-      echo '<div class="title-block text-white mb-lg-5 mb-4 pb-3"><h2>' . $heading . '</h2>';
+      echo '<div class="title-block text-white mb-lg-5 mb-4 pb-3"><h2>' . $heading . '</h2></div>';
     }
     ?>
   

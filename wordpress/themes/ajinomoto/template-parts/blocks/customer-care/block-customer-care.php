@@ -15,28 +15,24 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 <section class="customer-care page-product-detail">
   <div class="container">
     <div class="customer-care__text-content">
-      <div class="title-block">
-        <h2>Customer Care</h2>
-      </div>
-      <div class="content-block">
-        <p>
-          For questions, suggestions, compliments and concerns regarding our products:<br>
-          <span class="font-bold text-decoration-underline">Customer Feedback Form</span><br><br>
-          Business Opportunities/Inquiries: <span class="font-bold text-decoration-underline"><a
-              href="mailto:customercare@ajinomotofoods.com"> customercare@ajinomotofoods.com</a></span>
-          <br><br>
-          Ajinomoto Works for Life: We care about our environment.<br class="d-lg-block d-none">
-          For Environmental questions or concerns, please email:<br> <span class="font-bold text-decoration-underline">
-            <a href="mailto:environment@ajinomotofoods.com">environment@ajinomotofoods.com</a></span>
-        </p>
-      </div>
+      <?php
+      if ($heading = get_field('heading')) {
+        echo '<div class="title-block"><h2>' . $heading . '</h2></div>';
+      }
+      if ($description = get_field('description')) {
+        echo '<div class="content-block">' . $description . '</div>';
+      }
+      ?>
     </div>
   </div>
-  <div class="customer-care__image">
-    <div class="image-ratio image-ratio--square">
-      <img src="<?php echo get_template_directory_uri(); ?>/assets/img/customer-care.png" alt="">
-    </div>
-  </div>
+  <?php
+   if ($image = get_field('image')) {
+    echo '<div class="customer-care__image"><div class="image-ratio image-ratio--square">';
+    echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
+    echo '</div></div>';
+  }
+  ?>
+
 </section>
 
 <?php

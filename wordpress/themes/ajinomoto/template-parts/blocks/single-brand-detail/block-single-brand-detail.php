@@ -10,33 +10,52 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
   if (!empty($block['data']['block_preview_img']))
     echo '<img src="' . get_template_directory_uri() . '/assets/img/block-preview/' . $block['data']['block_preview_img'] . '" alt="">';
+
+    $sub_heading = get_field('sub_heading');
+    $heading = get_field('heading');
+    $description = get_field('description');
+    $button = get_field('button');
+    $target = ($button['target']) ? 'target="blank"' : '' ;
 ?>
-<section class="brand-detail">
+<section class="brand-detail" id="<?php echo $block['id']; ?>">
   <div class="container">
     <div class="row">
-      <div class="brand-detail__text-content">
-        <h6 class="h6-lg">FLAVOR INNOVATION</h6>
-        <h2 class="font-retail">HONDASHI®, from real ingredient to flavor</h2>
-        <p>Aliquam lacinia est ultrices, ultricies magna maximus, tincidunt lectus. In viverra erat ligula, a fringilla
-          tellus dictum vel. Aliquam erat volutpat. Aliquam lacinia est ultrices,
-          ultricies magna
-          maximus, tincidunt lectus. In viverra erat ligula, a fringilla tellus dictum vel. Aliquam erat volutpat.</p>
-        <div class="btn-wrapper">
-          <a href="#" class="btn btn-black">Call to Action</a>
+    <?php if ($sub_heading || $heading || $description || $button) : ?>
+        <div class="brand-detail__text-content">
+          <?php if ($sub_heading) : ?>
+            <h6 class="h6-lg"><?php echo $sub_heading; ?></h6>
+          <?php endif; ?>
+          <?php if ($heading) : ?>
+            <h2 class="font-retail"><?php echo $heading; ?></h2>
+          <?php endif; ?>
+          <?php if ($description) : ?>
+            <p><?php echo $description; ?></p>
+          <?php endif; ?>
+          <?php if ($button) : ?>
+            <div class="btn-wrapper">
+              <a href="<?php echo $button['url']; ?>" class="btn btn-black" <?php echo $target; ?>><?php echo $button['title']; ?></a>
+            </div>
+          <?php endif; ?>
+      </div>
+    <?php endif; ?>
+
+    <div class="brand-detail__images">
+    <?php if ($image_1 = get_field('image_1')) : ?>
+      <div class="brand-detail__images--1 d-none d-md-block">
+        <div class="image-ratio image-ratio--square">
+          <?php echo wp_get_attachment_image($image_1, 'full', false, ['class' => 'full']); ?>
         </div>
       </div>
-      <div class="brand-detail__images">
-        <div class="brand-detail__images--1 d-none d-md-block">
-          <div class="image-ratio image-ratio--square">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/brand-detail-1.png" alt="">
-          </div>
-        </div>
-        <div class="brand-detail__images--2">
-          <div class="image-ratio image-ratio--square">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/brand-detail-2.png" alt="">
-          </div>
+    <?php endif; ?>
+    <?php if ($image_2 = get_field('image_2')) : ?>
+      <div class="brand-detail__images--2">
+        <div class="image-ratio image-ratio--square">
+          <?php echo wp_get_attachment_image($image_2, 'full', false, ['class' => 'full']); ?>
         </div>
       </div>
+    <?php endif; ?>
+
+    </div>
     </div>
   </div>
 </section>

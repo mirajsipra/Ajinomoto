@@ -109,8 +109,8 @@ function register_acf_block_types() {
       'block_preview_img'  => 'block.jpg'
     ],
     [
-      'name'               => 'accordion',
-      'title'              => 'Accordion',
+      'name'               => 'faq',
+      'title'              => 'Faq',
       'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
       'block_preview_img'  => 'block.jpg'
     ],
@@ -122,7 +122,7 @@ function register_acf_block_types() {
     ],
     [
       'name'               => 'customer-care',
-      'title'              => 'Customer Cre',
+      'title'              => 'Customer Care',
       'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
       'block_preview_img'  => 'block.jpg'
     ],
