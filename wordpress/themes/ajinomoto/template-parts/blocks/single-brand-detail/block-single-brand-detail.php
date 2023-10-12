@@ -15,7 +15,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     $heading = get_field('heading');
     $description = get_field('description');
     $button = get_field('button');
-    $target = ($button['target']) ? 'target="blank"' : '' ;
+    
 ?>
 <section class="brand-detail" id="<?php echo $block['id']; ?>">
   <div class="container">
@@ -31,7 +31,9 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
           <?php if ($description) : ?>
             <p><?php echo $description; ?></p>
           <?php endif; ?>
-          <?php if ($button) : ?>
+          <?php if ($button) :
+            $target = ($button['target']) ? 'target="blank"' : '' ;
+           ?>
             <div class="btn-wrapper">
               <a href="<?php echo $button['url']; ?>" class="btn btn-black" <?php echo $target; ?>><?php echo $button['title']; ?></a>
             </div>

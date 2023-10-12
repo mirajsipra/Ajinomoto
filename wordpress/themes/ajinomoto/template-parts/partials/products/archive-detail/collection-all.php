@@ -1,184 +1,86 @@
+<?php
+$args = array(
+    'post_type' => 'product',
+    'posts_per_page' => -1,
+    'tax_query' => array(
+        'relation' => 'OR',
+    ),
+);
+$taxonomies = get_object_taxonomies('product');
+
+// Initialize a variable to keep track of the selected filters
+$selectedFilters = array();
+
+foreach ($taxonomies as $taxonomy) {
+    $taxonomy_name = $taxonomy;
+
+    if (isset($_GET[$taxonomy_name]) && is_array($_GET[$taxonomy_name])) {
+        // Handle an array of values for the same taxonomy
+        $terms = $_GET[$taxonomy_name];
+
+        if (!empty($terms)) {
+            $args['tax_query'][] = array(
+                'taxonomy' => $taxonomy_name,
+                'field' => 'slug',
+                'terms' => $terms,
+                'operator' => 'IN',
+            );
+
+            // Store the selected filter values
+            $selectedFilters[$taxonomy_name] = $terms;
+
+            if (isset($_GET['clear_filters'])) {
+                $clearUrl = remove_query_arg(array_keys($_GET), get_permalink());
+                wp_redirect($clearUrl);
+                exit();
+            }
+        }
+    }
+}
+
+
+$recipes = new WP_Query($args);
+$totalProducts = $recipes->found_posts;
+if ($recipes->have_posts()):
+
+?>
 <section class="collections-all">
   <div class="container">
     <div class="collections-all__top-row mb-4 mb-md-2">
       <div class="products-count">
-        <p>19 Products</p>
+        <p><?php echo $totalProducts; ?> Products</p>
       </div>
       <div class="filter-close-button">
-        <button type="button" class="btn btn-reset">Clear All Filters X</button>
+        <a href="?clear_filters=1" class="btn btn-reset">Clear All Filters X</a>
       </div>
     </div>
     <div class="row gx-3">
+    <?php while ($recipes->have_posts()): $recipes->the_post() ?>
         <div class="col-xxl-3 col-lg-4 col-6">
             <div class="product-card">
-                <a href="#" class="product-card__inner">
+                <a href="<?php the_permalink(); ?>" class="product-card__inner">
+                    <?php if (has_post_thumbnail()): ?>
                     <div class="product-thumbnail bg-light">
                         <div class="image-ratio image-ratio--square image-ratio--contain">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-thumbnail-1.png" alt="">
+                           <?php echo wp_get_attachment_image(get_post_thumbnail_id(), 'full', false, ['class' => 'full']); ?>
                         </div>
                     </div>
+                    <?php endif; ?>
                     <div class="product-meta text-center">
-                        <h5>Pork & Chicken Gyoza
-                            Tray</h5>
+                        <h5><?php the_title(); ?></h5>
                     </div>
                 </a>
             </div>
         </div>
-        <div class="col-xxl-3 col-lg-4 col-6">
-            <div class="product-card">
-                <a href="#" class="product-card__inner">
-                    <div class="product-thumbnail bg-light">
-                        <div class="image-ratio image-ratio--square image-ratio--contain">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-thumbnail-2.png" alt="">
-                        </div>
-                    </div>
-                    <div class="product-meta text-center">
-                        <h5>Seafood Gyoza Tray</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="col-xxl-3 col-lg-4 col-6">
-            <div class="product-card">
-                <a href="#" class="product-card__inner">
-                    <div class="product-thumbnail bg-light">
-                        <div class="image-ratio image-ratio--square image-ratio--contain">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-thumbnail-3.png" alt="">
-                        </div>
-                    </div>
-                    <div class="product-meta text-center">
-                        <h5>Vegetable Gyoza Tray</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="col-xxl-3 col-lg-4 col-6">
-            <div class="product-card">
-                <a href="#" class="product-card__inner">
-                    <div class="product-thumbnail bg-light">
-                        <div class="image-ratio image-ratio--square image-ratio--contain">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-thumbnail-4.png" alt="">
-                        </div>
-                    </div>
-                    <div class="product-meta text-center">
-                        <h5>Pork & Chicken Gyoza Family Pack</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="col-xxl-3 col-lg-4 col-6">
-            <div class="product-card">
-                <a href="#" class="product-card__inner">
-                    <div class="product-thumbnail bg-light">
-                        <div class="image-ratio image-ratio--square image-ratio--contain">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-thumbnail-5.png" alt="">
-                        </div>
-                    </div>
-                    <div class="product-meta text-center">
-                        <h5>Chicken Potstickers</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="col-xxl-3 col-lg-4 col-6">
-            <div class="product-card">
-                <a href="#" class="product-card__inner">
-                    <div class="product-thumbnail bg-light">
-                        <div class="image-ratio image-ratio--square image-ratio--contain">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-thumbnail-6.png" alt="">
-                        </div>
-                    </div>
-                    <div class="product-meta text-center">
-                        <h5>Yakitori Chicken with Japanese
-                            Style Fried Rice</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="col-xxl-3 col-lg-4 col-6">
-            <div class="product-card">
-                <a href="#" class="product-card__inner">
-                    <div class="product-thumbnail bg-light">
-                        <div class="image-ratio image-ratio--square image-ratio--contain">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-thumbnail-7.png" alt="">
-                        </div>
-                    </div>
-                    <div class="product-meta text-center">
-                        <h5>Tokyo Style Shoyu Ramen with Chicken</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="col-xxl-3 col-lg-4 col-6">
-            <div class="product-card">
-                <a href="#" class="product-card__inner">
-                    <div class="product-thumbnail bg-light">
-                        <div class="image-ratio image-ratio--square image-ratio--contain">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-thumbnail-8.png" alt="">
-                        </div>
-                    </div>
-                    <div class="product-meta text-center">
-                        <h5>HONDASHI® 2.11oz Bottle</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="col-xxl-3 col-lg-4 col-6">
-            <div class="product-card">
-                <a href="#" class="product-card__inner">
-                    <div class="product-thumbnail bg-light">
-                        <div class="image-ratio image-ratio--square image-ratio--contain">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-thumbnail-9.png" alt="">
-                        </div>
-                    </div>
-                    <div class="product-meta text-center">
-                        <h5>HONDASHI® 4.23oz Box</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="col-xxl-3 col-lg-4 col-6">
-            <div class="product-card">
-                <a href="#" class="product-card__inner">
-                    <div class="product-thumbnail bg-light">
-                        <div class="image-ratio image-ratio--square image-ratio--contain">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-thumbnail-10.png" alt="">
-                        </div>
-                    </div>
-                    <div class="product-meta text-center">
-                        <h5>Gyoza Dipping Sauce</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="col-xxl-3 col-lg-4 col-6">
-            <div class="product-card">
-                <a href="#" class="product-card__inner">
-                    <div class="product-thumbnail bg-light">
-                        <div class="image-ratio image-ratio--square image-ratio--contain">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-thumbnail-11.png" alt="">
-                        </div>
-                    </div>
-                    <div class="product-meta text-center">
-                        <h5>Karaage</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="col-xxl-3 col-lg-4 col-6">
-            <div class="product-card">
-                <a href="#" class="product-card__inner">
-                    <div class="product-thumbnail bg-light">
-                        <div class="image-ratio image-ratio--square image-ratio--contain">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-thumbnail-1.png" alt="">
-                        </div>
-                    </div>
-                    <div class="product-meta text-center">
-                        <h5>Pork & Chicken Gyoza Family Pack</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
+    <?php endwhile; ?>
     </div>
   </div>
 </section>
+
+<?php
+else:
+    echo 'No recipes found.';
+endif;
+
+wp_reset_postdata();
+?>

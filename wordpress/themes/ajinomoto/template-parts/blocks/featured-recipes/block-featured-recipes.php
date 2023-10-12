@@ -35,17 +35,22 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             <div class="featured-recipes__card">
             <?php
             if (has_post_thumbnail($recipe_id)) {
-                echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square">';
-                echo wp_get_attachment_image(get_post_thumbnail_id($recipe_id), 'full', false, ['class' => 'full']);
-                echo '</div></div>';
+              echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square">';
+              echo wp_get_attachment_image(get_post_thumbnail_id($recipe_id), 'full', false, ['class' => 'full']);
+              echo '</div></div>';
             }
+
+            echo '<div class="featured-meta text-white">';
+            echo '<h4 class="fw-bold pb-lg-4 pb-2">' . get_the_title($recipe_id) . '</h4>';
+            if ($serving_size= get_field('description_serving_size', $recipe_id)) {
+              echo ' <p>' . __('Serving Size:', 'ajinimoto') . $serving_size . '</p>';
+            }
+            if ($pre_time= get_field('description_pre_time', $recipe_id)) {
+              echo ' <p  class="pb-lg-2 mb-lg-1">' . __('Pre Time:', 'ajinimoto') . $pre_time . '</p>';
+            }
+            echo '</div>';
             ?>
-  
-              <div class="featured-meta text-white">
-                <h4 class="fw-bold pb-lg-4 pb-2"><?php echo get_the_title($recipe_id); ?></h4>
-                <p>Serving Size: 3</p>
-                <p class="pb-lg-2 mb-lg-1">Pre Time: 60 mins</p>
-              </div>
+
             </div>
           </div>
         <?php endforeach; ?>

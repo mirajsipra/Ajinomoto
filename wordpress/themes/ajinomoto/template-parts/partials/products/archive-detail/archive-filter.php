@@ -2,8 +2,6 @@
 $hide_filter = get_field('group_product_archive_hide_filter', 'option');
 
 if(!$hide_filter) :
-
-
 ?>
 
 <section class="filters-tab">
@@ -11,11 +9,9 @@ if(!$hide_filter) :
   <form method="get" action="<?php echo esc_url(home_url('/products')); ?>" id="recipe-filter-form">
     <ul class="nav nav-tabs" id="filtersTab" role="tablist">
       <?php
-      // Get taxonomies associated with the 'recipe' post type
-      $taxonomies = get_object_taxonomies('product');
 
-      // Set a default taxonomy for the active tab
-      $default_taxonomy = $taxonomies[0]; // You can change this to another taxonomy if needed
+      $taxonomies = get_object_taxonomies('product');
+      $default_taxonomy = $taxonomies[0]; 
 
       // Loop through the taxonomies to create tabs
       foreach ($taxonomies as $taxonomy) {
@@ -42,7 +38,7 @@ if(!$hide_filter) :
   </div>
   <div class="tab-content" id="filtersTabContent">
     <?php
-    // Loop through the taxonomies to create tab content
+   
     foreach ($taxonomies as $taxonomy) {
       $taxonomy_object = get_taxonomy($taxonomy);
       $taxonomy_name = $taxonomy_object->name;
@@ -70,8 +66,10 @@ if(!$hide_filter) :
               $checked = isset($_GET[$taxonomy_name]) && in_array($term->slug, (array)$_GET[$taxonomy_name]) ? 'checked' : '';
 
               // Output the filter block HTML
+              echo '<label><input type="checkbox" name="' . esc_attr($taxonomy_name) . '[]" value="' . esc_attr($term->slug) . '" ' . $checked . ' onchange="submitForm()"> </label><br>';
               ?>
-            <input type="radio" name="<?php echo esc_attr($taxonomy_name); ?>" value="<?php echo esc_attr($term->slug); ?>" <?php echo esc_attr($checked); ?>>
+             
+           
             <div class="filter-block">
                 <a href="#" class="filter-block__inner">
                     <div class="image-wrapper">
@@ -97,79 +95,37 @@ if(!$hide_filter) :
 </form>
 </section>
 
-<div id="recipe-results"></div>
 
+<script type="text/javascript">
+    function submitForm() {
+        const form = document.getElementById("recipe-filter-form");
+        const selectedFilters = {};
+
+        // Loop through the checkboxes and collect selected values
+        form.querySelectorAll('input[type="checkbox"]:checked').forEach((checkbox) => {
+            const name = checkbox.getAttribute("name");
+            const value = checkbox.getAttribute("value");
+
+            if (!selectedFilters[name]) {
+                selectedFilters[name] = [];
+            }
+
+            selectedFilters[name].push(value);
+        });
+
+        // Build the URL with selected checkboxes
+        const queryParams = new URLSearchParams();
+        for (const key in selectedFilters) {
+            queryParams.set(key, selectedFilters[key].join(","));
+        }
+
+        const currentUrl = new URL(window.location);
+        currentUrl.search = queryParams.toString();
+        window.history.pushState({}, '', currentUrl);
+
+        // Submit the form
+        form.submit();
+    }
+</script>
 <?php endif; ?>
 
-
-
-<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-
-<script>
-    jQuery(document).ready(function ($) {
-    jQuery('#recipe-filter-form').on('submit', function (e) {
-        e.preventDefault();
-        
-        var filterData = {
-            action: 'filter_recipes',
-            type_rec: jQuery('#recipe_type').val(),
-            size_rec: jQuery('#recipe_size').val()
-        };
-
-        jQuery.ajax({
-            type: 'POST',
-            url: '<?php //echo admin_url('admin-ajax.php'); ?>',
-            data: filterData,
-            success: function (response) {
-                jQuery('#recipe-results').html(response);
-            }
-        });
-    });
-});
-
-</script> 
-
-
-<!-- <script type="text/javascript">
-    jQuery(document).ready(function ($) {
-  // Function to update results
-  function updateResults() {
-    // Get selected taxonomy values
-    var selectedValues = {};
-    jQuery('input[name^="taxonomy"]').each(function () {
-      var taxonomyName = jQuery(this).attr('name');
-      selectedValues[taxonomyName] = [];
-      jQuery('input[name="' + taxonomyName + '"]:checked').each(function () {
-        selectedValues[taxonomyName].push(jQuery(this).val());
-      });
-    });
-
-    // Prepare data for AJAX request
-    var filterData = {
-      action: 'filter_recipes',
-      selectedValues: selectedValues,
-    };
-
-    // Perform the AJAX request
-    jQuery.ajax({
-      type: 'POST',
-      url: '<?php echo admin_url('admin-ajax.php'); ?>',
-      data: filterData,
-      success: function (response) {
-        jQuery('#recipe-results').html(response);
-        
-        // Update the URL with query parameters
-       
-      },
-    });
-  }
-
-  // Event listener for checkbox clicks
-  jQuery('input[type="radio"]').on('change', function () {
-    updateResults();
-});
-
-  // Initialize results on page load
-  updateResults();
-});
-</script> -->

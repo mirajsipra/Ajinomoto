@@ -12,178 +12,43 @@
             </nav>
           </div>
           <div class="product-title mt-3">
-            <h1 class="font-retail">Yakitori Chicken Fried Rice</h1>
+            <h1 class="font-retail"><?php the_title(); ?></h1>
           </div>
         </div>
       </div>
+      <?php
+          $gallery = get_field('description_gallery');
+          $image_output = $thumbnail_output = '';
+          if (!empty($gallery)) {
+            foreach ($gallery as $image) {
+              if ($image){
+                $image_output .= '<div class="swiper-slide"><div class="product-detail__image"><div class="image-ratio image-ratio--square">'; 
+                $image_output .= wp_get_attachment_image($image, 'full', false, ['class'=> 'full']); 
+                $image_output .= '</div></div></div>'; 
+
+                $thumbnail_output .= '<div class="swiper-slide"><div class="product-detail__thumbs"><div class="image-ratio image-ratio--square">'; 
+                $thumbnail_output .= wp_get_attachment_image($image, 'full', false, ['class'=> 'full']); 
+                $thumbnail_output .= '</div></div></div>'; 
+            }
+          }
+        }
+        if (!empty($gallery)) :
+      ?>
       <div class="product-detail__swiper">
         <div class="swiper product-detail__main-swiper">
           <div class="swiper-wrapper">
-            <div class="swiper-slide">
-              <div class="product-detail__image">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-1.png">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__image">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-2.png">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__image">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-3.png">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__image">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-4.png">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__image">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-5.png">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__image">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-6.png">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__image">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-2.png">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__image">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-4.png">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__image">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-6.png">
-                </div>
-              </div>
-            </div>
-
+          <?php echo $image_output; ?>
           </div>
           <div class="swiper-button-next">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15.676" height="27.501" viewBox="0 0 15.676 27.501">
-              <g id="Border" transform="translate(0 27.501) rotate(-90)">
-                <path id="Border-2" data-name="Border"
-                  d="M15.676,13.75,1.974,27.5,0,25.521l11.815-11.8L.031,1.948,1.974,0Z"
-                  transform="translate(27.501) rotate(90)" fill="#fff">
-              </g>
-            </svg>
+            <?php  get_template_part('template-parts/svgs/svg-icon', 'swiper-prev'); ?>
           </div>
           <div class="swiper-button-prev">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15.676" height="27.501" viewBox="0 0 15.676 27.501">
-              <g id="Border" transform="translate(15.676) rotate(90)">
-                <path id="Border-2" data-name="Border"
-                  d="M15.676,13.75,1.974,27.5,0,25.521l11.815-11.8L.031,1.948,1.974,0Z"
-                  transform="translate(27.501) rotate(90)" fill="#fff">
-              </g>
-            </svg>
+           <?php  get_template_part('template-parts/svgs/svg-icon', 'swiper-next'); ?>
           </div>
         </div>
         <div class="swiper product-detail__thumbs-nav">
           <div class="swiper-wrapper">
-            <div class="swiper-slide">
-              <div class="product-detail__thumbs">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-1.png" class="thumb-img">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__thumbs">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-2.png" class="thumb-img">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__thumbs">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-3.png" class="thumb-img">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__thumbs">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-4.png" class="thumb-img">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__thumbs">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-5.png" class="thumb-img">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__thumbs">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-6.png" class="thumb-img">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__thumbs">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-2.png" class="thumb-img">
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="product-detail__thumbs">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-4.png" class="thumb-img">
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="product-detail__thumbs">
-                <div class="image-ratio image-ratio--square">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-detail-img-6.png" class="thumb-img">
-                </div>
-              </div>
-            </div>
-
+          <?php echo $thumbnail_output; ?>
           </div>
         </div>
         <div class="logo-wrapper">
@@ -192,22 +57,41 @@
           </div>
         </div>
       </div>
+      <?php endif; ?>
     </div>
     <div class="col-lg-6">
       <div class="product-detail__content">
         <div class="product-detail__content--inner">
           <div class="breadcrumb-wrapper d-none d-lg-block">
-            <nav aria-label="breadcrumb">
-              <ol class="breadcrumb m-0">
-                <li class="breadcrumb-item text-red font-bold"><a href="#">PRODUCTS</a></li>
-                <li class="breadcrumb-item text-red font-bold active" aria-current="page">RICE</li>
-              </ol>
-            </nav>
+          <?php
+              $product = get_queried_object();
+              if (is_a($product, 'WP_Post') && 'product' === $product->post_type) {
+
+                  $taxonomies = get_object_taxonomies($product->post_type);
+                  if (!empty($taxonomies)) {
+                      $product_taxonomy = $taxonomies[0];
+                      
+                      // Get the terms associated with the current product
+                      $product_terms = wp_get_post_terms($product->ID, $product_taxonomy);
+                      if (!empty($product_terms)) {
+                          $product_term = $product_terms[0];
+                          
+                          echo '<nav aria-label="breadcrumb">';
+                          echo '<ol class="breadcrumb m-0">';
+                          echo '<li class="breadcrumb-item text-red font-bold"><a href="' . get_post_type_archive_link('product') . '">PRODUCTS</a></li>';
+                          echo '<li class="breadcrumb-item text-red font-bold active" aria-current="page">' . esc_html($product_term->name) . '</li>';
+                          echo '</ol>';
+                          echo '</nav>';
+                      }
+                  }
+              }
+          ?>
+
           </div>
           <div class="product-title d-none d-lg-block">
-            <h1 class="font-retail">Yakitori Chicken Fried Rice</h1>
+            <h1 class="font-retail"><?php the_title(); ?></h1>
           </div>
-          <div class="product-swatches">
+          <!-- <div class="product-swatches">
             <div class="product-swatches__title">
               <h5 class="font-bold">Available Sizes:</h5>
             </div>
@@ -227,12 +111,20 @@
                 </li>
               </ul>
             </div>
-          </div>
-          <div class="btn-wrapper"><a href="#" class="btn btn-charcoal">Shop Now</a></div>
-          <div class="content-block">
-            <p class="copy-md">Made with grilled white meat and tender vegetables in an authentic savory sauce.<br><br>
-              Ready in 3 minutes. Includes 6 servings.</p>
-          </div>
+          </div> -->
+          <?php 
+           if ($button = get_field('description_button')) {
+            echo '<div class="btn-wrapper">';
+            $target = ($button['target']) ? 'target="_blank"' : '';
+            echo '<a href="' . $button['url'] . '" class="btn btn-charcoal" ' . $target . '>' . $button['title'] . '</a>';
+            echo '</div>';
+           }
+
+           if ($description = get_field('description_product_description')) {
+            echo '<div class="content-block"><p class="copy-md">' . $description . '</p></div>';
+           }
+        ?>
+      
         </div>
       </div>
     </div>
