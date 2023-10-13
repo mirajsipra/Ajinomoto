@@ -1987,6 +1987,26 @@
                                     "ui": 1
                                 },
                                 {
+                                    "key": "field_65298dcb92908",
+                                    "label": "Shop Now Url",
+                                    "name": "shop_now_url",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": ""
+                                },
+                                {
                                     "key": "field_6527e6dcbae57",
                                     "label": "Hide Pattern",
                                     "name": "hide_pattern",
@@ -2622,5 +2642,5 @@
     "active": true,
     "description": "<strong>Global settings for the website. Very useful for the data that should be available on all or multiple pages. For example: social media profiles, phone number etc.<\/strong><br>Do not remove this group.",
     "show_in_rest": 0,
-    "modified": 1697204641
+    "modified": 1697222143
 }

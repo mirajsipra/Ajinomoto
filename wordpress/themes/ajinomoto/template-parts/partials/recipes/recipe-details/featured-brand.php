@@ -1,33 +1,38 @@
+<?php extract($args['content']); ?>
+
 <section class="brand-featured bg-red">
   <div class="container">
     <div class="brand-featured__inner text-white">
-      <div class="brand-featured__title">
-        <h2 class="font-retail">Featured</h2>
-      </div>
-      <div class="brand-featured__image">
-        <div class="image-wrapper">
-          <div class="image-ratio image-ratio--square">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/brand-featured-1.png" alt="">
+      <?php if ($heading) : ?>
+        <div class="brand-featured__title">
+          <h2 class="font-retail"><?php echo $heading ?></h2>
+        </div>
+      <?php endif; ?>
+  
+      <?php if ($product && has_post_thumbnail($product)) : ?>
+        <div class="brand-featured__image">
+          <div class="image-wrapper">
+            <div class="image-ratio image-ratio--square">
+              <?php echo wp_get_attachment_image(get_post_thumbnail_id($product), 'full', false, ['class' => 'full']); ?>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="brand-featured__content">
-        <h4>HONDASHI® 4.23oz Box</h4>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vitae tellus
-          nunc.<br><br>
-          Aenean accumsan lectus placerat tellus scelerisque, et bibendum dui faucibus. Ut vehicula nisi a hendrerit
-          finibus.
-        </p>
-        <div class="btn-wrapper">
-          <a href="#" class="btn btn-black">Shop Now</a>
-          <a href="#" class="btn btn-white">View Product</a>
+        <div class="brand-featured__content">
+          <h4><?php echo get_the_title($product) ?></h4>
+          <p><?php echo get_the_excerpt($product) ?></p>
+          <div class="btn-wrapper">
+            <a href="<?php echo $shop_now_url ?>" class="btn btn-black">Shop Now</a>
+            <a href="<?php echo get_permalink($product) ?>" class="btn btn-white">View Product</a>
+          </div>
         </div>
+      <?php endif; ?>
+    </div>
+  </div>
+  <?php if (!$hide_pattern) : ?>
+    <div class="brand-featured__pattern">
+      <div class="image-ratio image-ratio--square">
+        <img src="<?php echo get_template_directory_uri() ?>/assets/img/bg-pattern.png" alt="">
       </div>
     </div>
-  </div>
-  <div class="brand-featured__pattern">
-    <div class="image-ratio image-ratio--square">
-      <img src="<?php echo get_template_directory_uri(); ?>/assets/img/bg-pattern.png" alt="">
-    </div>
-  </div>
+  <?php endif; ?>
 </section>

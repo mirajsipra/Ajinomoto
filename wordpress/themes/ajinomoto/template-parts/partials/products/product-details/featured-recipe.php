@@ -4,12 +4,12 @@
   <div class="container">
   <?php
     // Heading
-    if ($heading_featured) {
-        echo '<div class="title-block text-white mb-lg-5 mb-4 pb-3">';
-        echo '<h2>' . $heading_featured . '</h2>';
-        echo '</div>';
-    }
-    ?>
+  if ($heading_featured) {
+    echo '<div class="title-block text-white mb-lg-5 mb-4 pb-3">';
+    echo '<h2>' . $heading_featured . '</h2>';
+    echo '</div>';
+  }
+  ?>
   
     <div class="featured-recipes__swiper">
       <div class="swiper-init swiper">
