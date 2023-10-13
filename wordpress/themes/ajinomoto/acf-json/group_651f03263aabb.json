@@ -36,26 +36,6 @@
             "layout": "block",
             "sub_fields": [
                 {
-                    "key": "field_651f049d89c58",
-                    "label": "Sub Title",
-                    "name": "sub_title",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "",
-                    "maxlength": "",
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": ""
-                },
-                {
                     "key": "field_651f0326be17f",
                     "label": "Serving Size",
                     "name": "serving_size",
@@ -198,10 +178,10 @@
                                 "id": ""
                             },
                             "choices": {
-                                "filled": "Filled",
-                                "solid": "Solid"
+                                "btn-black": "Filled",
+                                "btn-outline-black": "Solid"
                             },
-                            "default_value": "filled",
+                            "default_value": "btn-black",
                             "return_format": "value",
                             "allow_null": 0,
                             "other_choice": 0,
@@ -227,26 +207,6 @@
                             "parent_repeater": "field_651f04ab89c59"
                         }
                     ]
-                },
-                {
-                    "key": "field_651f046789c57",
-                    "label": "Hide Share",
-                    "name": "hide_share",
-                    "aria-label": "",
-                    "type": "true_false",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "message": "",
-                    "default_value": 0,
-                    "ui_on_text": "",
-                    "ui_off_text": "",
-                    "ui": 1
                 }
             ]
         },
@@ -553,5 +513,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1697114635
+    "modified": 1697215498
 }

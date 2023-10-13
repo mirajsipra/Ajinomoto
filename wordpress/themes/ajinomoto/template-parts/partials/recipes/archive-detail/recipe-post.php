@@ -3,7 +3,7 @@ $args = array(
     'post_type' => 'recipe',
     'posts_per_page' => -1,
     'tax_query' => array(
-        'relation' => 'OR',
+        'relation' => 'AND',
     ),
 );
 $taxonomies = get_object_taxonomies('recipe');
@@ -49,17 +49,17 @@ if ($recipes->have_posts()):
   <div class="container">
     <div class="recipe-all__top-row mb-3 mb-md-2">
       <div class="products-count">
-      <p><?php echo $totalProducts; ?> Recipes</p>
+      <p><?php echo $totalProducts . __(' Recipes', 'ajinomoto') ?> </p>
       </div>
       <div class="filter-close-button">
-      <a href="?clear_filters=1" class="btn btn-reset">Clear All Filters X</a>
+      <a href="?clear_filters=1" class="btn btn-reset"><?php echo __('Clear All Filters X', 'ajinomoto'); ?></a>
       </div>
     </div>
     <div class="row gx-3">
     <?php while ($recipes->have_posts()): $recipes->the_post() ?>
         <div class="col-lg-3 col-6">
             <div class="recipe-card">
-                <a href="#" class="recipe-card__inner">
+                <a href="<?php the_permalink(); ?>" class="recipe-card__inner">
                 <?php if (has_post_thumbnail()): ?>
                     <div class="recipe-thumbnail bg-light">
                         <div class="image-ratio image-ratio--square">
@@ -69,8 +69,14 @@ if ($recipes->have_posts()):
                     <?php endif; ?>
                     <div class="recipe-meta">
                         <h4><?php the_title(); ?></h4>
-                        <h6>Serving Size: 3</h6>
-                        <h6>Pre Time: 60 mins</h6>
+                        <?php
+                        if ($serving_size= get_field('description_serving_size')) {
+                          echo '<h6>' . __('Serving Size: ', 'ajinimoto') . $serving_size . '</h6>';
+                        }
+                        if ($pre_time= get_field('description_pre_time')) {
+                          echo '<h6>' . __('Pre Time: ', 'ajinimoto') . $pre_time . '</h6>';
+                        }
+                        ?>
                     </div>
                 </a>
             </div>
@@ -81,8 +87,24 @@ if ($recipes->have_posts()):
 </section>
 
 <?php
-else:
-    echo 'No recipes found.';
+else: ?>
+<section class="recipe-all">
+  <div class="container">
+    <div class="recipe-all__top-row mb-3 mb-md-2">
+        <div class="products-count">
+            <p><?php echo $totalProducts . __(' Recipes', 'ajinomoto') ?> </p>
+        </div>
+        <div class="filter-close-button">
+            <a href="?clear_filters=1" class="btn btn-reset"><?php echo __('Clear All Filters X', 'ajinomoto'); ?></a>
+        </div>
+    </div>
+    <div class="row gx-3">
+       <p class="text-center">No recipes found.</p>
+    </div>
+  </div>
+</section>
+
+<?php
 endif;
 
 wp_reset_postdata();

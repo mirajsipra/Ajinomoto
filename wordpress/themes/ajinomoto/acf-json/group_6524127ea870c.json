@@ -207,8 +207,8 @@
                 },
                 {
                     "key": "field_6524127ebc138",
-                    "label": "Accordion",
-                    "name": "Accordion",
+                    "label": "Accordions",
+                    "name": "accordions",
                     "aria-label": "",
                     "type": "repeater",
                     "instructions": "",
@@ -402,5 +402,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1697135662
+    "modified": 1697207672
 }

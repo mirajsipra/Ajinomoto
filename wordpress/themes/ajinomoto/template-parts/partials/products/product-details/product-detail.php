@@ -4,12 +4,29 @@
       <div class="product-meta__wrapper d-lg-none">
         <div class="container">
           <div class="breadcrumb-wrapper p-0">
-            <nav aria-label="breadcrumb">
-              <ol class="breadcrumb m-0">
-                <li class="breadcrumb-item text-charcoal font-bold"><a href="#">PRODUCTS</a></li>
-                <li class="breadcrumb-item text-charcoal font-bold active" aria-current="page">RICE</li>
-              </ol>
-            </nav>
+          <?php
+              $product = get_queried_object();
+              if (is_a($product, 'WP_Post') && 'product' === $product->post_type) {
+
+                  $taxonomies = get_object_taxonomies($product->post_type);
+                  if (!empty($taxonomies)) {
+                      $product_taxonomy = $taxonomies[0];
+                      
+                      // Get the terms associated with the current product
+                      $product_terms = wp_get_post_terms($product->ID, $product_taxonomy);
+                      if (!empty($product_terms)) {
+                          $product_term = $product_terms[0];
+                          
+                          echo '<nav aria-label="breadcrumb">';
+                          echo '<ol class="breadcrumb m-0">';
+                          echo '<li class="breadcrumb-item text-red font-bold"><a href="' . get_post_type_archive_link('product') . '">PRODUCTS</a></li>';
+                          echo '<li class="breadcrumb-item text-red font-bold active" aria-current="page">' . esc_html($product_term->name) . '</li>';
+                          echo '</ol>';
+                          echo '</nav>';
+                      }
+                  }
+              }
+          ?>
           </div>
           <div class="product-title mt-3">
             <h1 class="font-retail"><?php the_title(); ?></h1>
