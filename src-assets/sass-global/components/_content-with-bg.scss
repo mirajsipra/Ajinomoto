@@ -77,4 +77,20 @@
       }
     }
   }
+
+  .btn-wrapper {
+    margin-top: 52px;
+
+    @include media-breakpoint-down(md){
+        margin-top: 32px;
+    }
+
+    .btn {
+      &:hover {
+        color: $dim_black;
+        border-color: $white;
+        background: $white;
+      }
+    }
+  }
 }

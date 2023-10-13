@@ -36,7 +36,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             }
 
             if ($button) {
-            echo '<div class="btn-wrapper mt-4"><a href="' . $button['url'] . '" class="btn btn-secondary" ' . $target . '>' . $button['title'] . '</a></div>';
+            echo '<div class="btn-wrapper"><a href="' . $button['url'] . '" class="btn btn-secondary" ' . $target . '>' . $button['title'] . '</a></div>';
             }
 
             echo '</div></div>';

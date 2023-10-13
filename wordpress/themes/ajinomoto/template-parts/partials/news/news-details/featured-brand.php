@@ -1,0 +1,50 @@
+<?php extract($args['content']); ?>
+
+<section class="brand-featured bg-red">
+  <div class="container">
+    <div class="brand-featured__inner text-white">
+      <?php
+      
+      // Heading
+      if ($heading) {
+        echo '<div class="brand-featured__title">';
+        echo '<h2 class="font-retail">' . $heading . '</h2>';
+        echo '</div>';
+      }
+
+      // Featured Image
+      if (has_post_thumbnail($product)) {
+        echo '<div class="brand-featured__image"><div class="image-wrapper"><div class="image-ratio image-ratio--square">';
+        echo wp_get_attachment_image(get_post_thumbnail_id($product), 'full', false, ['class' => 'full']);
+        echo '</div></div></div>';
+      }
+
+      echo '<div class="brand-featured__content">';
+      // Title
+      echo '<h4>' . $product->post_title . '</h4>';
+      if ($excerpt = $product->post_excerpt) {
+        echo '<p>' . $excerpt . '</p>';
+      }
+
+      // Button
+      echo '<div class="btn-wrapper">';
+      echo '<a href="' . get_the_permalink($product) . '" class="btn btn-black">' . __('View Product', 'ajinomoto') . '</a>';
+      if ($shop_now_link) {
+        echo '<a href="' . $shop_now_link . '" class="btn btn-white">' . __('Shop Now', 'ajinomoto') . '</a>';
+      }
+      echo '</div>';
+
+      echo '</div>';
+      ?>
+
+    </div>
+  </div>
+  </div>
+  <?php if (!$hide_pattern): ?>
+    <div class="brand-featured__pattern">
+      <div class="image-ratio image-ratio--square">
+        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/bg-pattern.png" alt="">
+      </div>
+    </div>
+  <?php endif; ?>
+</section>
