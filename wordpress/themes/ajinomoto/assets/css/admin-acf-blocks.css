@@ -10083,7 +10083,8 @@
     bottom: -22%;
     width: 100%;
     max-width: 26.5%;
-    z-index: 1; }
+    z-index: 1;
+    pointer-events: none; }
     @media (max-width: 991.98px) {
       .acf-block-preview .content-with-image--bottom-image {
         bottom: -10.5%;
@@ -11395,7 +11396,8 @@
     bottom: -18.7%;
     width: 100%;
     max-width: 25.3%;
-    z-index: 1; }
+    z-index: 1;
+    pointer-events: none; }
     @media (max-width: 991.98px) {
       .acf-block-preview .our-brands--bottom-image {
         display: none; } }
@@ -12339,7 +12341,8 @@
       width: 100%;
       max-width: 180px;
       z-index: 2;
-      mix-blend-mode: difference; }
+      mix-blend-mode: difference;
+      pointer-events: none; }
       @media (max-width: 1199.98px) {
         .acf-block-preview .testimonials .testimonials-swiper .swiper-icon-image {
           top: -75px;

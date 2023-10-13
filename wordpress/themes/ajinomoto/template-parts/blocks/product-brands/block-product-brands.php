@@ -27,7 +27,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
     // Brands
     if ($brands) {
-      echo '<div class="row">';
+      echo '<div class="row gx-3">';
 
       foreach ($brands as $brand) {
         $term_id = $brand['brand'];

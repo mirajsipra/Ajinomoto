@@ -45,7 +45,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             // Description Section
             $content_output .= ' <div class="swiper-slide w-100"><div class="content-block text-white">';
             if ($heading = get_sub_field('heading')) {
-              $content_output .= '<h2>' . $heading . '</h2>';
+              $content_output .= '<h1>' . $heading . '</h1>';
             }
             if ($description = get_sub_field('description')) {
               $content_output .= '<p>' . $description . '</p>';

@@ -23,6 +23,10 @@
         @include media-breakpoint-up(lg) {
           padding-top: 72%;
         }
+
+        @include media-breakpoint-down(lg) {
+          padding-top: 75%;
+        }
       }
 
     }
@@ -33,6 +37,28 @@
         font-weight: 700;
         text-align: center;
         padding: 0 !important;
+      }
+    }
+  }
+
+  &--brands {
+    .mega-menu__card {
+      &__inner {
+        padding: 40px;
+
+        @include media-breakpoint-down(md) {
+          padding-top: 24px;
+        }
+
+        .image-ratio {
+          @include media-breakpoint-up(lg) {
+            padding-top: 60%;
+          }
+
+          img {
+            object-fit: contain;
+          }
+        }
       }
     }
   }

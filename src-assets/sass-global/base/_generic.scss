@@ -153,11 +153,11 @@ img {
 .main-title {
   padding: 160px 0 126px;
 
-  @include media-breakpoint-down(lg){
+  @include media-breakpoint-down(lg) {
     padding: 120px 0 100px;
   }
 
-  @include media-breakpoint-down(md){
+  @include media-breakpoint-down(md) {
     padding: 100px 0 56px;
   }
 }
@@ -186,4 +186,14 @@ img {
   .col {
     flex: 1 0 0% !important;
   }
+}
+
+
+.wpcf7-response-output {
+    margin: 12px 0 0 !important;
+    border-radius: 12px;
+    border-width: 3px;
+    line-height: 1.4;
+    padding: 8px 12px !important;
+    font-size: 14px;
 }
