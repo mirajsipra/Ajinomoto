@@ -61,7 +61,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         <?php
         if ($image = get_field('image')) {
           echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square">';
-          echo wp_get_attachment_image($image, 'full', false, ['class' => 'full d-none d-lg-block']);
+          echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
           echo '</div></div>';
         }
         ?>

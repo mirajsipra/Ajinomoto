@@ -8,6 +8,17 @@
     padding: 64px 0 56px;
   }
 
+  .title-block{
+    @include media-breakpoint-down(xl){
+        padding: 0 80px;
+        max-width: 100%;
+    }
+
+    @include media-breakpoint-down(lg){
+        padding: 0;
+    }
+  }
+
   .product-usage-swiper {
     position: static;
     margin-top: 85px;
@@ -24,9 +35,11 @@
         width: 100%;
         max-width: 620px;
         padding: 0 30px;
+        height: auto;
 
         @include media-breakpoint-down(xl) {
           padding: 0 16px;
+          max-width: 560px;
         }
 
         @include media-breakpoint-down(md) {
@@ -38,6 +51,7 @@
           border-radius: 15px;
           background-color: $white;
           display: block;
+          height: 100%;
 
           .image-wrapper {
             .image-ratio {
@@ -102,6 +116,11 @@
       pointer-events: none;
       min-height: 86px;
 
+      @include media-breakpoint-down(xl){
+        min-height: 48px;
+        top: 9%;
+      }
+
       @include media-breakpoint-down(lg) {
         position: relative;
         min-height: 48px;
@@ -120,6 +139,11 @@
       height: 86px;
       margin: 0;
       pointer-events: all;
+
+      @include media-breakpoint-down(xl) {
+        width: 48px;
+        height: 48px;
+      }
 
       @include media-breakpoint-down(lg) {
         width: 48px;

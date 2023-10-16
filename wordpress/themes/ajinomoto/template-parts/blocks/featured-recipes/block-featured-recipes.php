@@ -43,7 +43,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             echo '<div class="featured-meta text-white">';
             echo '<h4 class="fw-bold pb-lg-4 pb-2">' . get_the_title($recipe_id) . '</h4>';
             if ($serving_size= get_field('description_serving_size', $recipe_id)) {
-              echo ' <p class="mb-lg-2">' . __('Serving Size :', 'ajinimoto') . $serving_size . '</p>';
+              echo ' <p class="mb-1 mb-lg-2">' . __('Serving Size :', 'ajinimoto') . $serving_size . '</p>';
             }
             if ($pre_time= get_field('description_pre_time', $recipe_id)) {
               echo ' <p>' . __('Pre Time: ', 'ajinimoto') . $pre_time . '</p>';

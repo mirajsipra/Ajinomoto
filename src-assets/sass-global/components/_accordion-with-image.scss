@@ -3,6 +3,7 @@
   background-image: url("/assets/img/bg-pattern.png");
   background-repeat: no-repeat;
   background-size: auto;
+  position: relative;
 
   @include media-breakpoint-down(lg) {
     padding: 50px 0 80px;
@@ -88,6 +89,12 @@
             @include media-breakpoint-down(lg) {
               padding: 16px 0 32px;
             }
+
+            img{
+                width: auto;
+                max-width: 100%;
+                height: auto;
+            }
           }
         }
       }
@@ -145,8 +152,8 @@
     width: 100%;
     max-width: 772px;
     margin-left: auto;
-    border-radius: 15px;
     overflow: hidden;
+    border-radius: 15px;
 
     @include media-breakpoint-down(lg) {
       margin: 0 auto;
@@ -155,5 +162,29 @@
     .image-ratio {
       padding-top: 120.4%;
     }
+  }
+
+  &__pattern{
+    img{
+        position: absolute;
+        width: 100%;
+        left: 0;
+        top: 0;
+        height: auto;
+        width: 67%;
+        pointer-events: none;
+        opacity: 0.15;
+        z-index: 1;
+
+        @include media-breakpoint-down(md){
+            top: 41%;
+            width: 100%;
+        }
+    }
+  }
+
+  .container{
+    position: relative;
+    z-index: 2;
   }
 }

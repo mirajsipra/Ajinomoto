@@ -9613,7 +9613,8 @@ p {
   padding: 75px 0;
   background-image: url("/assets/img/bg-pattern.png");
   background-repeat: no-repeat;
-  background-size: auto; }
+  background-size: auto;
+  position: relative; }
   @media (max-width: 991.98px) {
     .accordion-with-image {
       padding: 50px 0 80px; } }
@@ -9674,6 +9675,10 @@ p {
           @media (max-width: 991.98px) {
             .accordion-with-image .accordion-block .product-accordion .accordion .accordion-item .accordion-body {
               padding: 16px 0 32px; } }
+          .accordion-with-image .accordion-block .product-accordion .accordion .accordion-item .accordion-body img {
+            width: auto;
+            max-width: 100%;
+            height: auto; }
     .accordion-with-image .accordion-block .product-icons {
       width: 100%;
       margin-top: 29px;
@@ -9708,13 +9713,30 @@ p {
     width: 100%;
     max-width: 772px;
     margin-left: auto;
-    border-radius: 15px;
-    overflow: hidden; }
+    overflow: hidden;
+    border-radius: 15px; }
     @media (max-width: 991.98px) {
       .accordion-with-image .image-wrapper {
         margin: 0 auto; } }
     .accordion-with-image .image-wrapper .image-ratio {
       padding-top: 120.4%; }
+  .accordion-with-image__pattern img {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    height: auto;
+    width: 67%;
+    pointer-events: none;
+    opacity: 0.15;
+    z-index: 1; }
+    @media (max-width: 767.98px) {
+      .accordion-with-image__pattern img {
+        top: 41%;
+        width: 100%; } }
+  .accordion-with-image .container {
+    position: relative;
+    z-index: 2; }
 
 .blog {
   padding: 132px 0; }
@@ -10822,7 +10844,8 @@ p {
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
-  overflow-x: hidden; }
+  overflow-x: hidden;
+  position: relative; }
   @media (max-width: 991.98px) {
     .featured-recipes {
       padding: 64px 0; } }
@@ -10855,11 +10878,32 @@ p {
   .featured-recipes__card .featured-meta h4, .featured-recipes__card .featured-meta .h4 {
     font-size: 30px;
     line-height: 1.233; }
+    @media (max-width: 991.98px) {
+      .featured-recipes__card .featured-meta h4, .featured-recipes__card .featured-meta .h4 {
+        font-size: 24px; } }
+    @media (max-width: 767.98px) {
+      .featured-recipes__card .featured-meta h4, .featured-recipes__card .featured-meta .h4 {
+        font-size: 20px; } }
   .featured-recipes__card .featured-meta h4, .featured-recipes__card .featured-meta .h4,
   .featured-recipes__card .featured-meta p {
     font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
   .featured-recipes__card .featured-meta p {
     line-height: 1.2; }
+  .featured-recipes__pattern img {
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    right: 0;
+    height: auto;
+    width: 56%;
+    mix-blend-mode: multiply;
+    pointer-events: none; }
+    @media (max-width: 767.98px) {
+      .featured-recipes__pattern img {
+        width: 86%; } }
+  .featured-recipes .container {
+    position: relative;
+    z-index: 2; }
 
 .filters-tab {
   position: relative;
@@ -11974,6 +12018,10 @@ p {
       width: 16px !important;
       height: auto !important;
       color: #fff; }
+      @media (max-width: 991.98px) {
+        .product-detail__swiper .swiper-button-next,
+        .product-detail__swiper .swiper-button-prev {
+          width: 14px !important; } }
       .product-detail__swiper .swiper-button-next::after,
       .product-detail__swiper .swiper-button-prev::after {
         display: none; }
@@ -12050,6 +12098,9 @@ p {
     align-items: center;
     justify-content: center;
     padding: 60px 20px; }
+    @media (max-width: 991.98px) {
+      .product-detail__content {
+        padding: 32px 20px 48px; } }
     .product-detail__content--inner {
       max-width: 700px; }
     .product-detail__content .product-title h1, .product-detail__content .product-title .h1 {
@@ -12064,7 +12115,8 @@ p {
       @media (max-width: 991.98px) {
         .product-detail__content .product-swatches {
           flex-direction: column;
-          padding-top: 0; }
+          padding-top: 0;
+          margin-bottom: 32px; }
         .product-detail__content .product-swatches .product-swatches__btns {
           margin-top: 16px; } }
       .product-detail__content .product-swatches .product-swatches__btns ul {
@@ -12103,9 +12155,12 @@ p {
       margin-top: 42px; }
       @media (max-width: 991.98px) {
         .product-detail__content .btn-wrapper {
-          margin-top: 32px; }
+          margin-top: 0; }
         .product-detail__content .btn-wrapper .btn {
-          width: 100%; } }
+          width: 100%;
+          font-size: 18px;
+          font-weight: 700;
+          padding: 11px 20px 14px; } }
     .product-detail__content .content-block {
       margin-top: 93px; }
       @media (max-width: 1600px) {
@@ -12117,15 +12172,24 @@ p {
           text-align: center;
           width: 100%;
           max-width: 600px;
-          margin: 0 auto; }
+          margin: 0 auto;
+          margin-top: 40px; } }
+      .product-detail__content .content-block p {
+        font-size: 20px;
+        line-height: 1.3;
+        font-weight: 500; }
+  @media (max-width: 991.98px) {
     .product-detail .product-meta__wrapper {
-      padding: 56px 0; } }
+      padding: 56px 0; }
+    .product-detail .breadcrumb-wrapper {
+      margin-bottom: 12px; } }
   .product-detail .breadcrumb-wrapper .breadcrumb .breadcrumb-item {
     letter-spacing: 3.6px;
     text-transform: uppercase; }
     @media (max-width: 991.98px) {
       .product-detail .breadcrumb-wrapper .breadcrumb .breadcrumb-item {
-        letter-spacing: 2px; }
+        letter-spacing: 2px;
+        font-size: 14px; }
       .product-detail .breadcrumb-wrapper .breadcrumb .breadcrumb-item + .breadcrumb-item::before {
         color: #1C1D19; } }
     .product-detail .breadcrumb-wrapper .breadcrumb .breadcrumb-item.active {
@@ -12138,6 +12202,13 @@ p {
   @media (max-width: 991.98px) {
     .product-how-to-use {
       padding: 64px 0 56px; } }
+  @media (max-width: 1199.98px) {
+    .product-how-to-use .title-block {
+      padding: 0 80px;
+      max-width: 100%; } }
+  @media (max-width: 991.98px) {
+    .product-how-to-use .title-block {
+      padding: 0; } }
   .product-how-to-use .product-usage-swiper {
     position: static;
     margin-top: 85px; }
@@ -12150,10 +12221,12 @@ p {
       .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide {
         width: 100%;
         max-width: 620px;
-        padding: 0 30px; }
+        padding: 0 30px;
+        height: auto; }
         @media (max-width: 1199.98px) {
           .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide {
-            padding: 0 16px; } }
+            padding: 0 16px;
+            max-width: 560px; } }
         @media (max-width: 767.98px) {
           .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide {
             max-width: 312px;
@@ -12161,7 +12234,8 @@ p {
         .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card {
           border-radius: 15px;
           background-color: #fff;
-          display: block; }
+          display: block;
+          height: 100%; }
           .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .image-wrapper .image-ratio {
             padding-top: 66%; }
             .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .image-wrapper .image-ratio img {
@@ -12203,6 +12277,10 @@ p {
       transform: translateX(-50%);
       pointer-events: none;
       min-height: 86px; }
+      @media (max-width: 1199.98px) {
+        .product-how-to-use .product-usage-swiper .swiper-button-wrapper {
+          min-height: 48px;
+          top: 9%; } }
       @media (max-width: 991.98px) {
         .product-how-to-use .product-usage-swiper .swiper-button-wrapper {
           position: relative;
@@ -12219,6 +12297,11 @@ p {
       height: 86px;
       margin: 0;
       pointer-events: all; }
+      @media (max-width: 1199.98px) {
+        .product-how-to-use .product-usage-swiper .swiper-button-next,
+        .product-how-to-use .product-usage-swiper .swiper-button-prev {
+          width: 48px;
+          height: 48px; } }
       @media (max-width: 991.98px) {
         .product-how-to-use .product-usage-swiper .swiper-button-next,
         .product-how-to-use .product-usage-swiper .swiper-button-prev {
