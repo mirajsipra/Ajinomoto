@@ -9,9 +9,7 @@
 
 get_header(); 
 
-get_template_part('template-parts/partials/products/product', 'archive');
-
-
+  get_template_part('template-parts/partials/products/product', 'archive');
 
 get_footer();
 

@@ -16,7 +16,7 @@
       height: auto;
     }
 
-    @include media-breakpoint-down(md) {
+    @include media-breakpoint-down(xl) {
       width: 100%;
       max-width: 140px;
     }
@@ -129,6 +129,10 @@
 
           @include placeholder {
             color: $red;
+
+            @include media-breakpoint-down(lg) {
+                color: $charcoal;
+            }
           }
 
           &:focus {

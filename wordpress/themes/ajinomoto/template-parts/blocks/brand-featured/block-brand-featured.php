@@ -18,7 +18,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     <div class="brand-featured__inner text-white">
       <?php
       if ($heading = get_field('heading')) {
-        echo '<div class="brand-featured__title"><h2 class="font-retail">' . $heading . '</h2>';
+        echo '<div class="brand-featured__title"><h2 class="font-retail">' . $heading . '</h2></div>';
       }
 
       if ($image = get_field('image')) {

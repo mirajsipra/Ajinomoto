@@ -31,6 +31,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
       foreach ($brands as $brand) {
         $term_id = $brand['brand'];
+        $brand_link = $brand['link'];
         $term = get_term($term_id);
         $image = get_field('term_image', $term);
         
@@ -52,9 +53,11 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
           }
   
           // Button
-          echo '<div class="btn-wrapper mt-auto">';
-          echo '<a href="" class="btn btn-secondary btn-sm">' . __('Learn More', 'ajinomoto') . '</a>';
-          echo '</div>';
+          if ($brand_link) {
+            echo '<div class="btn-wrapper mt-auto">';
+            echo '<a href="' . $brand_link . '" class="btn btn-secondary btn-sm">' . __('Learn More', 'ajinomoto') . '</a>';
+            echo '</div>';
+          }
   
           echo '</div></div></div>';
         }
