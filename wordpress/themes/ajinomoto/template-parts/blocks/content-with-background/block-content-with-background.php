@@ -14,7 +14,6 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     $heading = get_field('heading');
     $description = get_field('description');
     $button = get_field('button');
-    $target =  ($button['target']) ? 'target="_blank"' : '' ;
 
     $image = get_field('image');
     $mobile_image = get_field('mobile_image');
@@ -36,6 +35,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             }
 
             if ($button) {
+            $target =  ($button['target']) ? 'target="_blank"' : '' ;
             echo '<div class="btn-wrapper"><a href="' . $button['url'] . '" class="btn btn-secondary" ' . $target . '>' . $button['title'] . '</a></div>';
             }
 
