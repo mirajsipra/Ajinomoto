@@ -26,6 +26,10 @@
     }
   }
 
+  .page-brand & {
+    background-color: rgba(0, 0, 0, .3);
+  }
+
   .menu-opened &,
   .is-scrolling & {
     background-color: $white;

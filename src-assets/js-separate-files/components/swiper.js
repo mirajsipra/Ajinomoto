@@ -125,7 +125,7 @@ var instaFeedSwiper = new Swiper(".insta-feed .swiper-init", {
 // Featured Product: pdp.html
 
 var recommendedProductSwiper = new Swiper(".recommended-products .swiper-init", {
-  slidesPerView: 2.2,
+  slidesPerView: 2.1,
   spaceBetween: 15,
   //   loop: true,
   grabCursor: true,
