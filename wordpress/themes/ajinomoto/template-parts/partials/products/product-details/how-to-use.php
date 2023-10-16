@@ -3,7 +3,7 @@ extract($args['content']);
 if (!$hide_section && isset($posts) && is_array($posts) && !empty($posts)) :
 ?>
 
-<section class="product-how-to-use bg-yellow">
+<section class="product-how-to-use bg-yellow <?php the_ID(); ?>">
     <?php
     // Heading
     if ($heading) {
@@ -14,6 +14,7 @@ if (!$hide_section && isset($posts) && is_array($posts) && !empty($posts)) :
     ?>
 
     <div class="product-swiper">
+        <?php if(!empty($posts)) : ?>
         <div class="swiper product-usage-swiper">
             <div class="container swiper-button-wrapper">
                 <div class="swiper-button-next">
@@ -57,6 +58,7 @@ if (!$hide_section && isset($posts) && is_array($posts) && !empty($posts)) :
                 <?php } ?>
             </div>
         </div>
+        <?php endif; ?>
     </div>
 
     <?php if (!$hide_pattern) : ?>
@@ -69,4 +71,5 @@ if (!$hide_section && isset($posts) && is_array($posts) && !empty($posts)) :
 </section>
 
 <?php endif;
+wp_reset_postdata(); //
 ?>

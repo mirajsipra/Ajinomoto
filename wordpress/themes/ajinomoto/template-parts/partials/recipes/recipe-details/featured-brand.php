@@ -7,9 +7,11 @@
         <div class="brand-featured__title">
           <h2 class="font-retail"><?php echo $heading ?></h2>
         </div>
-      <?php endif; ?>
-  
-      <?php if ($product && has_post_thumbnail($product)) : ?>
+      <?php 
+        endif; 
+        if ($product) : 
+
+         if (has_post_thumbnail($product)) : ?>
         <div class="brand-featured__image">
           <div class="image-wrapper">
             <div class="image-ratio image-ratio--square">
@@ -25,7 +27,10 @@
             <a href="<?php echo get_permalink($product) ?>" class="btn btn-white">View Product</a>
           </div>
         </div>
-      <?php endif; ?>
+      <?php 
+        endif;
+      endif;
+      ?>
     </div>
   </div>
   <?php if (!$hide_pattern) : ?>
