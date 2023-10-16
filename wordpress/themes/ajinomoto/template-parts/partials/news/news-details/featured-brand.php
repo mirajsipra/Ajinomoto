@@ -23,8 +23,8 @@
         echo '<div class="brand-featured__content">';
         // Title
         echo '<h4>' . $product->post_title . '</h4>';
-        if ($excerpt = $product->post_excerpt) {
-          echo '<p>' . $excerpt . '</p>';
+        if ($description = get_field('description_product_description', $product)) {
+          echo '<p>' . $description . '</p>';
         }
       }
 
