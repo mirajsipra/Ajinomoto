@@ -5,7 +5,7 @@
  * @since 1.0
  */
 
-$post_types = array('product', 'brand');
+$post_types = array('product', 'recipe');
 
 foreach ( $post_types as $post_type ) {
     require get_parent_theme_file_path( '/inc/custom-post-types/' . $post_type . '-post-type.php' );

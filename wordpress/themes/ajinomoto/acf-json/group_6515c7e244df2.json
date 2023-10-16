@@ -1,11 +1,11 @@
 {
     "key": "group_6515c7e244df2",
-    "title": "Product Category Image",
+    "title": "Product Term Image",
     "fields": [
         {
             "key": "field_6515c7e228495",
-            "label": "Category Image",
-            "name": "category_image",
+            "label": "Term Image",
+            "name": "term_image",
             "aria-label": "",
             "type": "image",
             "instructions": "",
@@ -33,18 +33,18 @@
             {
                 "param": "taxonomy",
                 "operator": "==",
-                "value": "product_cat"
+                "value": "all"
             }
         ]
     ],
     "menu_order": 0,
     "position": "normal",
-    "style": "default",
+    "style": "seamless",
     "label_placement": "top",
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1696332783
+    "modified": 1696936833
 }
