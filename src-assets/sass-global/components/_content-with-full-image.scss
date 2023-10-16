@@ -1,6 +1,6 @@
 .content-with-full-image {
   position: relative;
-  padding: 150px 0 90px;
+  padding: 140px 0 90px;
   display: flex;
   flex-direction: column;
 
@@ -45,6 +45,8 @@
   }
 
   &__image {
+    margin-top: 73px;
+
     @include media-breakpoint-down(md) {
       .container {
         padding: 0;
@@ -52,7 +54,6 @@
     }
 
     .image-wrapper {
-      margin-top: 73px;
       border-radius: 15px;
       overflow: hidden;
 

@@ -30,7 +30,8 @@
       z-index: 2;
 
       @include media-breakpoint-down(md) {
-        padding: 88px 0;
+        padding: 112px 0 80px;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, #000 100%);
       }
 
       .content-block {

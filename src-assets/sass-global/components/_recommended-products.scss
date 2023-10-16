@@ -51,6 +51,19 @@
     }
   }
 
+  .container {
+    >.btn-wrapper {
+      >.btn {
+        @include media-breakpoint-down(lg) {
+          font-size: 18px;
+          line-height: 1.3;
+          padding-left: 25px;
+          padding-right: 25px;
+        }
+      }
+    }
+  }
+
   &--card {
     background-color: $light;
     padding: 75px 50px;

@@ -21,8 +21,8 @@
         },
         {
             "key": "field_65258d8fefbae",
-            "label": "Main Heading",
-            "name": "main_heading",
+            "label": "Heading",
+            "name": "heading",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -245,5 +245,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1696960283
+    "modified": 1697474526
 }

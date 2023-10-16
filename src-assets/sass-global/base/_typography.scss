@@ -208,7 +208,7 @@ p {
   box-shadow: none;
   font-size: 20px;
   line-height: 1.12;
-  padding: 12px 28px 14px;
+  padding: 12px 25px 14px;
   border-radius: 50px;
   @extend .text-capitalize;
   @extend .font-bold;
@@ -229,7 +229,7 @@ p {
   &-sm {
     font-size: 16px;
     line-height: 20px;
-    padding: 9px 12px;
+    padding: 9px 10px;
 
     @include media-breakpoint-down(lg) {
       padding: 9px 19px;

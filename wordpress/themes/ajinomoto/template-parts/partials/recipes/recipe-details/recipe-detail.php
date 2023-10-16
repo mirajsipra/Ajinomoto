@@ -1,5 +1,6 @@
 <?php
-  $recipe_group = get_field('description'); 
+
+  $recipe_group = get_field('description', get_the_ID()); 
   $hide_social_media = get_field('group_recipe_single_hide_social_media', 'option');
   if (!empty($recipe_group) ) {
 
@@ -15,19 +16,19 @@
   <div class="row h-100 g-0">
     <div class="col-lg-6 order-3 d-lg-none">
       <div class="recipe-detail__additional">
-        <div class="recipe-detail__inner--meta">
-          <ul>
-            <li>
-              <p class="font-bold text-uppercase">Preparation time</p>
-              <p>30 minutes</p>
-            </li>
-            <li>
-              <p class="font-bold text-uppercase">PRODUCTS USED</p>
-              <p>Hondashi</p>
-            </li>
-          </ul>
-        </div>
-        <?php if (!$hide_social_media): ?>
+        <?php
+        if ($pre_time || $product_used) {
+          echo '<div class="recipe-detail__inner--meta"><ul>';
+          if ($pre_time) {
+            echo '<li><p class="font-bold text-uppercase">Preparation time</p><p>' . $pre_time . '</p></li>';
+          }
+          if ($product_used) {
+            echo '<li><p class="font-bold text-uppercase">PRODUCTS USED</p><p>' . $product_used . '</p></li>';
+          }
+          echo '</ul></div>';
+        }
+    
+      if (!$hide_social_media): ?>
           <div class="recipe-detail__inner--icons">
               <div class="title-block">
                 <p class="font-bold">SHARE</p>
@@ -53,7 +54,6 @@
               </div>
             </div>
             <?php endif; ?>
-       
       </div>
     </div>
     
@@ -123,46 +123,43 @@
                 }
                 echo '</div>';
               }
-            ?>
 
- 
-            <div class="recipe-detail__inner--meta d-lg-block d-none">
-              <ul>
-                <li>
-                  <p class="font-bold text-uppercase">Preparation time</p>
-                  <p>30 minutes</p>
-                </li>
-                <li>
-                  <p class="font-bold text-uppercase">PRODUCTS USED</p>
-                  <p>Hondashi</p>
-                </li>
-              </ul>
-            </div>
-            <?php if (!$hide_social_media): ?>
-            <div class="recipe-detail__inner--icons d-lg-flex d-none">
-              <div class="title-block">
-                <p class="font-bold">SHARE</p>
+              if ($pre_time || $product_used) {
+                echo '<div class="recipe-detail__inner--meta d-lg-block d-none"><ul>';
+                if ($pre_time) {
+                  echo '<li><p class="font-bold text-uppercase">Preparation time</p><p>' . $pre_time . '</p></li>';
+                }
+                if ($product_used) {
+                  echo '<li><p class="font-bold text-uppercase">PRODUCTS USED</p><p>' . $product_used . '</p></li>';
+                }
+                echo '</ul></div>';
+              }
+
+              if (!$hide_social_media): ?>
+              <div class="recipe-detail__inner--icons d-lg-flex d-none">
+                <div class="title-block">
+                  <p class="font-bold">SHARE</p>
+                </div>
+                <div class="social-icons">
+                <ul>
+                  <li>
+                    <a href="https://www.facebook.com/sharer/sharer.php?u=<?php the_permalink(); ?>" target="_blank">
+                      <?php get_template_part('/template-parts/svgs/svg-icon', 'facebook'); ?>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://twitter.com/intent/tweet/?url=<?php the_permalink() ?>" target="_blank">
+                      <?php get_template_part('/template-parts/svgs/svg-icon', 'twitter'); ?>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.instagram.com/share?url=<?php the_permalink(); ?>" target="_blank">
+                      <?php get_template_part('/template-parts/svgs/svg-icon', 'instagram'); ?>
+                    </a>
+                  </li>
+                </ul>
+                </div>
               </div>
-              <div class="social-icons">
-              <ul>
-                <li>
-                  <a href="https://www.facebook.com/sharer/sharer.php?u=<?php the_permalink(); ?>" target="_blank">
-                    <?php get_template_part('/template-parts/svgs/svg-icon', 'facebook'); ?>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://twitter.com/intent/tweet/?url=<?php the_permalink() ?>" target="_blank">
-                    <?php get_template_part('/template-parts/svgs/svg-icon', 'twitter'); ?>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.instagram.com/share?url=<?php the_permalink(); ?>" target="_blank">
-                    <?php get_template_part('/template-parts/svgs/svg-icon', 'instagram'); ?>
-                  </a>
-                </li>
-              </ul>
-              </div>
-            </div>
             <?php endif; ?>
         </div>
       </div>

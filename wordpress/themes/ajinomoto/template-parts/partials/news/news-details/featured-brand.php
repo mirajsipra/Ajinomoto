@@ -12,18 +12,20 @@
         echo '</div>';
       }
 
-      // Featured Image
-      if (has_post_thumbnail($product)) {
-        echo '<div class="brand-featured__image"><div class="image-wrapper"><div class="image-ratio image-ratio--square">';
-        echo wp_get_attachment_image(get_post_thumbnail_id($product), 'full', false, ['class' => 'full']);
-        echo '</div></div></div>';
-      }
-
-      echo '<div class="brand-featured__content">';
-      // Title
-      echo '<h4>' . $product->post_title . '</h4>';
-      if ($excerpt = $product->post_excerpt) {
-        echo '<p>' . $excerpt . '</p>';
+      if ($product) {
+        // Featured Image
+        if (has_post_thumbnail($product)) {
+          echo '<div class="brand-featured__image"><div class="image-wrapper"><div class="image-ratio image-ratio--square">';
+          echo wp_get_attachment_image(get_post_thumbnail_id($product), 'full', false, ['class' => 'full']);
+          echo '</div></div></div>';
+        }
+  
+        echo '<div class="brand-featured__content">';
+        // Title
+        echo '<h4>' . $product->post_title . '</h4>';
+        if ($excerpt = $product->post_excerpt) {
+          echo '<p>' . $excerpt . '</p>';
+        }
       }
 
       // Button

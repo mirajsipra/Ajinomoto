@@ -32,9 +32,9 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
         // Content
         if ($description || $button) {
-          echo '<div class="col-md-7">';
+          echo '<div class="col-md-7"><div class="content-block">';
           if ($description) {
-            echo '<div class="content-block">' . $description . '</div>';
+            echo '<p>' . $description . '</p>';
           }
 
           if ($button) {
@@ -44,7 +44,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
           echo '</div>';
         }
 
-        echo '</div>';
+        echo '</div></div>';
 
         if ($pattern = get_field('show_content_pattern_image')) {
           echo ' <div class="content-with-full-image__pattern"><div class="image-ratio image-ratio--square">';
@@ -61,7 +61,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         <?php
         if ($image = get_field('image')) {
           echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square">';
-          echo wp_get_attachment_image($image, 'full', false, ['class' => 'full d-none d-lg-block']);
+          echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
           echo '</div></div>';
         }
         ?>
