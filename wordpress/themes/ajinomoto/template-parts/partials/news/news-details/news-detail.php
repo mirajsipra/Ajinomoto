@@ -1,14 +1,16 @@
 <section class="news-articles">
   <div class="container">
     <div class="news-articles__wrapper">
-      <h2><?php the_title(); ?></h2>
+      <div class="articles-title">
+        <h2><?php the_title(); ?></h2>
+      </div>
       <div class="article-meta">
-        <p><?php echo get_the_date('m/j/y'); ?></p> 
+        <p><?php echo get_the_date('m/j/y '); ?></p> 
         <?php
         $categories = get_the_category();
         if ($categories) {
           foreach ($categories as $category) {
-            echo '<a href="' . esc_url(get_category_link($category->term_id)) . '">' . esc_html($category->name) . '</a>';
+            echo '<a class="category-detail" href="' . esc_url(get_category_link($category->term_id)) . '">' . esc_html($category->name) . '</a>';
           }
         }
         ?>

@@ -43,3 +43,4 @@ window.addEventListener('load', function (e) {
 window.addEventListener('resize', function (e) {
   setHeaderHeight();
 });
+

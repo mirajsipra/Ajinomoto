@@ -6,20 +6,10 @@ $post_id = get_the_ID();
 $product_type = 'product_type'; 
 $product_brand = 'product_brand'; 
 
-$product_type_terms = get_terms( array(
-  'taxonomy'   => $product_type,
-  'hide_empty' => false,
-  'fields' => 'slugs',
-) );
+$product_type_terms = get_the_terms($post_id, $product_type); 
+$product_brand_terms = get_the_terms($post_id, $product_brand);
 
-$product_brand_terms = get_terms( array(
-  'taxonomy'   => $product_brand,
-  'hide_empty' => false,
-  'fields' => 'slugs',
-) );
-
-
-if (empty($product_brand_terms || $product_type_terms )) {
+if (empty($product_brand_terms) && empty($product_type_terms)) {
   return;
 }
 
@@ -31,13 +21,13 @@ $related_args = [
     'relation' => 'OR',
     [
       'taxonomy' => $product_type,
-      'field' => 'slug',
-      'terms' => $product_type_terms,
+      'field' => 'id', 
+      'terms' => wp_list_pluck($product_type_terms, 'term_id'), 
     ],
     [
       'taxonomy' => $product_brand,
-      'field' => 'slug',
-      'terms' => $product_brand_terms,
+      'field' => 'id',
+      'terms' => wp_list_pluck($product_brand_terms, 'term_id'), 
     ],
   ],
 ];

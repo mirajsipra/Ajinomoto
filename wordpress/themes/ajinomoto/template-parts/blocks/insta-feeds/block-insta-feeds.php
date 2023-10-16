@@ -13,129 +13,25 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
   ?>
 <section class="insta-feed">
-    <div class="container">
-        <div class="title-block">
-            <h2>Follow Us <a href="#" class="dont-break-out">@AjinomotoFoodsNorthAmerica</a></h2>
-        </div>
-    </div>
-    <div class="insta-feed__swiper">
-        <div class="swiper-init swiper">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-1.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-2.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-3.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-4.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-5.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-6.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-7.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-2.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-3.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-1.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-4.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-4.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-5.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-6.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-7.png" alt="">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="insta-feed__image">
-                        <div class="image-ratio image-ratio--square">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/insta-feed-2.png" alt="">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    
+    <?php 
+    if ($heading = get_field('heading')) {
+      echo '<div class="container"><div class="title-block"><h2>' . $heading . '</h2></div></div>';
+    }
+
+     // Gallery
+     $gallery = get_field('gallery');
+     if (!empty($gallery)) {
+         echo '<div class="insta-feed__swiper"><div class="swiper-init swiper"><div class="swiper-wrapper">';
+         foreach ($gallery as $image) {
+             echo '<div class="swiper-slide"><div class="insta-feed__image"><div class="image-ratio image-ratio--square">';
+             echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
+             echo '</div></div></div>';
+         }
+         echo '</div></div></div>';
+     }
+    ?>
+    
 </section>
 
 <?php

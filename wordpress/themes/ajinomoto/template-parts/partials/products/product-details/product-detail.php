@@ -68,11 +68,15 @@
           <?php echo $thumbnail_output; ?>
           </div>
         </div>
+
+        <?php if ($logo_image = get_field('description_logo_image')) : ?>
         <div class="logo-wrapper">
           <div class="image-ratio image-ratio--square">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/product-logo.png" alt="">
+            <?php $image_output .= wp_get_attachment_image($logo_image, 'full', false, ['class'=> 'full']); ?>
           </div>
         </div>
+        <?php endif; ?>
+        
       </div>
       <?php endif; ?>
     </div>

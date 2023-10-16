@@ -1,6 +1,6 @@
 <?php extract($args['content']); ?>
 
-<section class="featured-recipes" style="background-image:url(<?php echo $background_image; ?>)">
+<section class="featured-recipes <?php the_ID(); ?>" style="background-image:url(<?php echo $background_image; ?>)">
   <div class="container">
   <?php
     // Heading
@@ -15,6 +15,7 @@
       <div class="swiper-init swiper">
         <div class="swiper-wrapper">
         <?php
+        if (!empty($featured_recipes)) :
           foreach ($featured_recipes as $recipe_id) :
               $recipe = $recipe_id['recipe']; 
           ?>
@@ -42,7 +43,8 @@
               </div>
             </div>
           </div>
-          <?php endforeach ; ?>
+          <?php endforeach ;
+          endif; ?>
         </div>
       </div>
     </div>
