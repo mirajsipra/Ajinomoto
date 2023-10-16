@@ -55,5 +55,22 @@
         }
       }
     }
+
+    .featured-meta {
+
+      h4 {
+        font-size: 30px;
+        line-height: 1.233;
+      }
+
+      h4,
+      p {
+        font-family: $body_font;
+      }
+
+      p {
+        line-height: 1.2;
+      }
+    }
   }
 }

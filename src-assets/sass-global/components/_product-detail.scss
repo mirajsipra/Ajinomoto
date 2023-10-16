@@ -39,8 +39,9 @@
 
     .swiper-button-next,
     .swiper-button-prev {
-      width: auto !important;
+      width: 16px !important;
       height: auto !important;
+      color: $white;
 
       &::after {
         display: none;
@@ -111,7 +112,7 @@
           }
         }
 
-        .thumb-img {
+        img {
           border-radius: 10px !important;
         }
       }
@@ -235,10 +236,10 @@
     }
 
     .btn-wrapper {
-      padding-top: 42px;
+      margin-top: 42px;
 
       @include media-breakpoint-down(lg) {
-        padding-top: 32px;
+        margin-top: 32px;
       }
 
       .btn {
@@ -250,14 +251,14 @@
     }
 
     .content-block {
-      padding-top: 93px;
+      margin-top: 93px;
 
       @include desktop-lg {
-        padding-top: 42px;
+        margin-top: 42px;
       }
 
       @include media-breakpoint-down(lg) {
-        padding-top: 40px;
+        margin-top: 40px;
         text-align: center;
         width: 100%;
         max-width: 600px;
@@ -276,6 +277,7 @@
     .breadcrumb {
       .breadcrumb-item {
         letter-spacing: 3.6px;
+        text-transform: uppercase;
 
         @include media-breakpoint-down(lg) {
           letter-spacing: 2px;
