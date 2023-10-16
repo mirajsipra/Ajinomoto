@@ -1,6 +1,6 @@
 <?php extract($args['content']); ?>
 
-<section class="featured-recipes <?php the_ID(); ?>" style="background-image:url(<?php echo $background_image; ?>)">
+<section class="featured-recipes bg-charcoal">
   <div class="container">
   <?php
     // Heading
@@ -34,10 +34,10 @@
               <h4 class="fw-bold pb-lg-4 pb-2"><a href="<?php echo esc_url(get_permalink($recipe)); ?>"><?php echo get_the_title($post); ?></a></h4>
                 <?php
                 if ($serving_size= get_field('description_serving_size', $recipe)) {
-                  echo ' <p>' . __('Serving Size: ', 'ajinimoto') . $serving_size . '</p>';
+                  echo ' <p class="mb-1 mb-lg-2">' . __('Serving Size: ', 'ajinimoto') . $serving_size . '</p>';
                 }
                 if ($pre_time= get_field('description_pre_time', $recipe)) {
-                  echo ' <p  class="pb-lg-2 mb-lg-1">' . __('Pre Time: ', 'ajinimoto') . $pre_time . '</p>';
+                  echo ' <p>' . __('Pre Time: ', 'ajinimoto') . $pre_time . '</p>';
                 }
                 ?>
               </div>
@@ -48,5 +48,8 @@
         </div>
       </div>
     </div>
+  </div>
+  <div class="featured-recipes__pattern">
+    <img src="<?php echo get_template_directory_uri(); ?>/assets/img/get-in-touch-pattern.png" alt="">
   </div>
 </section>

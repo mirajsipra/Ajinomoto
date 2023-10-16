@@ -153,10 +153,10 @@
 
   &__pattern {
     width: 100%;
-    max-width: 38%;
+    max-width: 32%;
     position: absolute;
     bottom: -10%;
-    right: -6.45%;
+    right: -0;
     pointer-events: none;
 
     @include media-breakpoint-down(md) {
@@ -165,7 +165,7 @@
     }
 
     .image-ratio {
-      padding-top: 55.3%;
+      padding-top: 64.3%;
 
       img {
         object-fit: contain;

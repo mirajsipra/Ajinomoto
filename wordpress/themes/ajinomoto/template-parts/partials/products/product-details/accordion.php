@@ -65,9 +65,7 @@ $counter = 1;
                           if ($type == 'text' && $description) {
                             echo '<p class="copy-md">' . $description . '</p>';
                           } elseif ($type == 'image') {
-                            echo '<div class="image-wrapper">';
                             echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
-                            echo '</div>';
                           }
                           ?>
                         </div>
@@ -111,5 +109,8 @@ $counter = 1;
         </div>
       </div>
     </div>
+  </div>
+  <div class="accordion-with-image__pattern">
+    <img src="<?php echo get_template_directory_uri(); ?>/assets/img/accordion-pattern.png" alt="">
   </div>
 </section>
