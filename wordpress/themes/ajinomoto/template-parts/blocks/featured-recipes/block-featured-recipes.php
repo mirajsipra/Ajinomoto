@@ -18,7 +18,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
   }
   ?>
 
-<section class="p" style="background-image:url(<?php the_field('background_image'); ?>)">
+<section class="featured-recipes" style="background-image:url(<?php the_field('background_image'); ?>)">
   <div class="container">
     <?php
     if ($heading = get_field('heading')) {
@@ -41,7 +41,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             }
 
             echo '<div class="featured-meta text-white">';
-            echo '<h4 class="fw-bold mb-lg-4 mb-2">' . get_the_title($recipe_id) . '</h4>';
+            echo '<h4 class="fw-bold pb-lg-4 pb-2">' . get_the_title($recipe_id) . '</h4>';
             if ($serving_size= get_field('description_serving_size', $recipe_id)) {
               echo ' <p class="mb-lg-2">' . __('Serving Size :', 'ajinimoto') . $serving_size . '</p>';
             }
