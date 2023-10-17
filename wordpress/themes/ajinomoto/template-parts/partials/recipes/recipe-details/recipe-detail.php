@@ -2,7 +2,7 @@
 
   $recipe_group = get_field('description', get_the_ID()); 
   $hide_social_media = get_field('group_recipe_single_hide_social_media', 'option');
-  if (!empty($recipe_group) ) {
+  if (!empty($recipe_group) ) :
 
   $serving_size = $recipe_group['serving_size'];
   $pre_time = $recipe_group['pre_time'];
@@ -14,6 +14,7 @@
 
 <section class="recipe-detail">
   <div class="row h-100 g-0">
+    <!-- Mobile Column -->
     <div class="col-lg-6 order-3 d-lg-none">
       <div class="recipe-detail__additional">
         <?php
@@ -28,7 +29,7 @@
           echo '</ul></div>';
         }
     
-      if (!$hide_social_media): ?>
+        if (!$hide_social_media): ?>
           <div class="recipe-detail__inner--icons">
               <div class="title-block">
                 <p class="font-bold">SHARE</p>
@@ -53,11 +54,11 @@
               </ul>
               </div>
             </div>
-            <?php endif; ?>
+        <?php endif; ?>
       </div>
     </div>
     
-      
+    <!-- Image -->
     <?php if (has_post_thumbnail()): ?>
     <div class="col-lg-6 order-2 order-lg-1">
       <div class="recipe-detail__image">
@@ -67,10 +68,11 @@
       </div>
     </div>
     <?php endif; ?>
+
+    <!-- Content Details -->
     <div class="col-lg-6 order-1 order-lg-2">
       <div class="recipe-detail__inner">
         <div class="content-block">
-            
             <?php
 
               // Breadcumbs
@@ -104,7 +106,7 @@
                 echo '<div class="recipe-detail__inner--content"><p>' . $description . '</p></div>';
               }
 
-           
+              // Button
               if (!empty($buttons)) {
                 echo '<div class="recipe-detail__inner--btns d-flex">';
                 foreach($buttons as $button_id) {
@@ -123,7 +125,8 @@
                 }
                 echo '</div>';
               }
-
+              
+              // Meta Info
               if ($pre_time || $product_used) {
                 echo '<div class="recipe-detail__inner--meta d-lg-block d-none"><ul>';
                 if ($pre_time) {
@@ -135,6 +138,7 @@
                 echo '</ul></div>';
               }
 
+              // Social Media
               if (!$hide_social_media): ?>
               <div class="recipe-detail__inner--icons d-lg-flex d-none">
                 <div class="title-block">
@@ -166,4 +170,4 @@
     </div>
   </div>
 </section>
-<?php } ?>
+<?php endif; ?>

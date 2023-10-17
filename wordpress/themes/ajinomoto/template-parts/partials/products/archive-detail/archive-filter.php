@@ -5,8 +5,8 @@ if(!$hide_filter) :
 ?>
 
 <section class="filters-tab">
+<form method="get" action="<?php echo esc_url(home_url('/products')); ?>" id="recipe-filter-form">
   <div class="container">
-  <form method="get" action="<?php echo esc_url(home_url('/products')); ?>" id="recipe-filter-form">
     <ul class="nav nav-tabs" id="filtersTab" role="tablist">
       <?php
 
@@ -28,7 +28,7 @@ if(!$hide_filter) :
             type="button" role="tab"
             aria-controls="filtersTabPane_<?php echo esc_attr($taxonomy_name); ?>"
             aria-selected="<?php echo esc_attr($active_class === 'active' ? 'true' : 'false'); ?>">
-            <?php echo esc_html($taxonomy_label); ?>
+             <?php echo __('Filter By ', 'ajinomoto') . esc_html($taxonomy_label); ?>
           </button>
         </li>
         <?php
@@ -39,7 +39,7 @@ if(!$hide_filter) :
   <div class="tab-content" id="filtersTabContent">
     <?php
    
-    foreach ($taxonomies as $taxonomy) {
+    foreach ($taxonomies as $taxonomy) :
       $taxonomy_object = get_taxonomy($taxonomy);
       $taxonomy_name = $taxonomy_object->name;
       $active_class = ($taxonomy === $default_taxonomy) ? 'show active' : '';
@@ -54,9 +54,8 @@ if(!$hide_filter) :
             <?php
             // Get terms for the current taxonomy
             $terms = get_terms(array('taxonomy' => $taxonomy_name, 'hide_empty' => false));
-
             // Loop through the terms to create filter blocks
-            foreach ($terms as $term) {
+            foreach ($terms as $term) :
               $term_name = esc_html($term->name);
               $term_slug = esc_attr($term->slug);
               $image_url = get_field('term_image', $term);
@@ -66,12 +65,11 @@ if(!$hide_filter) :
               $checked = isset($_GET[$taxonomy_name]) && in_array($term->slug, (array)$_GET[$taxonomy_name]) ? 'checked' : '';
 
               // Output the filter block HTML
-              echo '<label><input type="checkbox" name="' . esc_attr($taxonomy_name) . '[]" value="' . esc_attr($term->slug) . '" ' . $checked . ' onchange="submitForm()"> </label><br>';
+              echo '<input class="d-none" id="' . esc_attr($term->slug) . '" type="checkbox" name="' . esc_attr($taxonomy_name) . '[]" value="' . esc_attr($term->slug) . '" ' . $checked . ' onchange="submitForm()">';
               ?>
              
-           
             <div class="filter-block">
-                <a href="#" class="filter-block__inner">
+                <label for="<?php echo esc_attr($term->slug); ?>" class="filter-block__inner">
                     <div class="image-wrapper">
                         <div class="image-ratio image-ratio--square">
                            <?php echo $term_img; ?>
@@ -80,17 +78,15 @@ if(!$hide_filter) :
                     <div class="filter-meta">
                         <h6><?php echo esc_html($term_name); ?></h6>
                     </div>
-                </a>
+                </label>
             </div> 
-              <?php
-            }
+            <?php 
+            endforeach; 
             ?>
           </div>
         </div>
       </div>
-      <?php
-    }
-    ?>
+      <?php endforeach; ?>
   </div>
 </form>
 </section>

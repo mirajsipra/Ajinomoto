@@ -49,6 +49,7 @@
             }
           }
         }
+        
         if (!empty($gallery)) :
       ?>
       <div class="product-detail__swiper">
@@ -90,7 +91,7 @@
 
                   $taxonomies = get_object_taxonomies($product->post_type);
                   if (!empty($taxonomies)) {
-                      $product_taxonomy = $taxonomies[0];
+                      $product_taxonomy = $taxonomies;
                       
                       // Get the terms associated with the current product
                       $product_terms = wp_get_post_terms($product->ID, $product_taxonomy);

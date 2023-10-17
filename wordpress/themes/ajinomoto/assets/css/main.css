@@ -9017,13 +9017,13 @@ img {
     font-family: "Retail Demo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 .main-title {
-  padding: 160px 0 126px; }
+  padding: 160px 0 46px; }
   @media (max-width: 991.98px) {
     .main-title {
-      padding: 120px 0 100px; } }
+      padding: 120px 0 20px; } }
   @media (max-width: 767.98px) {
     .main-title {
-      padding: 100px 0 56px; } }
+      padding: 100px 0 20px; } }
 
 .breadcrumb-wrapper {
   margin-bottom: 42px; }
@@ -9479,9 +9479,6 @@ p {
     .site-footer {
       padding: 40px 0 48px;
       background-color: #EFEFEF; } }
-  .site-footer__logo img {
-    width: 100%;
-    height: auto; }
   @media (max-width: 1199.98px) {
     .site-footer__logo {
       width: 100%;
@@ -10159,7 +10156,7 @@ section.blog {
   position: relative;
   min-height: calc(100vh + 70px);
   min-height: calc(calc(var(--vh, 1vh) * 100) + 70px);
-  padding: 184px 0;
+  padding: 185px 0;
   z-index: 2; }
   @media (max-width: 991.98px) {
     .collections-banner {
@@ -10201,7 +10198,7 @@ section.blog {
     left: 0;
     top: 0;
     object-fit: cover;
-    object-position: right center;
+    object-position: right top;
     z-index: 1; }
     @media (max-width: 767.98px) {
       .collections-banner__bg img {
@@ -10960,10 +10957,12 @@ section.blog {
 
 .filters-tab {
   position: relative;
+  margin-top: 80px;
   padding-bottom: 55px; }
   @media (max-width: 767.98px) {
     .filters-tab {
-      padding-bottom: 42px; } }
+      padding-bottom: 42px;
+      margin-top: 36px; } }
   .filters-tab::before {
     content: '';
     position: absolute;
@@ -11027,7 +11026,8 @@ section.blog {
       min-width: 194px;
       margin: 0 auto;
       height: 100%;
-      text-align: center; }
+      text-align: center;
+      cursor: pointer; }
       @media (max-width: 767.98px) {
         .filters-tab__content .filter-block__inner {
           max-width: 140px;
@@ -11065,33 +11065,35 @@ section.blog {
             font-size: 15px;
             line-height: 1.375;
             font-weight: 700; } }
-    .filters-tab__content .filter-block.checked .filter-block__inner .image-wrapper {
+      .filters-tab__content .filter-block__inner:hover {
+        color: #C92828; }
+  .filters-tab__content input:checked + .filter-block .filter-block__inner .image-wrapper {
+    border-color: #C92828; }
+    .filters-tab__content input:checked + .filter-block .filter-block__inner .image-wrapper::before {
       border-color: #C92828; }
-      .filters-tab__content .filter-block.checked .filter-block__inner .image-wrapper::before {
-        border-color: #C92828; }
-      .filters-tab__content .filter-block.checked .filter-block__inner .image-wrapper:after {
-        content: '';
-        display: block;
-        position: absolute;
-        top: -17px;
-        right: -18px;
-        width: 39px;
-        height: 39px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='39' height='39' viewBox='0 0 39 39'%3E%3Cg id='Group_392' data-name='Group 392' transform='translate(-305 -623)'%3E%3Cg id='Group_256' data-name='Group 256' transform='translate(4 30.404)'%3E%3Ccircle id='Ellipse_5' data-name='Ellipse 5' cx='19.5' cy='19.5' r='19.5' transform='translate(301 592.595)' fill='%23c92828'/%3E%3C/g%3E%3Cpath id='Path_3' data-name='Path 3' d='M-8171.542-10574.632l5.065,5.065,9.134-9.135' transform='translate(8488.942 11216.634)' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
-        background-size: contain;
-        background-position: center;
-        background-repeat: no-repeat;
-        z-index: 3; }
-        @media (max-width: 767.98px) {
-          .filters-tab__content .filter-block.checked .filter-block__inner .image-wrapper:after {
-            top: -11px;
-            right: -9px; } }
-    .filters-tab__content .filter-block.checked .filter-block__inner .filter-meta h6, .filters-tab__content .filter-block.checked .filter-block__inner .filter-meta .h6 {
-      color: #C92828; }
-  .filters-tab .filters-tab--brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper {
+    .filters-tab__content input:checked + .filter-block .filter-block__inner .image-wrapper:after {
+      content: '';
+      display: block;
+      position: absolute;
+      top: -17px;
+      right: -18px;
+      width: 39px;
+      height: 39px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='39' height='39' viewBox='0 0 39 39'%3E%3Cg id='Group_392' data-name='Group 392' transform='translate(-305 -623)'%3E%3Cg id='Group_256' data-name='Group 256' transform='translate(4 30.404)'%3E%3Ccircle id='Ellipse_5' data-name='Ellipse 5' cx='19.5' cy='19.5' r='19.5' transform='translate(301 592.595)' fill='%23c92828'/%3E%3C/g%3E%3Cpath id='Path_3' data-name='Path 3' d='M-8171.542-10574.632l5.065,5.065,9.134-9.135' transform='translate(8488.942 11216.634)' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 3; }
+      @media (max-width: 767.98px) {
+        .filters-tab__content input:checked + .filter-block .filter-block__inner .image-wrapper:after {
+          top: -11px;
+          right: -9px; } }
+  .filters-tab__content input:checked + .filter-block .filter-block__inner .filter-meta h6, .filters-tab__content input:checked + .filter-block .filter-block__inner .filter-meta .h6 {
+    color: #C92828; }
+  .filters-tab .filters-tab--product_brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper {
     background: #fff;
     border: 1px solid #D9C39C; }
-    .filters-tab .filters-tab--brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper img {
+    .filters-tab .filters-tab--product_brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper img {
       object-fit: contain; }
 
 .get-in-touch {
@@ -11249,10 +11251,30 @@ section.blog {
       .hero-brand .hero-brand-wrapper .hero-caption .content-block {
         width: 100%;
         max-width: 705px; }
-        .hero-brand .hero-brand-wrapper .hero-caption .content-block h1, .hero-brand .hero-brand-wrapper .hero-caption .content-block .h1 {
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block h1, .hero-brand .hero-brand-wrapper .hero-caption .content-block .h1,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block h2,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block .h2,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block h3,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block .h3,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block h4,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block .h4,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block h5,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block .h5,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block h6,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block .h6 {
           margin-bottom: 42px; }
           @media (max-width: 767.98px) {
-            .hero-brand .hero-brand-wrapper .hero-caption .content-block h1, .hero-brand .hero-brand-wrapper .hero-caption .content-block .h1 {
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block h1, .hero-brand .hero-brand-wrapper .hero-caption .content-block .h1,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block h2,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block .h2,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block h3,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block .h3,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block h4,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block .h4,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block h5,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block .h5,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block h6,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block .h6 {
               margin-bottom: 24px; } }
         .hero-brand .hero-brand-wrapper .hero-caption .content-block p {
           width: 100%;
@@ -11374,7 +11396,8 @@ section.blog {
 .hero-recipe {
   padding: 105px 0;
   position: relative;
-  z-index: 3; }
+  z-index: 3;
+  overflow-x: clip; }
   @media (max-width: 991.98px) {
     .hero-recipe {
       padding: 64px 0; } }
@@ -11397,6 +11420,12 @@ section.blog {
       @media (max-width: 991.98px) {
         .hero-recipe .content-block .btn-wrapper {
           margin-top: 32px; } }
+      .hero-recipe .content-block .btn-wrapper .btn {
+        padding-left: 34px;
+        padding-right: 34px; }
+        .hero-recipe .content-block .btn-wrapper .btn:hover {
+          background-color: #fff;
+          color: #000; }
   .hero-recipe--left-image, .hero-recipe--right-image {
     position: absolute;
     pointer-events: none;
@@ -12457,12 +12486,16 @@ section.blog {
 
 .product-usage {
   padding: 130px 0;
-  position: relative; }
+  position: relative;
+  z-index: 1; }
   @media (max-width: 767.98px) {
     .product-usage {
       padding: 72px 0 120px; } }
   .product-usage__showcase {
     padding: 0 75px; }
+    @media (max-width: 767.98px) {
+      .product-usage__showcase {
+        overflow: hidden; } }
     @media (max-width: 575.98px) {
       .product-usage__showcase {
         padding: 0 35px; } }
@@ -12472,7 +12505,8 @@ section.blog {
       margin-left: 0; }
       @media (max-width: 991.98px) {
         .product-usage__showcase .swiper {
-          margin: 0 auto; } }
+          margin: 0 auto;
+          max-width: 480px; } }
       .product-usage__showcase .swiper .swiper-slide {
         border-radius: 15px; }
         .product-usage__showcase .swiper .swiper-slide .image-wrapper {
@@ -12567,6 +12601,9 @@ section.blog {
     bottom: -10%;
     right: -0;
     pointer-events: none; }
+    @media (max-width: 991.98px) {
+      .product-usage__pattern {
+        bottom: -5%; } }
     @media (max-width: 767.98px) {
       .product-usage__pattern {
         bottom: -4%;
@@ -12820,11 +12857,12 @@ section.blog {
 
 .recipe-filter {
   background-color: #F7C962;
-  padding: 54px 0;
+  padding: 53px 0;
   position: relative; }
   @media (max-width: 991.98px) {
     .recipe-filter {
-      padding: 24px 0; } }
+      padding: 24px 0;
+      z-index: 3; } }
   .recipe-filter .container {
     max-width: 1250px; }
   @media (max-width: 991.98px) {
@@ -12912,10 +12950,13 @@ section.blog {
       .recipe-filter .filter-collapse .recipe-filter-options .form-check label {
         padding-left: 25px;
         line-height: 1.25; }
+        @media (max-width: 1199.98px) {
+          .recipe-filter .filter-collapse .recipe-filter-options .form-check .form-check-label,
+          .recipe-filter .filter-collapse .recipe-filter-options .form-check label {
+            padding-left: 16px; } }
         @media (max-width: 991.98px) {
           .recipe-filter .filter-collapse .recipe-filter-options .form-check .form-check-label,
           .recipe-filter .filter-collapse .recipe-filter-options .form-check label {
-            padding-left: 16px;
             color: #1C1D19; } }
 
 .recommended-products {

@@ -43,15 +43,17 @@
 
              // Feature Image
             if (has_post_thumbnail()) {
-              echo ' <div class="image-wrapper"><div class="image-ratio image-ratio--square">';
+              echo '<a href="' . get_the_permalink() . '">';
+              echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square">';
               echo wp_get_attachment_image(get_post_thumbnail_id(), 'full', '');
               echo '</div></div>';
+              echo '</a>';
             }
 
             // Card Meta
             echo '<div class="blog-card__meta">';
             echo '<span>' . get_the_date('m/j/y ') . implode(", ", $cats_name) .' </span>';
-            echo '<h4 class="my-lg-4 py-lg-2 my-3 py-0">' . get_the_title() . '</h4>';
+            echo '<h4 class="my-lg-4 py-lg-2 my-3 py-0"><a href="' . get_the_permalink() . '">' . get_the_title() . '</a></h4>';
             echo '<p">' . get_the_excerpt() . '</p>';
 
             // Button

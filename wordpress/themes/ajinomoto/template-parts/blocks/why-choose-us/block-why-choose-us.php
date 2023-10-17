@@ -20,7 +20,6 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
       echo '</div>';
     }
     ?>
-
     <div class="why-choose-us__content text-white">
       <div class="container">
         <?php

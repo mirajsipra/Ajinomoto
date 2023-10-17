@@ -56,7 +56,7 @@ if (!$related_recipes->have_posts()) {
 <section class="discover-more-recipe">
     <div class="container">
         <div class="title-block">
-            <h2>Discover More</h2>
+            <h2><?php echo __('Discover More', 'ajinomoto'); ?></h2>
         </div>
         <div class="discover-more-recipe__swiper">
             <div class="swiper discover-more">

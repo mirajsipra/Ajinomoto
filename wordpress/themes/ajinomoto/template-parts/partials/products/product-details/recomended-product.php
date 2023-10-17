@@ -2,7 +2,6 @@
 extract($args['content']);
 
 $post_id = get_the_ID();
-
 $product_type = 'product_type'; 
 $product_brand = 'product_brand'; 
 

@@ -15,7 +15,6 @@
 
       if ($button) {
         $target = ($button['target']) ? 'target="_blank"' : '';
-
         echo '<div class="btn-wrapper mt-lg-5 pt-lg-1 mt-4 pt-2">';
         echo '<a href="' . $button['url'] . '" class="btn btn-white d-lg-inline-block d-none" ' . $target . '>' . $button['title'] . '</a>';
         echo '<a href="' . $button['url'] . '" class="btn btn-black d-lg-none" ' . $target . '>' . $button['title'] . '</a>';
