@@ -48,10 +48,10 @@ if ($recipes->have_posts()):
   <div class="container">
     <div class="collections-all__top-row mb-4 mb-md-2">
       <div class="products-count">
-        <p><?php echo $totalProducts; ?> Products</p>
+        <p><?php echo $totalProducts . __(' Products', 'ajinomoto')  ?> </p>
       </div>
       <div class="filter-close-button">
-        <a href="?clear_filters=1" class="btn btn-reset">Clear All Filters X</a>
+        <a href="?clear_filters=1" class="btn btn-reset"><?php echo __('Clear All Filters X', 'ajinomoto'); ?></a>
       </div>
     </div>
     <div class="row gx-3">

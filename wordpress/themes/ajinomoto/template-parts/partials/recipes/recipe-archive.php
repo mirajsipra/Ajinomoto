@@ -19,7 +19,7 @@ get_template_part(
 
 // Content Wiith Image
 get_template_part(
-  'template-parts/partials/news/archive-detail/collection', 'banner',
+  'template-parts/partials/recipes/archive-detail/collection', 'banner',
   ['content' => $group_archive['content_with_image']]
 );
 

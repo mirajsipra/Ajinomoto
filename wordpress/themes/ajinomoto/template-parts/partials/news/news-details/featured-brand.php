@@ -4,7 +4,7 @@
   <div class="container">
     <div class="brand-featured__inner text-white">
       <?php
-      
+
       // Heading
       if ($heading) {
         echo '<div class="brand-featured__title">';
@@ -19,29 +19,31 @@
           echo wp_get_attachment_image(get_post_thumbnail_id($product), 'full', false, ['class' => 'full']);
           echo '</div></div></div>';
         }
-  
+
         echo '<div class="brand-featured__content">';
-        // Title
-        echo '<h4>' . $product->post_title . '</h4>';
-        if ($excerpt = $product->post_excerpt) {
-          echo '<p>' . $excerpt . '</p>';
-        }
-      }
+          // Title
+          echo '<h4>' . $product->post_title . '</h4>';
 
-      // Button
-      echo '<div class="btn-wrapper">';
-      echo '<a href="' . get_the_permalink($product) . '" class="btn btn-black">' . __('View Product', 'ajinomoto') . '</a>';
-      if ($shop_now_link) {
-        echo '<a href="' . $shop_now_link . '" class="btn btn-white">' . __('Shop Now', 'ajinomoto') . '</a>';
-      }
-      echo '</div>';
+          // Description
+          if ($description = get_field('description_product_description', $product)) {
+            echo '<p>' . $description . '</p>';
+          }
 
-      echo '</div>';
+          // Button
+          echo '<div class="btn-wrapper">';
+          echo '<a href="' . get_the_permalink($product) . '" class="btn btn-black">' . __('View Product', 'ajinomoto') . '</a>';
+          if ($shop_now_link) {
+            echo '<a href="' . $shop_now_link . '" class="btn btn-white">' . __('Shop Now', 'ajinomoto') . '</a>';
+          }
+          echo '</div>';
+
+        echo '</div>';
+      }
       ?>
 
     </div>
   </div>
-  </div>
+
   <?php if (!$hide_pattern): ?>
     <div class="brand-featured__pattern">
       <div class="image-ratio image-ratio--square">

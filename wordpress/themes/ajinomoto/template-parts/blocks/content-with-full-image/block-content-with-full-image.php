@@ -19,7 +19,6 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
   ?>
 
   <section class="content-with-full-image <?php echo $full_width_image; ?> <?php echo $row_direction; ?>">
-
     <div class="content-with-full-image__text-content <?php the_field('background_color'); ?>">
       <div class="container">
 
@@ -46,6 +45,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
         echo '</div></div>';
 
+        // Pattern Image
         if ($pattern = get_field('show_content_pattern_image')) {
           echo ' <div class="content-with-full-image__pattern"><div class="image-ratio image-ratio--square">';
           echo '<img src="' . get_template_directory_uri() . '/assets/img/content-with-full-image--pattern.png" alt="">';

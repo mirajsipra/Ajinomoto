@@ -12,8 +12,8 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     echo '<img src="' . get_template_directory_uri() . '/assets/img/block-preview/' . $block['data']['block_preview_img'] . '" alt="">';
 
   $row_direction = (get_field('reverse_column')) ? 'flex-lg-row-reverse' : '';
-
   ?>
+
   <section class="content-with-image">
     <div class="container-xl px-0">
       <div class="row g-0 <?php echo $row_direction; ?>">
@@ -22,13 +22,17 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             <div class="content-block__inner">
 
               <?php
+              // Heading
               if ($heading = get_field('heading')) {
                 echo '<h2 class="h1">' . $heading . '</h2>';
               }
+
+              // Description
               if ($description = get_field('description')) {
                 echo '<p>' . $description . '</p>';
               }
 
+              // Button
               if ($button = get_field('button')) {
                 $target = ($button['target']) ? 'target="_blank"' : '';
                 echo '<div class="btn-wrapper mt-4 pt-lg-3"><a href="' . $button['url'] . '" class="btn ' . get_field('button_type') . '" ' . $target . '>' . $button['title'] . '</a></div>';
@@ -38,15 +42,16 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             </div>
           </div>
         </div>
-        <div class="col-lg-6">
+        
           <?php
+          // Image
           if ($image = get_field('image')) {
-            echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square">';
+            echo '<div class="col-lg-6"><div class="image-wrapper"><div class="image-ratio image-ratio--square">';
             echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
-            echo '</div></div>';
+            echo '</div></div></div>';
           }
           ?>
-        </div>
+
       </div>
     </div>
   </section>

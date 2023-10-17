@@ -26,7 +26,7 @@ if (!$hide_section && isset($posts) && is_array($posts) && !empty($posts)) :
             </div>
             <div class="swiper-wrapper">
                 <?php
-                foreach ($posts as $post_id) {
+                foreach ($posts as $post_id) :
                     $post = $post_id['post']; 
                     $categories = wp_get_post_categories($post->ID);
                     $cats_name = [];
@@ -55,7 +55,7 @@ if (!$hide_section && isset($posts) && is_array($posts) && !empty($posts)) :
                             </div>
                         </div>
                     </div>
-                <?php } ?>
+                <?php endforeach; ?>
             </div>
         </div>
         <?php endif; ?>

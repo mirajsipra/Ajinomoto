@@ -99,7 +99,7 @@ else: ?>
         </div>
     </div>
     <div class="row gx-3">
-       <p class="text-center">No recipes found.</p>
+       <p class="text-center"><?php echo __('No recipes found.', 'ajinomoto'); ?></p>
     </div>
   </div>
 </section>

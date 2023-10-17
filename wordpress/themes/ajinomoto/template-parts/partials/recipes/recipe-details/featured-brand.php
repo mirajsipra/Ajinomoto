@@ -21,10 +21,14 @@
         </div>
         <div class="brand-featured__content">
           <h4><?php echo get_the_title($product) ?></h4>
-          <p><?php echo get_the_excerpt($product) ?></p>
+          <?php 
+          if ($description = get_field('description_product_description', $product)) {
+            echo '<p>' . $description . '</p>';
+          }
+          ?>
           <div class="btn-wrapper">
-            <a href="<?php echo $shop_now_url ?>" class="btn btn-black">Shop Now</a>
-            <a href="<?php echo get_permalink($product) ?>" class="btn btn-white">View Product</a>
+            <a href="<?php echo $shop_now_url ?>" class="btn btn-black"><?php echo __('Shop Now', 'ajinomoto'); ?></a>
+            <a href="<?php echo get_permalink($product) ?>" class="btn btn-white"><?php echo __('View Product', 'ajinomoto'); ?></a>
           </div>
         </div>
       <?php 

@@ -7,7 +7,7 @@ if (!empty($block['align'])) {
 
 require get_template_directory() . '/inc/block-start.php';
 
-if (!$block_disabled && empty($block['data']['block_preview_img'])) :
+if (!$block_disabled && empty($block['data']['block_preview_img'])):
   if (!empty($block['data']['block_preview_img'])) {
     echo '<img src="' . get_template_directory_uri() . '/assets/img/block-preview/' . $block['data']['block_preview_img'] . '" alt="">';
   }
@@ -16,26 +16,32 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])) :
   $heading = get_field('heading');
   $description = get_field('description');
   $hide_pattern = get_field('hide_pattern');
-?>
+  ?>
 
   <div class="our-brand">
-    <?php if ($sub_heading || $heading || $description) : ?>
+    <!-- Brand Description -->
+    <?php if ($sub_heading || $heading || $description): ?>
       <div class="container">
         <div class="our-brand__text-content">
-          <?php if ($sub_heading) : ?>
+
+          <?php if ($sub_heading): ?>
             <h6><?php echo $sub_heading; ?></h6>
           <?php endif; ?>
-          <?php if ($heading) : ?>
+
+          <?php if ($heading): ?>
             <h2><?php echo $heading; ?></h2>
           <?php endif; ?>
-          <?php if ($description) : ?>
+
+          <?php if ($description): ?>
             <p><?php echo $description; ?></p>
           <?php endif; ?>
+          
         </div>
       </div>
     <?php endif; ?>
 
-    <?php if ($brand_owner = get_field('brand_owner')) : ?>
+    <!-- Brand Owner Image -->
+    <?php if ($brand_owner = get_field('brand_owner')): ?>
       <div class="our-brand__image">
         <div class="image-wrapper">
           <div class="image-ratio image-ratio--square">
@@ -45,8 +51,9 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])) :
       </div>
     <?php endif; ?>
 
+    <!-- Pattern -->
     <div class="our-brand__bg">
-      <?php if (!$hide_pattern) : ?>
+      <?php if (!$hide_pattern): ?>
         <div class="our-brand__bg--1">
           <div class="image-ratio image-ratio--square">
             <img src="<?php echo get_template_directory_uri(); ?>/assets/img/our-brand-pattern.png" alt="">
@@ -54,7 +61,8 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])) :
         </div>
       <?php endif; ?>
 
-      <?php if ($background_image = get_field('background_image')) : ?>
+      <!-- Background Image -->
+      <?php if ($background_image = get_field('background_image')): ?>
         <div class="our-brand__bg--2">
           <div class="image-wrapper">
             <div class="image-ratio image-ratio--square">
@@ -65,7 +73,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])) :
       <?php endif; ?>
     </div>
   </div>
-<?php endif; // End if block is not disabled
+<?php endif;
 
 require get_template_directory() . '/inc/block-end.php';
 ?>

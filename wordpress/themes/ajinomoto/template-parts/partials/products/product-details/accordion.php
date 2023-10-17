@@ -33,7 +33,7 @@ $counter = 1;
 
           // Faq
           if (!empty($accordion_data)):
-            ?>
+          ?>
             <div class="product-accordion">
               <div class="accordion accordion-flush" id="productAccordion">
                 <?php foreach ($accordion_data as $faq): ?>
