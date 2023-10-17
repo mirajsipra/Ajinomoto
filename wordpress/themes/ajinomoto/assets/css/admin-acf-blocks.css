@@ -11283,12 +11283,15 @@
           padding-top: 72%; } }
       @media (max-width: 991.98px) {
         .acf-block-preview .mega-menu__card__inner .image-ratio {
-          padding-top: 75%; }
-      .acf-block-preview .mega-menu__card p {
-        font-size: 16px;
-        font-weight: 700;
-        text-align: center;
-        padding: 0 !important; } }
+          padding-top: 75%; } }
+    .acf-block-preview .mega-menu__card p {
+      font-size: 18px;
+      font-weight: bold; }
+      @media (max-width: 991.98px) {
+        .acf-block-preview .mega-menu__card p {
+          font-size: 16px;
+          text-align: center;
+          padding: 0 !important; } }
   .acf-block-preview .mega-menu--brands .mega-menu__card__inner {
     padding: 40px; }
     @media (max-width: 767.98px) {
@@ -11850,7 +11853,8 @@
 .acf-block-preview .product-how-to-use {
   padding-top: 110px;
   padding-bottom: 215px;
-  position: relative; }
+  position: relative;
+  z-index: 4; }
   @media (max-width: 991.98px) {
     .acf-block-preview .product-how-to-use {
       padding: 64px 0 56px; } }
@@ -11885,15 +11889,19 @@
             padding: 0 8px; } }
         .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card {
           border-radius: 15px;
-          background-color: #fff;
-          display: block;
-          height: 100%; }
-          .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .image-wrapper .image-ratio {
-            padding-top: 66%; }
-            .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .image-wrapper .image-ratio img {
-              border-radius: 15px 15px 0 0; }
+          overflow: hidden;
+          height: 100%;
+          display: flex;
+          flex-direction: column; }
+          .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .image-wrapper {
+            border-radius: 15px 15px 0 0;
+            overflow: hidden; }
+            .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .image-wrapper .image-ratio {
+              padding-top: 66%; }
           .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block {
-            padding: 30px 30px 85px 30px; }
+            flex-grow: 1;
+            padding: 30px 30px 85px 30px;
+            background: #fff; }
             @media (max-width: 767.98px) {
               .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block {
                 padding: 32px 24px 40px; } }
