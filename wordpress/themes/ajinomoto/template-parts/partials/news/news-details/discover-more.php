@@ -17,7 +17,7 @@ if (!$related_posts->have_posts()) {
 if (!$hide_section) :
 ?>
 
-<section class="product-how-to-use bg-black">
+<section class="product-how-to-use bg-charcoal">
     <?php 
     // Heading
     if ($title) {

@@ -1,4 +1,4 @@
-.blog {
+section.blog {
   padding: 132px 0;
 
   @include media-breakpoint-down(xl) {
@@ -22,7 +22,7 @@
     }
   }
 
-  &--isotope-wrapper {
+  .blog--isotope-wrapper {
     .blog-filter {
       margin-bottom: 35px;
 
@@ -45,14 +45,14 @@
           .btn-filter {
             font-size: 28px;
             line-height: 1;
-            padding: 10px 30px;
+            padding: 10px 30px 12px;
             font-weight: normal;
             font-weight: bold;
             border: 1px solid transparent;
 
             @include media-breakpoint-down(lg) {
               font-size: 16px;
-              padding: 8px 20px;
+              padding: 9px 20px 10px;
               border: 2px solid $black;
             }
 
@@ -161,9 +161,12 @@
       font-size: 19px;
       @extend .font-bold;
       color: rgba(28, 29, 25, .5);
+      text-transform: uppercase;
+      letter-spacing: 2.85px;
 
       @include media-breakpoint-down(lg) {
         font-size: 13px;
+        letter-spacing: 1.85px;
       }
     }
 

@@ -64,7 +64,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
                                     <h4><?php echo esc_html($faq_item['question']); ?></h4>
                                 </button>
                             </div>
-                            <div id="collapse-<?php echo $counter; ?>" class="accordion-collapse <?php echo $active ? 'show' : 'collapse'; ?>" aria-labelledby="faqaccordion-<?php echo $counter; ?>" data-bs-parent="#<?php echo $accordion_id; ?>">
+                            <div id="collapse-<?php echo $counter; ?>" class="accordion-collapse collapse <?php echo $active ? 'show' : ''; ?>" aria-labelledby="faqaccordion-<?php echo $counter; ?>" data-bs-parent="#<?php echo $accordion_id; ?>">
                                 <div class="accordion-body">
                                     <p><?php echo esc_html($faq_item['answer']); ?></p>
                                 </div>

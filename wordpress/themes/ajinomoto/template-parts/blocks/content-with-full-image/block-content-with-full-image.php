@@ -56,7 +56,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
       </div>
     </div>
 
-    <div class="content-with-full-image__image">
+    <div class="content-with-full-image__image m-0">
       <div class="container">
         <?php
         if ($image = get_field('image')) {

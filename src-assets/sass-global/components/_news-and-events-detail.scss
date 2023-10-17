@@ -50,8 +50,12 @@
 
       p,
       a {
+        text-transform: uppercase;
+        letter-spacing: 2.85px;
+
         @include media-breakpoint-down(md) {
           font-size: 13px;
+          letter-spacing: 1.85px;
         }
       }
     }
