@@ -13,33 +13,33 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     ?>
 
     <div class="hero-about">
-        
-        <?php
-        $heading = get_field('heading');
-        $description = get_field('description');
 
-        if ($heading || $description) {
-            echo '<div class="container"><div class="hero-about__text-content">';
+    <?php
+    $heading = get_field('heading');
+    $description = get_field('description');
 
-            if ($heading) {
-              echo '<h1>' . $heading . '</h1>';
-            }
-            if ($description) {
-              echo '<p>' . $description . '</p>';
-            }
+    if ($heading || $description) {
+        echo '<div class="container"><div class="hero-about__text-content">';
 
-            echo '</div></div>';
+        if ($heading) {
+          echo '<h1>' . $heading . '</h1>';
+        }
+        if ($description) {
+          echo '<p>' . $description . '</p>';
         }
 
-        if ($image = get_field('image')) {
-          echo '<div class="hero-about__bg"><div class="image-wrapper"><div class="image-ratio image-ratio--16-9">';
-          echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
-          echo '</div></div></div>';
-        }
-        ?>
+        echo '</div></div>';
+    }
+
+    if ($image = get_field('image')) {
+      echo '<div class="hero-about__bg"><div class="image-wrapper"><div class="image-ratio image-ratio--16-9">';
+      echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
+      echo '</div></div></div>';
+    }
+    ?>
 
     </div>
-    <?php
-endif;
-require get_template_directory() . '/inc/block-end.php';
+<?php
+ endif;
+ require get_template_directory() . '/inc/block-end.php';
 ?>

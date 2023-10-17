@@ -30,7 +30,9 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
       <div class="swiper-init swiper">
         <div class="swiper-wrapper">
 
-        <?php foreach ($recipes as $recipe_id) : ?>
+        <?php 
+        if (!empty($recipes)) :
+         foreach ($recipes as $recipe_id) : ?>
           <div class="swiper-slide">
             <div class="featured-recipes__card">
             <?php
@@ -53,7 +55,10 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
             </div>
           </div>
-        <?php endforeach; ?>
+        <?php 
+        endforeach;
+        endif; 
+        ?>
 
         </div>
       </div>

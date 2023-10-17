@@ -35,9 +35,7 @@
         <div class="container">
             <?php if ($title): ?>
                 <div class="title-block text-center mx-auto">
-                    <h2>
-                        <?php echo $title; ?>
-                    </h2>
+                    <h2><?php echo $title; ?></h2>
                 </div>
             <?php endif; ?>
         </div>

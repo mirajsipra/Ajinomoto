@@ -51,12 +51,11 @@ function recipe_post_type()
         'add_new_item' => 'Add New Cuisine',
         'new_item_name' => "New Cuisine"
       ),
-      'rewrite' => [
-        'slug' => 'recipe-cuisine',
-      ],
+      'rewrite' => true,
       'show_ui' => true,
       'show_admin_column' => true,
       'hierarchical' => true
+      
     )
   );
   register_taxonomy(
@@ -68,9 +67,7 @@ function recipe_post_type()
         'add_new_item' => 'Add New Complexity',
         'new_item_name' => "New Complexity"
       ),
-      'rewrite' => [
-        'slug' => 'recipe-complexity',
-      ],
+      'rewrite' => true,
       'show_ui' => true,
       'show_admin_column' => true,
       'hierarchical' => true
@@ -86,9 +83,7 @@ function recipe_post_type()
         'add_new_item' => 'Add New Type',
         'new_item_name' => "New Type"
       ),
-      'rewrite' => [
-        'slug' => 'recipe-type',
-      ],
+      'rewrite' => true,
       'show_ui' => true,
       'show_admin_column' => true,
       'hierarchical' => true

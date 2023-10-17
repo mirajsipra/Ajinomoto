@@ -30,7 +30,7 @@ if (!empty($direction)) {
                   <div class="image-ratio image-ratio--16-9">
                     <video id="direction-video" width="320" height="240" poster="<?php echo $poster_image ?>" preload="auto" loop="loop">
                       <source src="<?php echo $video_url ?>" type="video/mp4">
-                      Your browser does not support the video tag.
+                      <?php echo __('Your browser does not support the video tag.', 'ajinomoto'); ?>
                     </video>
                   </div>
                 <?php elseif ($media_type == 'image' && $image) : ?>

@@ -45,6 +45,8 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         ?>
     </div>
     </div>
+
+    <?php if(!empty($products)) : ?>
     <div class="row g-0">
       <div class="col-lg-9 ms-auto">
         <div class="recommended-products__slider">
@@ -76,9 +78,10 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         </div>
       </div>
     </div>
-
-    <!-- Mobile Button -->
     <?php
+    endif;
+
+    // Mobile Button
     if ($button) {
       $target = ($button['target']) ? 'target="blank"' : '';
       echo '<div class="container d-lg-none"><div class="btn-wrapper mt-4 pt-3">';
@@ -87,9 +90,6 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     }
     ?>
     
-
-
-
   </div>
 </section>
 <?php

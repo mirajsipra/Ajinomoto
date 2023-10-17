@@ -5,7 +5,7 @@
         <h2><?php the_title(); ?></h2>
       </div>
       <div class="article-meta">
-        <p><?php echo get_the_date('m/j/y '); ?></p> 
+        <p><?php echo get_the_date('m/j/y '); ?> </p> 
         <?php
         $categories = get_the_category();
         if ($categories) {

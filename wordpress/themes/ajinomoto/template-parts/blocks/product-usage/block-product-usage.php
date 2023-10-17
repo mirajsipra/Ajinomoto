@@ -33,19 +33,21 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
       // Content
       if ($sub_title || $title || $description) {
-
         $swiper_content_output .= '<div class="swiper-slide"><div class="content-block">';
+
         if ($sub_title) {
           $swiper_content_output .= '<h5>' . $sub_title . '</h5>';
         }
+
         if ($title) {
           $swiper_content_output .= '<h2>' . $title . '</h2>';
         }
+
         if ($description) {
           $swiper_content_output .= '<p>' . $description . '</p>';
         }
+        
         $swiper_content_output .= '</div></div>';
-
       }
 
     }
