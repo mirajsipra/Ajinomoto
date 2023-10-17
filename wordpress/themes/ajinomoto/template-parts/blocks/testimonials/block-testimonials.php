@@ -41,60 +41,62 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         <div class="swiper-init swiper">
           <div class="swiper-wrapper">
             <?php
-            foreach ($reviews as $review) {
-              $heading = $review['heading'];
-              $description = $review['description'];
-              $bio = $review['bio'];
-              $hide_rating = $review['hide_rating'];
-
-              echo '<div class="swiper-slide"><div class="testimonials__block"><div class="testimonials__block__inner bg-light"><div class="row align-items-center w-100 g-0">';
-
-              // Product Section
-              $product_id = $review['product'];
-              if ($product_id) {
-                echo '<div class="col-lg-6"><div class="product-block text-center">';
-                if (has_post_thumbnail($product_id)) {
-                  echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square image-ratio--contain">';
-                  echo wp_get_attachment_image(get_post_thumbnail_id($product_id), 'full', false, ['class' => 'full']);
+            if (!empty($reviews)) {
+              foreach ($reviews as $review) {
+                $heading = $review['heading'];
+                $description = $review['description'];
+                $bio = $review['bio'];
+                $hide_rating = $review['hide_rating'];
+  
+                echo '<div class="swiper-slide"><div class="testimonials__block"><div class="testimonials__block__inner bg-light"><div class="row align-items-center w-100 g-0">';
+  
+                // Product Section
+                $product_id = $review['product'];
+                if ($product_id) {
+                  echo '<div class="col-lg-6"><div class="product-block text-center">';
+                  if (has_post_thumbnail($product_id)) {
+                    echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square image-ratio--contain">';
+                    echo wp_get_attachment_image(get_post_thumbnail_id($product_id), 'full', false, ['class' => 'full']);
+                    echo '</div></div>';
+                  }
+                  echo '<div class="product-meta mt-4 pt-lg-2">';
+                  echo '<h5 class="font-helvetica">' . get_the_title($product_id) . '</h5>';
+                  echo '<div class="btn-wrapper mt-4"><a href="' . get_the_permalink($product_id) . '" class="btn btn-secondary">' . __('View Product', 'ajinomoto') . '</a></div>';
+                  echo '</div>';
                   echo '</div></div>';
                 }
-                echo '<div class="product-meta mt-4 pt-lg-2">';
-                echo '<h5 class="font-helvetica">' . get_the_title($product_id) . '</h5>';
-                echo '<div class="btn-wrapper mt-4"><a href="' . get_the_permalink($product_id) . '" class="btn btn-secondary">' . __('View Product', 'ajinomoto') . '</a></div>';
-                echo '</div>';
-                echo '</div></div>';
-              }
-
-              // Reviews Content
-              if ($heading || $description || $bio) {
-                echo '<div class="col-lg-6"><div class="content-block text-block">';
-
-                // Rating
-                if (!$hide_rating) {
-                  echo '<div class="rating-stars"><ul class="list-reset d-flex">';
-                  for ($star_icon = 0; $star_icon < 5; $star_icon++) {
-                    echo '<li>';
-                    get_template_part('template-parts/svgs/svg-icon', 'rating-star');
-                    echo '</li>';
+  
+                // Reviews Content
+                if ($heading || $description || $bio) {
+                  echo '<div class="col-lg-6"><div class="content-block text-block">';
+  
+                  // Rating
+                  if (!$hide_rating) {
+                    echo '<div class="rating-stars"><ul class="list-reset d-flex">';
+                    for ($star_icon = 0; $star_icon < 5; $star_icon++) {
+                      echo '<li>';
+                      get_template_part('template-parts/svgs/svg-icon', 'rating-star');
+                      echo '</li>';
+                    }
+                    echo '</ul></div>';
                   }
-                  echo '</ul></div>';
+  
+                  echo '<div class="text-wrapper">';
+                    if ($heading) {
+                      echo '<h4 class="font-helvetica font-bold">“' . $heading . '”</h4>';
+                    }
+                    if ($description) {
+                      echo '<p>' . $description . '</p>';
+                    }
+                    if ($bio) {
+                      echo '<div class="user-meta"><p><i>' . $bio . '</i></p></div>';
+                    }
+                    echo '</div>';
+                  echo '</div></div>';
                 }
-
-                echo '<div class="text-wrapper">';
-                  if ($heading) {
-                    echo '<h4 class="font-helvetica font-bold">“' . $heading . '”</h4>';
-                  }
-                  if ($description) {
-                    echo '<p>' . $description . '</p>';
-                  }
-                  if ($bio) {
-                    echo '<div class="user-meta"><p><i>' . $bio . '</i></p></div>';
-                  }
-                  echo '</div>';
-                echo '</div></div>';
+  
+                echo '</div></div></div></div>';
               }
-
-              echo '</div></div></div></div>';
             }
             ?>
           </div>

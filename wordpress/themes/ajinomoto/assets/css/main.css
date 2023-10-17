@@ -9017,13 +9017,13 @@ img {
     font-family: "Retail Demo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 .main-title {
-  padding: 160px 0 126px; }
+  padding: 160px 0 46px; }
   @media (max-width: 991.98px) {
     .main-title {
-      padding: 120px 0 100px; } }
+      padding: 120px 0 20px; } }
   @media (max-width: 767.98px) {
     .main-title {
-      padding: 100px 0 56px; } }
+      padding: 100px 0 20px; } }
 
 .breadcrumb-wrapper {
   margin-bottom: 42px; }
@@ -9479,9 +9479,6 @@ p {
     .site-footer {
       padding: 40px 0 48px;
       background-color: #EFEFEF; } }
-  .site-footer__logo img {
-    width: 100%;
-    height: auto; }
   @media (max-width: 1199.98px) {
     .site-footer__logo {
       width: 100%;
@@ -9623,6 +9620,20 @@ p {
         content: '|';
         line-height: 1; }
 
+.section-404 {
+  padding: 80px 0;
+  text-align: center; }
+  @media (max-width: 767.98px) {
+    .section-404 {
+      padding: 64px 0; } }
+  .section-404 h1, .section-404 .h1 {
+    line-height: 1.2; }
+  .section-404 .btn-wrapper {
+    margin-top: 42px; }
+    @media (max-width: 767.98px) {
+      .section-404 .btn-wrapper {
+        margin-top: 32px; } }
+
 .accordion-with-image {
   padding: 75px 0;
   background-image: url("/assets/img/bg-pattern.png");
@@ -9752,89 +9763,89 @@ p {
     position: relative;
     z-index: 2; }
 
-.blog {
+section.blog {
   padding: 132px 0; }
   @media (max-width: 1199.98px) {
-    .blog {
+    section.blog {
       padding: 90px 0; } }
   @media (max-width: 991.98px) {
-    .blog {
+    section.blog {
       padding-top: 56px;
       padding-bottom: 40px; } }
-  .blog .title-block {
+  section.blog .title-block {
     margin-bottom: 124px; }
     @media (max-width: 1199.98px) {
-      .blog .title-block {
+      section.blog .title-block {
         margin-bottom: 84px; } }
     @media (max-width: 991.98px) {
-      .blog .title-block {
+      section.blog .title-block {
         margin-bottom: 46px; } }
-  .blog--isotope-wrapper .blog-filter {
+  section.blog .blog--isotope-wrapper .blog-filter {
     margin-bottom: 35px; }
     @media (max-width: 991.98px) {
-      .blog--isotope-wrapper .blog-filter {
+      section.blog .blog--isotope-wrapper .blog-filter {
         margin-bottom: 26px; } }
-    .blog--isotope-wrapper .blog-filter ul li {
+    section.blog .blog--isotope-wrapper .blog-filter ul li {
       margin: 0 33px; }
       @media (max-width: 991.98px) {
-        .blog--isotope-wrapper .blog-filter ul li {
+        section.blog .blog--isotope-wrapper .blog-filter ul li {
           margin: 0; }
-          .blog--isotope-wrapper .blog-filter ul li:not(:last-child) {
+          section.blog .blog--isotope-wrapper .blog-filter ul li:not(:last-child) {
             margin-right: 12px; } }
-      .blog--isotope-wrapper .blog-filter ul li .btn-filter {
+      section.blog .blog--isotope-wrapper .blog-filter ul li .btn-filter {
         font-size: 28px;
         line-height: 1;
-        padding: 10px 30px;
+        padding: 10px 30px 12px;
         font-weight: normal;
         font-weight: bold;
         border: 1px solid transparent; }
         @media (max-width: 991.98px) {
-          .blog--isotope-wrapper .blog-filter ul li .btn-filter {
+          section.blog .blog--isotope-wrapper .blog-filter ul li .btn-filter {
             font-size: 16px;
-            padding: 8px 20px;
+            padding: 9px 20px 10px;
             border: 2px solid #000; } }
-        .blog--isotope-wrapper .blog-filter ul li .btn-filter.active {
+        section.blog .blog--isotope-wrapper .blog-filter ul li .btn-filter.active {
           border-color: #C92828;
           color: #C92828; }
-  .blog--isotope-wrapper .grid {
+  section.blog .blog--isotope-wrapper .grid {
     margin: 0 -8px; }
-    .blog--isotope-wrapper .grid .grid-item {
+    section.blog .blog--isotope-wrapper .grid .grid-item {
       width: 33.33%;
       padding: 35px 8px; }
       @media (max-width: 1199.98px) {
-        .blog--isotope-wrapper .grid .grid-item {
+        section.blog .blog--isotope-wrapper .grid .grid-item {
           width: 50%;
           padding: 26px 8px; } }
       @media (max-width: 767.98px) {
-        .blog--isotope-wrapper .grid .grid-item {
+        section.blog .blog--isotope-wrapper .grid .grid-item {
           width: 100%;
           padding: 20px 0; } }
-  .blog--isotope-wrapper .load-more-btn {
+  section.blog .blog--isotope-wrapper .load-more-btn {
     text-align: center; }
-  .blog .load-more-btn {
+  section.blog .load-more-btn {
     text-align: center; }
-  .blog .blog-pagination {
+  section.blog .blog-pagination {
     display: flex;
     align-items: center;
     justify-content: center;
     column-gap: 22px;
     margin-top: 100px; }
-    .blog .blog-pagination .blog-pagination__prev,
-    .blog .blog-pagination .blog-pagination__next {
+    section.blog .blog-pagination .blog-pagination__prev,
+    section.blog .blog-pagination .blog-pagination__next {
       display: block;
       cursor: pointer;
       width: 100%;
       max-width: 86px; }
-      .blog .blog-pagination .blog-pagination__prev svg,
-      .blog .blog-pagination .blog-pagination__next svg {
+      section.blog .blog-pagination .blog-pagination__prev svg,
+      section.blog .blog-pagination .blog-pagination__next svg {
         width: 100%;
         height: auto;
         transition: .3s all ease; }
-      .blog .blog-pagination .blog-pagination__prev:hover svg g,
-      .blog .blog-pagination .blog-pagination__next:hover svg g {
+      section.blog .blog-pagination .blog-pagination__prev:hover svg g,
+      section.blog .blog-pagination .blog-pagination__next:hover svg g {
         fill: black; }
-      .blog .blog-pagination .blog-pagination__prev:hover svg path,
-      .blog .blog-pagination .blog-pagination__next:hover svg path {
+      section.blog .blog-pagination .blog-pagination__prev:hover svg path,
+      section.blog .blog-pagination .blog-pagination__next:hover svg path {
         fill: white; }
 
 .blog-card {
@@ -9858,10 +9869,13 @@ p {
         padding-top: 24px; } }
     .blog-card__meta span {
       font-size: 19px;
-      color: rgba(28, 29, 25, 0.5); }
+      color: rgba(28, 29, 25, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 2.85px; }
       @media (max-width: 991.98px) {
         .blog-card__meta span {
-          font-size: 13px; } }
+          font-size: 13px;
+          letter-spacing: 1.85px; } }
     .blog-card__meta h4, .blog-card__meta .h4 {
       font-size: 30px; }
       @media (max-width: 991.98px) {
@@ -10142,7 +10156,7 @@ p {
   position: relative;
   min-height: calc(100vh + 70px);
   min-height: calc(calc(var(--vh, 1vh) * 100) + 70px);
-  padding: 184px 0;
+  padding: 185px 0;
   z-index: 2; }
   @media (max-width: 991.98px) {
     .collections-banner {
@@ -10184,7 +10198,7 @@ p {
     left: 0;
     top: 0;
     object-fit: cover;
-    object-position: right center;
+    object-position: right top;
     z-index: 1; }
     @media (max-width: 767.98px) {
       .collections-banner__bg img {
@@ -10693,15 +10707,17 @@ p {
     .faq-accordion__blocks--inner .accordion-faq-block .accordion .accordion-item {
       background-color: transparent;
       border-bottom: 1px solid #000; }
+      .faq-accordion__blocks--inner .accordion-faq-block .accordion .accordion-item:last-of-type .accordion-header .accordion-button {
+        border-bottom: 0; }
       .faq-accordion__blocks--inner .accordion-faq-block .accordion .accordion-item .accordion-header .accordion-button {
         background-color: rgba(0, 0, 0, 0);
         color: #000;
         box-shadow: none;
-        padding: 24px 0;
+        padding: 20px 0 22px;
         padding-right: 42px; }
         @media (max-width: 991.98px) {
           .faq-accordion__blocks--inner .accordion-faq-block .accordion .accordion-item .accordion-header .accordion-button {
-            padding: 16px 0;
+            padding: 15px 0 16px;
             padding-right: 26px; } }
         .faq-accordion__blocks--inner .accordion-faq-block .accordion .accordion-item .accordion-header .accordion-button h4, .faq-accordion__blocks--inner .accordion-faq-block .accordion .accordion-item .accordion-header .accordion-button .h4 {
           font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif;
@@ -10752,6 +10768,9 @@ p {
       @media (max-width: 991.98px) {
         .faq-accordion__blocks--inner .faq__pattern--left {
           display: none; } }
+  .faq-accordion .faq__pattern--left img,
+  .faq-accordion .faq__pattern--right img {
+    height: auto; }
   .faq-accordion .faq__pattern--right {
     display: flex;
     justify-content: flex-end;
@@ -10938,10 +10957,12 @@ p {
 
 .filters-tab {
   position: relative;
+  margin-top: 80px;
   padding-bottom: 55px; }
   @media (max-width: 767.98px) {
     .filters-tab {
-      padding-bottom: 42px; } }
+      padding-bottom: 42px;
+      margin-top: 36px; } }
   .filters-tab::before {
     content: '';
     position: absolute;
@@ -11005,7 +11026,8 @@ p {
       min-width: 194px;
       margin: 0 auto;
       height: 100%;
-      text-align: center; }
+      text-align: center;
+      cursor: pointer; }
       @media (max-width: 767.98px) {
         .filters-tab__content .filter-block__inner {
           max-width: 140px;
@@ -11043,33 +11065,35 @@ p {
             font-size: 15px;
             line-height: 1.375;
             font-weight: 700; } }
-    .filters-tab__content .filter-block.checked .filter-block__inner .image-wrapper {
+      .filters-tab__content .filter-block__inner:hover {
+        color: #C92828; }
+  .filters-tab__content input:checked + .filter-block .filter-block__inner .image-wrapper {
+    border-color: #C92828; }
+    .filters-tab__content input:checked + .filter-block .filter-block__inner .image-wrapper::before {
       border-color: #C92828; }
-      .filters-tab__content .filter-block.checked .filter-block__inner .image-wrapper::before {
-        border-color: #C92828; }
-      .filters-tab__content .filter-block.checked .filter-block__inner .image-wrapper:after {
-        content: '';
-        display: block;
-        position: absolute;
-        top: -17px;
-        right: -18px;
-        width: 39px;
-        height: 39px;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='39' height='39' viewBox='0 0 39 39'%3E%3Cg id='Group_392' data-name='Group 392' transform='translate(-305 -623)'%3E%3Cg id='Group_256' data-name='Group 256' transform='translate(4 30.404)'%3E%3Ccircle id='Ellipse_5' data-name='Ellipse 5' cx='19.5' cy='19.5' r='19.5' transform='translate(301 592.595)' fill='%23c92828'/%3E%3C/g%3E%3Cpath id='Path_3' data-name='Path 3' d='M-8171.542-10574.632l5.065,5.065,9.134-9.135' transform='translate(8488.942 11216.634)' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
-        background-size: contain;
-        background-position: center;
-        background-repeat: no-repeat;
-        z-index: 3; }
-        @media (max-width: 767.98px) {
-          .filters-tab__content .filter-block.checked .filter-block__inner .image-wrapper:after {
-            top: -11px;
-            right: -9px; } }
-    .filters-tab__content .filter-block.checked .filter-block__inner .filter-meta h6, .filters-tab__content .filter-block.checked .filter-block__inner .filter-meta .h6 {
-      color: #C92828; }
-  .filters-tab .filters-tab--brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper {
+    .filters-tab__content input:checked + .filter-block .filter-block__inner .image-wrapper:after {
+      content: '';
+      display: block;
+      position: absolute;
+      top: -17px;
+      right: -18px;
+      width: 39px;
+      height: 39px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='39' height='39' viewBox='0 0 39 39'%3E%3Cg id='Group_392' data-name='Group 392' transform='translate(-305 -623)'%3E%3Cg id='Group_256' data-name='Group 256' transform='translate(4 30.404)'%3E%3Ccircle id='Ellipse_5' data-name='Ellipse 5' cx='19.5' cy='19.5' r='19.5' transform='translate(301 592.595)' fill='%23c92828'/%3E%3C/g%3E%3Cpath id='Path_3' data-name='Path 3' d='M-8171.542-10574.632l5.065,5.065,9.134-9.135' transform='translate(8488.942 11216.634)' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 3; }
+      @media (max-width: 767.98px) {
+        .filters-tab__content input:checked + .filter-block .filter-block__inner .image-wrapper:after {
+          top: -11px;
+          right: -9px; } }
+  .filters-tab__content input:checked + .filter-block .filter-block__inner .filter-meta h6, .filters-tab__content input:checked + .filter-block .filter-block__inner .filter-meta .h6 {
+    color: #C92828; }
+  .filters-tab .filters-tab--product_brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper {
     background: #fff;
     border: 1px solid #D9C39C; }
-    .filters-tab .filters-tab--brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper img {
+    .filters-tab .filters-tab--product_brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper img {
       object-fit: contain; }
 
 .get-in-touch {
@@ -11227,10 +11251,30 @@ p {
       .hero-brand .hero-brand-wrapper .hero-caption .content-block {
         width: 100%;
         max-width: 705px; }
-        .hero-brand .hero-brand-wrapper .hero-caption .content-block h1, .hero-brand .hero-brand-wrapper .hero-caption .content-block .h1 {
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block h1, .hero-brand .hero-brand-wrapper .hero-caption .content-block .h1,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block h2,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block .h2,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block h3,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block .h3,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block h4,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block .h4,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block h5,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block .h5,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block h6,
+        .hero-brand .hero-brand-wrapper .hero-caption .content-block .h6 {
           margin-bottom: 42px; }
           @media (max-width: 767.98px) {
-            .hero-brand .hero-brand-wrapper .hero-caption .content-block h1, .hero-brand .hero-brand-wrapper .hero-caption .content-block .h1 {
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block h1, .hero-brand .hero-brand-wrapper .hero-caption .content-block .h1,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block h2,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block .h2,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block h3,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block .h3,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block h4,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block .h4,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block h5,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block .h5,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block h6,
+            .hero-brand .hero-brand-wrapper .hero-caption .content-block .h6 {
               margin-bottom: 24px; } }
         .hero-brand .hero-brand-wrapper .hero-caption .content-block p {
           width: 100%;
@@ -11352,7 +11396,8 @@ p {
 .hero-recipe {
   padding: 105px 0;
   position: relative;
-  z-index: 3; }
+  z-index: 3;
+  overflow-x: clip; }
   @media (max-width: 991.98px) {
     .hero-recipe {
       padding: 64px 0; } }
@@ -11375,6 +11420,12 @@ p {
       @media (max-width: 991.98px) {
         .hero-recipe .content-block .btn-wrapper {
           margin-top: 32px; } }
+      .hero-recipe .content-block .btn-wrapper .btn {
+        padding-left: 34px;
+        padding-right: 34px; }
+        .hero-recipe .content-block .btn-wrapper .btn:hover {
+          background-color: #fff;
+          color: #000; }
   .hero-recipe--left-image, .hero-recipe--right-image {
     position: absolute;
     pointer-events: none;
@@ -11608,12 +11659,15 @@ p {
           padding-top: 72%; } }
       @media (max-width: 991.98px) {
         .mega-menu__card__inner .image-ratio {
-          padding-top: 75%; }
-      .mega-menu__card p {
-        font-size: 16px;
-        font-weight: 700;
-        text-align: center;
-        padding: 0 !important; } }
+          padding-top: 75%; } }
+    .mega-menu__card p {
+      font-size: 18px;
+      font-weight: bold; }
+      @media (max-width: 991.98px) {
+        .mega-menu__card p {
+          font-size: 16px;
+          text-align: center;
+          padding: 0 !important; } }
   .mega-menu--brands .mega-menu__card__inner {
     padding: 40px; }
     @media (max-width: 767.98px) {
@@ -11671,10 +11725,16 @@ p {
     @media (max-width: 767.98px) {
       .news-articles__wrapper .article-meta {
         order: -1;
-        margin: 0 0 16px; }
-      .news-articles__wrapper .article-meta p,
-      .news-articles__wrapper .article-meta a {
-        font-size: 13px; } }
+        margin: 0 0 16px; } }
+    .news-articles__wrapper .article-meta p,
+    .news-articles__wrapper .article-meta a {
+      text-transform: uppercase;
+      letter-spacing: 2.85px; }
+      @media (max-width: 767.98px) {
+        .news-articles__wrapper .article-meta p,
+        .news-articles__wrapper .article-meta a {
+          font-size: 13px;
+          letter-spacing: 1.85px; } }
   .news-articles__wrapper .article-featured-image {
     border-radius: 15px;
     overflow: hidden;
@@ -12230,7 +12290,8 @@ p {
 .product-how-to-use {
   padding-top: 110px;
   padding-bottom: 215px;
-  position: relative; }
+  position: relative;
+  z-index: 4; }
   @media (max-width: 991.98px) {
     .product-how-to-use {
       padding: 64px 0 56px; } }
@@ -12265,15 +12326,19 @@ p {
             padding: 0 8px; } }
         .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card {
           border-radius: 15px;
-          background-color: #fff;
-          display: block;
-          height: 100%; }
-          .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .image-wrapper .image-ratio {
-            padding-top: 66%; }
-            .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .image-wrapper .image-ratio img {
-              border-radius: 15px 15px 0 0; }
+          overflow: hidden;
+          height: 100%;
+          display: flex;
+          flex-direction: column; }
+          .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .image-wrapper {
+            border-radius: 15px 15px 0 0;
+            overflow: hidden; }
+            .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .image-wrapper .image-ratio {
+              padding-top: 66%; }
           .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block {
-            padding: 30px 30px 85px 30px; }
+            flex-grow: 1;
+            padding: 30px 30px 85px 30px;
+            background: #fff; }
             @media (max-width: 767.98px) {
               .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block {
                 padding: 32px 24px 40px; } }
@@ -12282,18 +12347,26 @@ p {
               font-weight: bold;
               color: rgba(0, 0, 0, 0.44);
               margin-bottom: 30px;
-              line-height: 1.2; }
+              line-height: 1.2;
+              font-size: 18px;
+              text-transform: uppercase;
+              letter-spacing: 2.35px; }
               @media (max-width: 767.98px) {
                 .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block h6, .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h6 {
                   font-size: 13px;
-                  margin-bottom: 8px; } }
-            .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block h4, .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h4 {
+                  margin-bottom: 8px;
+                  letter-spacing: 1.65px; } }
+            .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block h4, .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h4,
+            .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h4 {
               font-size: 30px;
               font-weight: bold;
               margin-bottom: 35px;
-              font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
+              font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif;
+              display: block;
+              cursor: pointer; }
               @media (max-width: 767.98px) {
-                .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block h4, .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h4 {
+                .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block h4, .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h4,
+                .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h4 {
                   margin-bottom: 8px;
                   font-size: 20px; } }
             .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block p {
@@ -12421,12 +12494,16 @@ p {
 
 .product-usage {
   padding: 130px 0;
-  position: relative; }
+  position: relative;
+  z-index: 1; }
   @media (max-width: 767.98px) {
     .product-usage {
       padding: 72px 0 120px; } }
   .product-usage__showcase {
     padding: 0 75px; }
+    @media (max-width: 767.98px) {
+      .product-usage__showcase {
+        overflow: hidden; } }
     @media (max-width: 575.98px) {
       .product-usage__showcase {
         padding: 0 35px; } }
@@ -12436,7 +12513,8 @@ p {
       margin-left: 0; }
       @media (max-width: 991.98px) {
         .product-usage__showcase .swiper {
-          margin: 0 auto; } }
+          margin: 0 auto;
+          max-width: 480px; } }
       .product-usage__showcase .swiper .swiper-slide {
         border-radius: 15px; }
         .product-usage__showcase .swiper .swiper-slide .image-wrapper {
@@ -12531,6 +12609,9 @@ p {
     bottom: -10%;
     right: -0;
     pointer-events: none; }
+    @media (max-width: 991.98px) {
+      .product-usage__pattern {
+        bottom: -5%; } }
     @media (max-width: 767.98px) {
       .product-usage__pattern {
         bottom: -4%;
@@ -12784,11 +12865,12 @@ p {
 
 .recipe-filter {
   background-color: #F7C962;
-  padding: 54px 0;
+  padding: 53px 0;
   position: relative; }
   @media (max-width: 991.98px) {
     .recipe-filter {
-      padding: 24px 0; } }
+      padding: 24px 0;
+      z-index: 3; } }
   .recipe-filter .container {
     max-width: 1250px; }
   @media (max-width: 991.98px) {
@@ -12876,10 +12958,13 @@ p {
       .recipe-filter .filter-collapse .recipe-filter-options .form-check label {
         padding-left: 25px;
         line-height: 1.25; }
+        @media (max-width: 1199.98px) {
+          .recipe-filter .filter-collapse .recipe-filter-options .form-check .form-check-label,
+          .recipe-filter .filter-collapse .recipe-filter-options .form-check label {
+            padding-left: 16px; } }
         @media (max-width: 991.98px) {
           .recipe-filter .filter-collapse .recipe-filter-options .form-check .form-check-label,
           .recipe-filter .filter-collapse .recipe-filter-options .form-check label {
-            padding-left: 16px;
             color: #1C1D19; } }
 
 .recommended-products {

@@ -15,6 +15,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     <section class="brand-story">
 
         <?php
+        // Background Image
         if ($background_image = get_field('background_image')) {
             echo '<div class="brand-story__bg">';
             echo wp_get_attachment_image($background_image, 'full', false, ['class' => 'full']);

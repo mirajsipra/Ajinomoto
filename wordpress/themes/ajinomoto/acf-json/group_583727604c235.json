@@ -1781,6 +1781,24 @@
                                     "preview_size": "medium"
                                 },
                                 {
+                                    "key": "field_652ea70773882",
+                                    "label": "Description Color",
+                                    "name": "description_color",
+                                    "aria-label": "",
+                                    "type": "color_picker",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "#FFFFFF",
+                                    "enable_opacity": 0,
+                                    "return_format": "string"
+                                },
+                                {
                                     "key": "field_6527e54fc386f",
                                     "label": "Title",
                                     "name": "title",
@@ -1819,6 +1837,32 @@
                                     "rows": "",
                                     "placeholder": "",
                                     "new_lines": ""
+                                },
+                                {
+                                    "key": "field_652ea71773883",
+                                    "label": "Button Color",
+                                    "name": "button_color",
+                                    "aria-label": "",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "choices": {
+                                        "btn-white": "White",
+                                        "btn-black": "Black"
+                                    },
+                                    "default_value": "btn-white",
+                                    "return_format": "value",
+                                    "multiple": 0,
+                                    "allow_null": 0,
+                                    "ui": 0,
+                                    "ajax": 0,
+                                    "placeholder": ""
                                 },
                                 {
                                     "key": "field_6527e54fc3871",
@@ -2314,6 +2358,24 @@
                                     "preview_size": "medium"
                                 },
                                 {
+                                    "key": "field_652ea55da3d8c",
+                                    "label": "Description Color",
+                                    "name": "color",
+                                    "aria-label": "",
+                                    "type": "color_picker",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "#FFFF",
+                                    "enable_opacity": 0,
+                                    "return_format": "string"
+                                },
+                                {
                                     "key": "field_6527e8d5d8158",
                                     "label": "Title",
                                     "name": "title",
@@ -2352,6 +2414,32 @@
                                     "rows": "",
                                     "placeholder": "",
                                     "new_lines": ""
+                                },
+                                {
+                                    "key": "field_652ea64c2583d",
+                                    "label": "Button Color",
+                                    "name": "button_color",
+                                    "aria-label": "",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "choices": {
+                                        "btn-white": "White",
+                                        "btn-black": "Black"
+                                    },
+                                    "default_value": "btn-white",
+                                    "return_format": "value",
+                                    "multiple": 0,
+                                    "allow_null": 0,
+                                    "ui": 0,
+                                    "ajax": 0,
+                                    "placeholder": ""
                                 },
                                 {
                                     "key": "field_6527e8d5d815a",
@@ -2642,5 +2730,5 @@
     "active": true,
     "description": "<strong>Global settings for the website. Very useful for the data that should be available on all or multiple pages. For example: social media profiles, phone number etc.<\/strong><br>Do not remove this group.",
     "show_in_rest": 0,
-    "modified": 1697222143
+    "modified": 1697556511
 }

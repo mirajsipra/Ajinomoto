@@ -1,6 +1,7 @@
 .product-usage {
   padding: 130px 0;
   position: relative;
+  z-index: 1;
 
   @include media-breakpoint-down(md) {
     padding: 72px 0 120px;
@@ -8,6 +9,10 @@
 
   &__showcase {
     padding: 0 75px;
+
+    @include media-breakpoint-down(md) {
+      overflow: hidden;
+    }
 
     @include media-breakpoint-down(sm) {
       padding: 0 35px;
@@ -20,6 +25,7 @@
 
       @include media-breakpoint-down(lg) {
         margin: 0 auto;
+        max-width: 480px;
       }
 
       .swiper-slide {
@@ -158,6 +164,10 @@
     bottom: -10%;
     right: -0;
     pointer-events: none;
+
+    @include media-breakpoint-down(lg) {
+      bottom: -5%;
+    }
 
     @include media-breakpoint-down(md) {
       bottom: -4%;

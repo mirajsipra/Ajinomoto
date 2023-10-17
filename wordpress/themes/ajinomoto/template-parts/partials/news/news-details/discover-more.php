@@ -5,7 +5,7 @@ $post_id = get_the_ID();
 $ags = [
   'category__in' => wp_get_post_categories($post_id),
   'post__not_in' => [$post_id],
-  'posts_per_page' => 3,
+  'posts_per_page' => -1,
 ];
 
 $related_posts = new WP_Query($ags);
@@ -17,7 +17,7 @@ if (!$related_posts->have_posts()) {
 if (!$hide_section) :
 ?>
 
-<section class="product-how-to-use bg-black">
+<section class="product-how-to-use bg-charcoal">
     <?php 
     // Heading
     if ($title) {
@@ -51,22 +51,27 @@ if (!$hide_section) :
         
         ?>
         <div class="swiper-slide">
+          
           <div class="product-use__card">
+          <a href="<?php the_permalink(); ?>">
           <?php if (has_post_thumbnail()) : ?>
             <div class="image-wrapper">
               <div class="image-ratio image-ratio--square">
                 <?php echo wp_get_attachment_image(get_post_thumbnail_id(), 'full', false, ['class'=> 'full']); ?>
               </div>
             </div>
+            </a>
             <?php endif; ?>
 
             <div class="content-block">
             <h6 class="h6-6"><?php echo get_the_date('m/j/y') . ' ' . implode(", ", $cats_name); ?></h6>
-              <h4><?php the_title(); ?></h4>
+              <h4><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
               <p><?php the_excerpt(); ?></p>
             </div>
           </div>
+          
         </div>
+   
         <?php endwhile; ?>
       </div>
     </div>

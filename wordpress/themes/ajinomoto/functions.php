@@ -64,3 +64,4 @@ require get_template_directory() . '/inc/wordpress-menu-nav-walker.php';
 
 // Custom Post Type
 require get_template_directory() . '/inc/custom-posts-type-init.php';
+

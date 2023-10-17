@@ -17,24 +17,31 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
   <div class="container">
     <div class="brand-featured__inner text-white">
       <?php
+
+      // Heading
       if ($heading = get_field('heading')) {
         echo '<div class="brand-featured__title"><h2 class="font-retail">' . $heading . '</h2></div>';
       }
 
+      // Image
       if ($image = get_field('image')) {
         echo '<div class="brand-featured__image"><div class="image-wrapper"><div class="image-ratio image-ratio--square">';
         echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
         echo '</div></div></div>';
       }
 
+      // Brand Title
       echo '<div class="brand-featured__content">';
       if ($brand_title = get_field('brand_title')) {
         echo '<h4>' . $brand_title . '</h4>';
       }
+
+      // Brand Description
       if ($description = get_field('description')) {
         echo '<p>' . $description . '</p>';
       }
 
+      // Button
       if (have_rows('buttons')){
         echo '<div class="btn-wrapper">';
         while(have_rows('buttons')){
@@ -56,6 +63,8 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
     </div>
   </div>
+
+  <!-- Hide Patteren -->
   <?php if (!$hide_pattern) : ?>
   <div class="brand-featured__pattern">
     <div class="image-ratio image-ratio--square">

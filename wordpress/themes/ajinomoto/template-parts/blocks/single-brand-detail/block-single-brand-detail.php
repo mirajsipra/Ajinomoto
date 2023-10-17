@@ -22,15 +22,19 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     <div class="row">
     <?php if ($sub_heading || $heading || $description || $button) : ?>
         <div class="brand-detail__text-content">
+
           <?php if ($sub_heading) : ?>
             <h6 class="h6-lg"><?php echo $sub_heading; ?></h6>
           <?php endif; ?>
+          
           <?php if ($heading) : ?>
             <h2 class="font-retail"><?php echo $heading; ?></h2>
           <?php endif; ?>
+
           <?php if ($description) : ?>
             <p><?php echo $description; ?></p>
           <?php endif; ?>
+
           <?php if ($button) :
             $target = ($button['target']) ? 'target="blank"' : '' ;
            ?>
@@ -38,6 +42,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
               <a href="<?php echo $button['url']; ?>" class="btn btn-black" <?php echo $target; ?>><?php echo $button['title']; ?></a>
             </div>
           <?php endif; ?>
+
       </div>
     <?php endif; ?>
 
@@ -49,6 +54,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         </div>
       </div>
     <?php endif; ?>
+    
     <?php if ($image_2 = get_field('image_2')) : ?>
       <div class="brand-detail__images--2">
         <div class="image-ratio image-ratio--square">

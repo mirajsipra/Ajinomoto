@@ -2,6 +2,7 @@
   padding: 105px 0;
   position: relative;
   z-index: 3;
+  overflow-x: clip;
 
   @include media-breakpoint-down(lg) {
     padding: 64px 0;
@@ -31,6 +32,16 @@
 
       @include media-breakpoint-down(lg) {
         margin-top: 32px;
+      }
+
+      .btn {
+        padding-left: 34px;
+        padding-right: 34px;
+
+        &:hover {
+            background-color: $white;
+            color: $black;
+        }
       }
     }
   }

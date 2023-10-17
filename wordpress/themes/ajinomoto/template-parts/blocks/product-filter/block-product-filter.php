@@ -18,7 +18,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 <section class="main-title">
     <div class="container">
         <div class="title-block text-center mx-auto">
-            <h2>Meet Japan’s most loved flavors, in your home.</h2>
+            <h2><?php echo $heading; ?></h2>
         </div>
     </div>
 </section>
@@ -26,102 +26,101 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
 <?php if(!$hide_filter): ?>
 <section class="filters-tab">
-  <div class="container">
-  <form method="get" action="<?php echo $current_page_url = get_permalink(); ?>" id="recipe-filter-form">
-    <ul class="nav nav-tabs" id="filtersTab" role="tablist">
-      <?php
+    <form method="get" action="<?php the_permalink(); ?>" id="recipe-filter-form">
+    <div class="container">
+        <ul class="nav nav-tabs" id="filtersTab" role="tablist">
+        <?php
 
-      $taxonomies = get_object_taxonomies('product');
-      $default_taxonomy = $taxonomies[0]; 
+        $taxonomies = get_object_taxonomies('product');
+        $default_taxonomy = $taxonomies[0]; 
 
-      // Loop through the taxonomies to create tabs
-      foreach ($taxonomies as $taxonomy) {
+        // Loop through the taxonomies to create tabs
+        foreach ($taxonomies as $taxonomy) {
+            $taxonomy_object = get_taxonomy($taxonomy);
+            $taxonomy_name = $taxonomy_object->name;
+            $taxonomy_label = $taxonomy_object->label;
+            $active_class = ($taxonomy === $default_taxonomy) ? 'active' : '';
+            ?>
+            <li class="nav-item" role="presentation">
+            <button class="nav-link <?php echo esc_attr($active_class); ?>"
+                id="filtersTab_<?php echo esc_attr($taxonomy_name); ?>"
+                data-bs-toggle="tab"
+                data-bs-target="#filtersTabPane_<?php echo esc_attr($taxonomy_name); ?>"
+                type="button" role="tab"
+                aria-controls="filtersTabPane_<?php echo esc_attr($taxonomy_name); ?>"
+                aria-selected="<?php echo esc_attr($active_class === 'active' ? 'true' : 'false'); ?>">
+                <?php echo __('Filter By ', 'ajinomoto') . esc_html($taxonomy_label); ?>
+            </button>
+            </li>
+            <?php
+        }
+        ?>
+        </ul>
+    </div>
+    <div class="tab-content" id="filtersTabContent">
+        <?php
+    
+        foreach ($taxonomies as $taxonomy) :
         $taxonomy_object = get_taxonomy($taxonomy);
         $taxonomy_name = $taxonomy_object->name;
-        $taxonomy_label = $taxonomy_object->label;
-        $active_class = ($taxonomy === $default_taxonomy) ? 'active' : '';
+        $active_class = ($taxonomy === $default_taxonomy) ? 'show active' : '';
         ?>
-        <li class="nav-item" role="presentation">
-          <button class="nav-link <?php echo esc_attr($active_class); ?>"
-            id="filtersTab_<?php echo esc_attr($taxonomy_name); ?>"
-            data-bs-toggle="tab"
-            data-bs-target="#filtersTabPane_<?php echo esc_attr($taxonomy_name); ?>"
-            type="button" role="tab"
-            aria-controls="filtersTabPane_<?php echo esc_attr($taxonomy_name); ?>"
-            aria-selected="<?php echo esc_attr($active_class === 'active' ? 'true' : 'false'); ?>">
-            <?php echo esc_html($taxonomy_label); ?>
-          </button>
-        </li>
-        <?php
-      }
-      ?>
-    </ul>
-  </div>
-  <div class="tab-content" id="filtersTabContent">
-    <?php
-   
-    foreach ($taxonomies as $taxonomy) {
-      $taxonomy_object = get_taxonomy($taxonomy);
-      $taxonomy_name = $taxonomy_object->name;
-      $active_class = ($taxonomy === $default_taxonomy) ? 'show active' : '';
-      ?>
-      <div class="tab-pane fade filters-tab--<?php echo esc_attr($taxonomy_name); ?> <?php echo esc_attr($active_class); ?>"
-        id="filtersTabPane_<?php echo esc_attr($taxonomy_name); ?>"
-        role="tabpanel"
-        aria-labelledby="filtersTab_<?php echo esc_attr($taxonomy_name); ?>"
-        tabindex="0">
-        <div class="filters-tab__content">
-          <div class="filter-blocks">
-            <?php
-            // Get terms for the current taxonomy
-            $terms = get_terms(array('taxonomy' => $taxonomy_name, 'hide_empty' => false));
+        <div class="tab-pane fade filters-tab--<?php echo esc_attr($taxonomy_name); ?> <?php echo esc_attr($active_class); ?>"
+            id="filtersTabPane_<?php echo esc_attr($taxonomy_name); ?>"
+            role="tabpanel"
+            aria-labelledby="filtersTab_<?php echo esc_attr($taxonomy_name); ?>"
+            tabindex="0">
+            <div class="filters-tab__content">
+            <div class="filter-blocks">
+                <?php
+                // Get terms for the current taxonomy
+                $terms = get_terms(array('taxonomy' => $taxonomy_name, 'hide_empty' => false));
+                // Loop through the terms to create filter blocks
+                foreach ($terms as $term) :
+                $term_name = esc_html($term->name);
+                $term_slug = esc_attr($term->slug);
+                $image_url = get_field('term_image', $term);
+                $term_img = wp_get_attachment_image( $image_url );
+                
+                // Check if the term is selected in the form submission
+                $checked = isset($_GET[$taxonomy_name]) && in_array($term->slug, (array)$_GET[$taxonomy_name]) ? 'checked' : '';
 
-            // Loop through the terms to create filter blocks
-            foreach ($terms as $term) {
-              $term_name = esc_html($term->name);
-              $term_slug = esc_attr($term->slug);
-              $image_url = get_field('term_image', $term);
-              $term_img = wp_get_attachment_image( $image_url );
-             
-              // Check if the term is selected in the form submission
-              $checked = isset($_GET[$taxonomy_name]) && in_array($term->slug, (array)$_GET[$taxonomy_name]) ? 'checked' : '';
-
-              // Output the filter block HTML
-              echo '<label><input type="checkbox" name="' . esc_attr($taxonomy_name) . '[]" value="' . esc_attr($term->slug) . '" ' . $checked . ' onchange="submitForm()"> </label><br>';
-              ?>
-             
-           
-            <div class="filter-block">
-                <a href="#" class="filter-block__inner">
-                    <div class="image-wrapper">
-                        <div class="image-ratio image-ratio--square">
-                           <?php echo $term_img; ?>
+                // Output the filter block HTML
+                echo '<input class="d-none" id="' . esc_attr($term->slug) . '" type="checkbox" name="' . esc_attr($taxonomy_name) . '[]" value="' . esc_attr($term->slug) . '" ' . $checked . ' onchange="submitForm()">';
+                ?>
+                
+                <div class="filter-block">
+                    <label for="<?php echo esc_attr($term->slug); ?>" class="filter-block__inner">
+                        <div class="image-wrapper">
+                            <div class="image-ratio image-ratio--square">
+                            <?php echo $term_img; ?>
+                            </div>
                         </div>
-                    </div>
-                    <div class="filter-meta">
-                        <h6><?php echo esc_html($term_name); ?></h6>
-                    </div>
-                </a>
-            </div> 
-              <?php
-            }
-            ?>
-          </div>
+                        <div class="filter-meta">
+                            <h6><?php echo esc_html($term_name); ?></h6>
+                        </div>
+                    </label>
+                </div> 
+                <?php 
+                endforeach; 
+                ?>
+            </div>
+            </div>
         </div>
-      </div>
-      <?php
-    }
-    ?>
-  </div>
-</form>
+        <?php endforeach; ?>
+    </div>
+    </form>
 </section>
+
 <?php endif; ?>
+
+<!-- Collection All -->
 <?php
 $args = array(
     'post_type' => 'product',
     'posts_per_page' => -1,
     'tax_query' => array(
-        'relation' => 'AND',
+        'relation' => 'OR',
     ),
 );
 $taxonomies = get_object_taxonomies('product');
@@ -164,16 +163,14 @@ if ($recipes->have_posts()):
 ?>
 <section class="collections-all">
   <div class="container">
-  <?php if(!$hide_filter): ?>
     <div class="collections-all__top-row mb-4 mb-md-2">
       <div class="products-count">
-        <p><?php echo $totalProducts; ?> Products</p>
+        <p><?php echo $totalProducts . __(' Products', 'ajinomoto')  ?> </p>
       </div>
       <div class="filter-close-button">
-        <a href="?clear_filters=1" class="btn btn-reset">Clear All Filters X</a>
+        <a href="?clear_filters=1" class="btn btn-reset"><?php echo __('Clear All Filters X', 'ajinomoto'); ?></a>
       </div>
     </div>
-    <?php endif; ?>
     <div class="row gx-3">
     <?php while ($recipes->have_posts()): $recipes->the_post() ?>
         <div class="col-xxl-3 col-lg-4 col-6">
@@ -210,7 +207,7 @@ else: ?>
         </div>
     </div>
     <div class="row gx-3">
-       <p class="text-center"><?php echo __(' No products found.', 'ajinomoto'); ?></p>
+     <p class="text-center"><?php echo __(' No products found.', 'ajinomoto'); ?></p>
     </div>
   </div>
 </section>

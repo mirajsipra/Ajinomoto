@@ -27,3 +27,16 @@ function ajinomoto_body_classes( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'ajinomoto_body_classes' );
+
+
+function add_transparent_header_class_to_body() {
+	// Check if the ACF field is true
+	if (get_field('transparent_header')) {
+		// Add the class to the body tag
+		add_filter('body_class', function ($classes) {
+			$classes[] = 'transparent-header';
+			return $classes;
+		});
+	}
+  }
+  add_action('wp', 'add_transparent_header_class_to_body');

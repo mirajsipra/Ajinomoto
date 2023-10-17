@@ -160,6 +160,42 @@
             "endpoint": 0
         },
         {
+            "key": "field_651c5ebd0fbff",
+            "label": "Content Background",
+            "name": "content_background",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "#fff",
+            "enable_opacity": 0,
+            "return_format": "string"
+        },
+        {
+            "key": "field_652ec3f4fe840",
+            "label": "Content Color",
+            "name": "content_color",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "#fff",
+            "enable_opacity": 0,
+            "return_format": "string"
+        },
+        {
             "key": "field_651c5ea50fbfe",
             "label": "Reverse Column",
             "name": "reverse_column",
@@ -178,31 +214,6 @@
             "ui_on_text": "",
             "ui_off_text": "",
             "ui": 1
-        },
-        {
-            "key": "field_651c5ebd0fbff",
-            "label": "Content Background",
-            "name": "content_background",
-            "aria-label": "",
-            "type": "radio",
-            "instructions": "",
-            "required": 1,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "choices": {
-                "bg-red": "Red",
-                "bg-charcoal": "Charcoal"
-            },
-            "default_value": "bg-red",
-            "return_format": "value",
-            "allow_null": 0,
-            "other_choice": 0,
-            "layout": "vertical",
-            "save_other_choice": 0
         }
     ],
     "location": [
@@ -223,5 +234,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1696423912
+    "modified": 1697563667
 }
