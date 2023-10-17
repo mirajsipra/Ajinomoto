@@ -28,13 +28,7 @@ if (!$hide_section && isset($posts) && is_array($posts) && !empty($posts)) :
                 <?php
                 foreach ($posts as $post_id) :
                     $post = $post_id['post']; 
-                    $categories = wp_get_post_categories($post->ID);
-                    $cats_name = [];
-
-                    foreach ($categories as $category) {
-                        $cat = get_category($category);
-                        $cats_name[] = '<a href="' . esc_url(get_category_link($cat)) . '">' . esc_html($cat->name) . '</a>';
-                    }
+        
                     ?>
                     <div class="swiper-slide">
                         <div class="product-use__card">
@@ -47,9 +41,6 @@ if (!$hide_section && isset($posts) && is_array($posts) && !empty($posts)) :
                             <?php endif; ?>
 
                             <div class="content-block">
-                                <h6 class="h6-6">
-                                    <?php echo get_the_date('m/j/y', $post) . ' ' . implode(", ", $cats_name); ?>
-                                </h6>
                                 <h4><a href="<?php echo esc_url(get_permalink($post)); ?>"><?php echo get_the_title($post); ?></a></h4>
                                 <p><?php echo get_the_excerpt($post); ?></p>
                             </div>

@@ -9138,12 +9138,6 @@
     .acf-block-preview .site-footer {
       padding: 40px 0 48px;
       background-color: #EFEFEF; } }
-<<<<<<< HEAD
-  .acf-block-preview .site-footer__logo img {
-    width: 100%;
-    height: auto; }
-=======
->>>>>>> c50c3acffc8117f76c3ae8afd938762006fca018
   @media (max-width: 1199.98px) {
     .acf-block-preview .site-footer__logo {
       width: 100%;
@@ -9285,6 +9279,20 @@
         content: '|';
         line-height: 1; }
 
+.acf-block-preview .section-404 {
+  padding: 80px 0;
+  text-align: center; }
+  @media (max-width: 767.98px) {
+    .acf-block-preview .section-404 {
+      padding: 64px 0; } }
+  .acf-block-preview .section-404 h1, .acf-block-preview .section-404 .h1 {
+    line-height: 1.2; }
+  .acf-block-preview .section-404 .btn-wrapper {
+    margin-top: 42px; }
+    @media (max-width: 767.98px) {
+      .acf-block-preview .section-404 .btn-wrapper {
+        margin-top: 32px; } }
+
 .acf-block-preview .accordion-with-image {
   padding: 75px 0;
   background-image: url("/assets/img/bg-pattern.png");
@@ -9414,85 +9422,85 @@
     position: relative;
     z-index: 2; }
 
-.acf-block-preview .blog {
+.acf-block-preview section.blog {
   padding: 132px 0; }
   @media (max-width: 1199.98px) {
-    .acf-block-preview .blog {
+    .acf-block-preview section.blog {
       padding: 90px 0; } }
   @media (max-width: 991.98px) {
-    .acf-block-preview .blog {
+    .acf-block-preview section.blog {
       padding-top: 56px;
       padding-bottom: 40px; } }
-  .acf-block-preview .blog .title-block {
+  .acf-block-preview section.blog .title-block {
     margin-bottom: 124px; }
     @media (max-width: 1199.98px) {
-      .acf-block-preview .blog .title-block {
+      .acf-block-preview section.blog .title-block {
         margin-bottom: 84px; } }
     @media (max-width: 991.98px) {
-      .acf-block-preview .blog .title-block {
+      .acf-block-preview section.blog .title-block {
         margin-bottom: 46px; } }
-  .acf-block-preview .blog--isotope-wrapper .blog-filter {
+  .acf-block-preview section.blog .blog--isotope-wrapper .blog-filter {
     margin-bottom: 35px; }
     @media (max-width: 991.98px) {
-      .acf-block-preview .blog--isotope-wrapper .blog-filter {
+      .acf-block-preview section.blog .blog--isotope-wrapper .blog-filter {
         margin-bottom: 26px; } }
-    .acf-block-preview .blog--isotope-wrapper .blog-filter ul li {
+    .acf-block-preview section.blog .blog--isotope-wrapper .blog-filter ul li {
       margin: 0 33px; }
       @media (max-width: 991.98px) {
-        .acf-block-preview .blog--isotope-wrapper .blog-filter ul li {
+        .acf-block-preview section.blog .blog--isotope-wrapper .blog-filter ul li {
           margin: 0; }
-          .acf-block-preview .blog--isotope-wrapper .blog-filter ul li:not(:last-child) {
+          .acf-block-preview section.blog .blog--isotope-wrapper .blog-filter ul li:not(:last-child) {
             margin-right: 12px; } }
-      .acf-block-preview .blog--isotope-wrapper .blog-filter ul li .btn-filter {
+      .acf-block-preview section.blog .blog--isotope-wrapper .blog-filter ul li .btn-filter {
         font-size: 28px;
         line-height: 1;
-        padding: 10px 30px;
+        padding: 10px 30px 12px;
         font-weight: normal;
         font-weight: bold;
         border: 1px solid transparent; }
         @media (max-width: 991.98px) {
-          .acf-block-preview .blog--isotope-wrapper .blog-filter ul li .btn-filter {
+          .acf-block-preview section.blog .blog--isotope-wrapper .blog-filter ul li .btn-filter {
             font-size: 16px;
-            padding: 8px 20px;
+            padding: 9px 20px 10px;
             border: 2px solid #000; } }
-        .acf-block-preview .blog--isotope-wrapper .blog-filter ul li .btn-filter.active {
+        .acf-block-preview section.blog .blog--isotope-wrapper .blog-filter ul li .btn-filter.active {
           border-color: #C92828;
           color: #C92828; }
-  .acf-block-preview .blog--isotope-wrapper .grid {
+  .acf-block-preview section.blog .blog--isotope-wrapper .grid {
     margin: 0 -8px; }
-    .acf-block-preview .blog--isotope-wrapper .grid .grid-item {
+    .acf-block-preview section.blog .blog--isotope-wrapper .grid .grid-item {
       width: 33.33%;
       padding: 35px 8px; }
       @media (max-width: 1199.98px) {
-        .acf-block-preview .blog--isotope-wrapper .grid .grid-item {
+        .acf-block-preview section.blog .blog--isotope-wrapper .grid .grid-item {
           width: 50%;
           padding: 26px 8px; } }
       @media (max-width: 767.98px) {
-        .acf-block-preview .blog--isotope-wrapper .grid .grid-item {
+        .acf-block-preview section.blog .blog--isotope-wrapper .grid .grid-item {
           width: 100%;
           padding: 20px 0; } }
-  .acf-block-preview .blog--isotope-wrapper .load-more-btn {
+  .acf-block-preview section.blog .blog--isotope-wrapper .load-more-btn {
     text-align: center; }
-  .acf-block-preview .blog .load-more-btn {
+  .acf-block-preview section.blog .load-more-btn {
     text-align: center; }
-  .acf-block-preview .blog .blog-pagination {
+  .acf-block-preview section.blog .blog-pagination {
     display: flex;
     align-items: center;
     justify-content: center;
     column-gap: 22px;
     margin-top: 100px; }
-    .acf-block-preview .blog .blog-pagination .blog-pagination__prev, .acf-block-preview .blog .blog-pagination .blog-pagination__next {
+    .acf-block-preview section.blog .blog-pagination .blog-pagination__prev, .acf-block-preview section.blog .blog-pagination .blog-pagination__next {
       display: block;
       cursor: pointer;
       width: 100%;
       max-width: 86px; }
-      .acf-block-preview .blog .blog-pagination .blog-pagination__prev svg, .acf-block-preview .blog .blog-pagination .blog-pagination__next svg {
+      .acf-block-preview section.blog .blog-pagination .blog-pagination__prev svg, .acf-block-preview section.blog .blog-pagination .blog-pagination__next svg {
         width: 100%;
         height: auto;
         transition: .3s all ease; }
-      .acf-block-preview .blog .blog-pagination .blog-pagination__prev:hover svg g, .acf-block-preview .blog .blog-pagination .blog-pagination__next:hover svg g {
+      .acf-block-preview section.blog .blog-pagination .blog-pagination__prev:hover svg g, .acf-block-preview section.blog .blog-pagination .blog-pagination__next:hover svg g {
         fill: black; }
-      .acf-block-preview .blog .blog-pagination .blog-pagination__prev:hover svg path, .acf-block-preview .blog .blog-pagination .blog-pagination__next:hover svg path {
+      .acf-block-preview section.blog .blog-pagination .blog-pagination__prev:hover svg path, .acf-block-preview section.blog .blog-pagination .blog-pagination__next:hover svg path {
         fill: white; }
 
 .acf-block-preview .blog-card {
@@ -9516,10 +9524,13 @@
         padding-top: 24px; } }
     .acf-block-preview .blog-card__meta span {
       font-size: 19px;
-      color: rgba(28, 29, 25, 0.5); }
+      color: rgba(28, 29, 25, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 2.85px; }
       @media (max-width: 991.98px) {
         .acf-block-preview .blog-card__meta span {
-          font-size: 13px; } }
+          font-size: 13px;
+          letter-spacing: 1.85px; } }
     .acf-block-preview .blog-card__meta h4, .acf-block-preview .blog-card__meta .h4 {
       font-size: 30px; }
       @media (max-width: 991.98px) {
@@ -10346,15 +10357,17 @@
     .acf-block-preview .faq-accordion__blocks--inner .accordion-faq-block .accordion .accordion-item {
       background-color: transparent;
       border-bottom: 1px solid #000; }
+      .acf-block-preview .faq-accordion__blocks--inner .accordion-faq-block .accordion .accordion-item:last-of-type .accordion-header .accordion-button {
+        border-bottom: 0; }
       .acf-block-preview .faq-accordion__blocks--inner .accordion-faq-block .accordion .accordion-item .accordion-header .accordion-button {
         background-color: rgba(0, 0, 0, 0);
         color: #000;
         box-shadow: none;
-        padding: 24px 0;
+        padding: 20px 0 22px;
         padding-right: 42px; }
         @media (max-width: 991.98px) {
           .acf-block-preview .faq-accordion__blocks--inner .accordion-faq-block .accordion .accordion-item .accordion-header .accordion-button {
-            padding: 16px 0;
+            padding: 15px 0 16px;
             padding-right: 26px; } }
         .acf-block-preview .faq-accordion__blocks--inner .accordion-faq-block .accordion .accordion-item .accordion-header .accordion-button h4, .acf-block-preview .faq-accordion__blocks--inner .accordion-faq-block .accordion .accordion-item .accordion-header .accordion-button .h4 {
           font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif;
@@ -10405,6 +10418,8 @@
       @media (max-width: 991.98px) {
         .acf-block-preview .faq-accordion__blocks--inner .faq__pattern--left {
           display: none; } }
+  .acf-block-preview .faq-accordion .faq__pattern--left img, .acf-block-preview .faq-accordion .faq__pattern--right img {
+    height: auto; }
   .acf-block-preview .faq-accordion .faq__pattern--right {
     display: flex;
     justify-content: flex-end;
@@ -11331,9 +11346,14 @@
     @media (max-width: 767.98px) {
       .acf-block-preview .news-articles__wrapper .article-meta {
         order: -1;
-        margin: 0 0 16px; }
-      .acf-block-preview .news-articles__wrapper .article-meta p, .acf-block-preview .news-articles__wrapper .article-meta a {
-        font-size: 13px; } }
+        margin: 0 0 16px; } }
+    .acf-block-preview .news-articles__wrapper .article-meta p, .acf-block-preview .news-articles__wrapper .article-meta a {
+      text-transform: uppercase;
+      letter-spacing: 2.85px; }
+      @media (max-width: 767.98px) {
+        .acf-block-preview .news-articles__wrapper .article-meta p, .acf-block-preview .news-articles__wrapper .article-meta a {
+          font-size: 13px;
+          letter-spacing: 1.85px; } }
   .acf-block-preview .news-articles__wrapper .article-featured-image {
     border-radius: 15px;
     overflow: hidden;
@@ -11882,18 +11902,24 @@
               font-weight: bold;
               color: rgba(0, 0, 0, 0.44);
               margin-bottom: 30px;
-              line-height: 1.2; }
+              line-height: 1.2;
+              font-size: 18px;
+              text-transform: uppercase;
+              letter-spacing: 2.35px; }
               @media (max-width: 767.98px) {
                 .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block h6, .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h6 {
                   font-size: 13px;
-                  margin-bottom: 8px; } }
-            .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block h4, .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h4 {
+                  margin-bottom: 8px;
+                  letter-spacing: 1.65px; } }
+            .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block h4, .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h4, .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h4 {
               font-size: 30px;
               font-weight: bold;
               margin-bottom: 35px;
-              font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
+              font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif;
+              display: block;
+              cursor: pointer; }
               @media (max-width: 767.98px) {
-                .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block h4, .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h4 {
+                .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block h4, .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h4, .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block .h4 {
                   margin-bottom: 8px;
                   font-size: 20px; } }
             .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-wrapper .swiper-slide .product-use__card .content-block p {
