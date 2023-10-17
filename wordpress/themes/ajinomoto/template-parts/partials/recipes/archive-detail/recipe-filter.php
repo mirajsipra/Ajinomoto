@@ -1,7 +1,7 @@
 <section class="recipe-filter">
 <form method="get" action="<?php echo esc_url(home_url('/recipes')); ?>" id="recipe-filter-form">
   <div class="container">
-    <div class="row">
+    <div class="row align-items-lg-center">
       <div class="col-lg-3">
         <div class="recipe-filter-wrapper">
           <button class="btn btn-reset font-bold" type="button" data-bs-toggle="collapse"
@@ -49,21 +49,22 @@
               foreach ($taxonomies as $taxonomy) {
                 $taxonomy_object = get_taxonomy($taxonomy);
                 $taxonomy_name = $taxonomy_object->name;
+                $taxonomy_label = $taxonomy_object->label;
                 $active_class = ($taxonomy === $default_taxonomy) ? 'show active' : '';
                 ?>
               <div class="col-lg-3 col-6">
                 <div class="recipe-filter-options">
                   <div class="filter-category-title d-lg-none">
                     <p class="copy-md">
-                      <?php echo $taxonomy_name; ?>
+                      <?php echo $taxonomy_label; ?>
                     </p>
                   </div>
                   <?php
             // Get terms for the current taxonomy
             $terms = get_terms(array('taxonomy' => $taxonomy_name, 'hide_empty' => false));
-
+            $counter = 1;
             // Loop through the terms to create filter blocks
-            foreach ($terms as $term) {
+            foreach ($terms as $term) :
               $term_name = esc_html($term->name);
               $term_slug = esc_attr($term->slug);
               $image_url = get_field('term_image', $term);
@@ -74,12 +75,15 @@
 
               // Output the filter block HTML
               echo '<div class="form-check">';
-              echo '<input class="form-check-input" type="checkbox" name="' . esc_attr($taxonomy_name) . '[]" value="' . esc_attr($term->slug) . '" ' . $checked . ' onchange="submitForm()" id="cuisineRadio__1">';
-              echo '<label class="form-check-label" for="cuisineRadio__1">' . $term_name . '</label>';
+              echo '<input class="form-check-input" type="checkbox" name="' . esc_attr($taxonomy_name) . '[]" value="' . esc_attr($term->slug) . '" ' . $checked . ' onchange="submitForm()" id="' . esc_attr($taxonomy_name) . '-' . $counter . '">';
+              echo '<label class="form-check-label" for="' . esc_attr($taxonomy_name) . '-' . $counter . '">' . $term_name . '</label>';
               ?>
                    
                   </div>
-              <?php } ?>
+              <?php 
+              $counter++;
+            endforeach;
+               ?>
                 </div>
               </div>
           

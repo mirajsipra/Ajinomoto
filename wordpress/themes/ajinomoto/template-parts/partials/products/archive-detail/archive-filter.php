@@ -66,12 +66,10 @@ if(!$hide_filter) :
               $checked = isset($_GET[$taxonomy_name]) && in_array($term->slug, (array)$_GET[$taxonomy_name]) ? 'checked' : '';
 
               // Output the filter block HTML
-              echo '<label><input type="checkbox" name="' . esc_attr($taxonomy_name) . '[]" value="' . esc_attr($term->slug) . '" ' . $checked . ' onchange="submitForm()"> </label><br>';
+              echo '<input class="d-none" id="' . esc_attr($term->slug) . '" type="checkbox" name="' . esc_attr($taxonomy_name) . '[]" value="' . esc_attr($term->slug) . '" ' . $checked . ' onchange="submitForm()">';
               ?>
-             
-           
             <div class="filter-block">
-                <a href="#" class="filter-block__inner">
+                <label for="<?php echo esc_attr($term->slug); ?>" class="filter-block__inner">
                     <div class="image-wrapper">
                         <div class="image-ratio image-ratio--square">
                            <?php echo $term_img; ?>
@@ -80,7 +78,7 @@ if(!$hide_filter) :
                     <div class="filter-meta">
                         <h6><?php echo esc_html($term_name); ?></h6>
                     </div>
-                </a>
+                </label>
             </div> 
               <?php
             }

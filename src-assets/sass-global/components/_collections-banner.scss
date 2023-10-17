@@ -1,7 +1,7 @@
 .collections-banner {
   position: relative;
   min-height: calc(100vh + 70px);
-  padding: 184px 0;
+  padding: 185px 0;
   z-index: 2;
 
   @include media-breakpoint-down(lg) {
@@ -59,7 +59,7 @@
       left: 0;
       top: 0;
       object-fit: cover;
-      object-position: right center;
+      object-position: right top;
       z-index: 1;
 
       @include media-breakpoint-down(md) {

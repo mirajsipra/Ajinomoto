@@ -1,10 +1,11 @@
 .recipe-filter {
   background-color: $dim_yellow;
-  padding: 54px 0;
+  padding: 53px 0;
   position: relative;
 
   @include media-breakpoint-down(lg) {
     padding: 24px 0;
+    z-index: 3;
   }
 
   .container {
@@ -137,9 +138,12 @@
         label {
           padding-left: 25px;
           line-height: 1.25;
+          
+          @include media-breakpoint-down(xl) { 
+              padding-left: 16px;
+          }
 
           @include media-breakpoint-down(lg) {
-            padding-left: 16px;
             color: $charcoal;
           }
         }
