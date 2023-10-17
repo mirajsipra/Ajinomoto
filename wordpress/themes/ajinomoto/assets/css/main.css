@@ -9479,9 +9479,6 @@ p {
     .site-footer {
       padding: 40px 0 48px;
       background-color: #EFEFEF; } }
-  .site-footer__logo img {
-    width: 100%;
-    height: auto; }
   @media (max-width: 1199.98px) {
     .site-footer__logo {
       width: 100%;

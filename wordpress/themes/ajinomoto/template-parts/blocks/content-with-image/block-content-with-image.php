@@ -12,24 +12,27 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     echo '<img src="' . get_template_directory_uri() . '/assets/img/block-preview/' . $block['data']['block_preview_img'] . '" alt="">';
 
   $row_direction = (get_field('reverse_column')) ? 'flex-lg-row-reverse' : '';
+  $content_bg = get_field('content_background') ;
+  $content_color = get_field('content_color') ;
   ?>
+
 
   <section class="content-with-image">
     <div class="container-xl px-0">
       <div class="row g-0 <?php echo $row_direction; ?>">
         <div class="col-lg-6">
-          <div class="content-block <?php the_field('content_background'); ?> text-white">
+          <div class="content-block text-white" style="background:<?php echo $content_bg; ?>">
             <div class="content-block__inner">
 
               <?php
               // Heading
               if ($heading = get_field('heading')) {
-                echo '<h2 class="h1">' . $heading . '</h2>';
+                echo '<h2 class="h1" style="color:' . $content_color . '">' . $heading . '</h2>';
               }
 
               // Description
               if ($description = get_field('description')) {
-                echo '<p>' . $description . '</p>';
+                echo '<p style="color:' . $content_color . '">' . $description . '</p>';
               }
 
               // Button

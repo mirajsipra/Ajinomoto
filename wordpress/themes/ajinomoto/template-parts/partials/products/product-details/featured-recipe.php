@@ -31,7 +31,7 @@
               <?php endif; ?>
 
               <div class="featured-meta text-white">
-              <h4 class="fw-bold pb-lg-4 pb-2"><a href="<?php echo esc_url(get_permalink($recipe)); ?>"><?php echo get_the_title($post); ?></a></h4>
+              <h4 class="fw-bold pb-lg-4 pb-2"><a href="<?php echo esc_url(get_permalink($recipe)); ?>"><?php echo get_the_title($recipe); ?></a></h4>
                 <?php
                 if ($serving_size= get_field('description_serving_size', $recipe)) {
                   echo ' <p class="mb-1 mb-lg-2">' . __('Serving Size: ', 'ajinimoto') . $serving_size . '</p>';

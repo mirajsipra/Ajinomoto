@@ -81,7 +81,6 @@ if(!$hide_filter) :
                 </label>
             </div> 
             <?php 
-            $counter ++;
             endforeach; 
             ?>
           </div>
