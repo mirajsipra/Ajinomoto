@@ -22,7 +22,7 @@
       // For Desktop
       echo '<a href="' . $button['url'] . '" class="btn ' . $button_color . ' d-lg-inline-block d-none" ' . $target . '>' . $button['title'] . '</a>';
       // For Mobile 
-      echo '<a href="' . $button['url'] . '" class="btn ' . $button_color . ' d-lg-none"' . $target . '>' . $button['title'] . '</a>';
+      echo '<a href="' . $button['url'] . '" class="btn btn-charcoal d-lg-none"' . $target . '>' . $button['title'] . '</a>';
       echo '</div>';
     }
     echo '</div></div>';

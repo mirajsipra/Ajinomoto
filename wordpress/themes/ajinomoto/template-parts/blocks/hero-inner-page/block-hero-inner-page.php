@@ -13,9 +13,12 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
   $background_pattern = get_field('hide_background_pattern');
   $bottom_pattern = get_field('hide_pattern');
+  $full_width_background_image = get_field('full_width_background_image');
+
+  $bg_class = (get_field('full_width_background_image')) ? 'hero-inner-page--has-full-bg' : '' ;
   ?>
 
-  <section class="hero-inner-page">
+  <section class="hero-inner-page <?php echo $bg_class; ?>">
     <div class="container">
       <div class="content-block text-white">
         <?php

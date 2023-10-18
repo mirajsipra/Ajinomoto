@@ -237,7 +237,9 @@ p {
   }
 
   &-white {
-    &:hover {
+
+    &:hover,
+    &:focus {
       color: $white;
       background: $black;
       border-color: $black;
@@ -247,10 +249,20 @@ p {
   &-black,
   &-secondary,
   &-charcoal {
-    &:hover {
+
+    &:hover,
+    &:focus {
       color: $white;
       background: $red;
       border-color: $red;
+    }
+  }
+
+  &-outline-secondary {
+    &:focus {
+      color: $white;
+      background: $black;
+      border-color: $black;
     }
   }
 

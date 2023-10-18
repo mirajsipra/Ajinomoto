@@ -112,8 +112,16 @@
   }
 
   .navbar-collapse {
-    @include media-breakpoint-up(lg) {
+    @include media-breakpoint-up(xl) {
       margin-left: 80px;
+    }
+
+    @include media-breakpoint-down(xl) {
+      margin-left: 32px;
+    }
+
+    @include media-breakpoint-down(lg) {
+      margin-left: 0;
     }
 
     @include media-breakpoint-down(lg) {
@@ -157,6 +165,11 @@
           }
         }
 
+        @include media-breakpoint-down(lg) {
+          display: flex;
+          align-items: center;
+        }
+
         .nav-link {
           padding: 0;
           font-size: 21px;
@@ -164,10 +177,15 @@
           padding: 23px 0;
           position: relative;
 
+          @include media-breakpoint-down(xl) {
+            font-size: 19px;
+          }
+
           @include media-breakpoint-down(lg) {
             font-size: 32px;
             font-weight: 500;
             line-height: 1;
+            padding: 18px 0 22px;
           }
 
           &::after {
@@ -211,19 +229,13 @@
           }
 
           @include media-breakpoint-down(lg) {
-            display: flex;
-            align-items: center;
-
-            &::after {
-              content: '';
-              width: 12px;
-              height: 20px;
-              background-repeat: no-repeat;
-              background-position: center center;
-              margin-left: 16px;
-              background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20' fill='none'%3E%3Cpath d='M11.7623 10L1.48181 20L0 18.56L8.86719 9.97709L0.0236458 1.41707L1.48181 0L11.7623 10Z' fill='%23131411'/%3E%3C/svg%3E");
-              margin-bottom: -3px;
-            }
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            display: block;
+            line-height: 0;
+            font-size: 0;
+            padding: 12px 16px;
           }
 
           &[aria-expanded="true"] {
@@ -292,6 +304,11 @@
     .btn-wrapper {
       .btn {
         padding: 11px 44px 14px;
+
+        @include media-breakpoint-down(md) {
+          font-size: 18px;
+          padding: 10px 28px 13px;
+        }
       }
     }
   }

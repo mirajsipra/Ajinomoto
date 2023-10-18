@@ -16,6 +16,10 @@
     //   height: auto;
     // }
 
+    img {
+      height: auto;
+    }
+
     @include media-breakpoint-down(xl) {
       width: 100%;
       max-width: 140px;
@@ -131,7 +135,7 @@
             color: $red;
 
             @include media-breakpoint-down(lg) {
-                color: $charcoal;
+              color: $charcoal;
             }
           }
 

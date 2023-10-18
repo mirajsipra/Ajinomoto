@@ -90,7 +90,7 @@ else: ?>
         </div>
     </div>
     <div class="row gx-3">
-     <p class="text-center"><?php echo __(' No products found.', 'ajinomoto'); ?></p>
+     <p class="text-center mt-3"><?php echo __(' No products found.', 'ajinomoto'); ?></p>
     </div>
   </div>
 </section>

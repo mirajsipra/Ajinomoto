@@ -8,6 +8,12 @@
   border: none;
   border-radius: 0;
 
+  @include media-breakpoint-down(lg){
+    padding: 44px 0 32px;
+    border: 0;
+    margin: 0 !important;
+  }
+
   &__card {
     height: 100%;
 
@@ -17,7 +23,7 @@
       justify-content: center;
       //   height: 100%;
       border-radius: 10px;
-      overflow: hidden;
+      overflow: hidden; 
 
       .image-ratio {
         @include media-breakpoint-up(lg) {
@@ -49,7 +55,7 @@
         padding: 40px;
 
         @include media-breakpoint-down(md) {
-          padding-top: 24px;
+          padding: 40px 28px;
         }
 
         .image-ratio {
