@@ -18,9 +18,9 @@
         <?php
         echo '<div class="col-xl-9 col-12"><div class="row">';
           if ( $logo = get_field('footer_logo', 'option')){
-            echo '<div class="col col-12"><div class="site-footer__logo mb-4 pb-3 mb-xl-0 pb-xl-0">';
+            echo '<div class="col col-12"><div class="site-footer__logo mb-4 pb-3 mb-xl-0 pb-xl-0"><a href="' . get_site_url() . '">';
             echo wp_get_attachment_image($logo, 'full', false, ['class'=> 'full']);
-            echo '</div></div>';
+            echo '</a></div></div>';
           }
           
           // Footer Menu

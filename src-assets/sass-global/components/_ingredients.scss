@@ -26,15 +26,31 @@
             padding: 56px 0;
         }
 
-        .ingredients-desp {
+        .ingredients-description {
             @include media-breakpoint-down(lg) {
                 padding-top: 32px;
+            }
+
+            h5 {
+                margin-bottom: 60px;
+                font-weight: normal;
+                @extend .font-helvetica;
+
+                @include media-breakpoint-down(lg) {
+                    font-size: 16px;
+                    margin-bottom: 40px;
+                }
             }
 
             ul {
                 padding-left: 0;
 
                 li {
+
+                    @include media-breakpoint-down(lg) {
+                        line-height: 2;
+                    }
+
                     @include not-last {
                         margin-bottom: 12px;
                     }
@@ -63,11 +79,14 @@
         }
 
         .image-wrapper {
+            width: 100%;
+            max-width: 200px;
+            margin-left: auto;
+            margin-right: auto;
 
             @include media-breakpoint-down(lg) {
                 width: 100%;
                 max-width: 138px;
-                margin: 0 auto;
             }
 
             .image-ratio {

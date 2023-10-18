@@ -1,24 +1,25 @@
 <?php 
+global $wp;
+$current_url = home_url( add_query_arg( array(), $wp->request ) );
 $hide_filter = get_field('group_product_archive_hide_filter', 'option');
-
 if(!$hide_filter) :
 ?>
 
 <section class="filters-tab">
-<form method="get" action="<?php echo esc_url(home_url('/products')); ?>" id="recipe-filter-form">
+<form method="get" action="<?php echo $current_url; ?>" id="product-filter-form">
   <div class="container">
     <ul class="nav nav-tabs" id="filtersTab" role="tablist">
       <?php
 
       $taxonomies = get_object_taxonomies('product');
       $default_taxonomy = $taxonomies[0]; 
-
+      $active_tab = isset($_GET['active_tab']) ? $_GET['active_tab'] : $default_taxonomy;
       // Loop through the taxonomies to create tabs
       foreach ($taxonomies as $taxonomy) {
         $taxonomy_object = get_taxonomy($taxonomy);
         $taxonomy_name = $taxonomy_object->name;
         $taxonomy_label = $taxonomy_object->label;
-        $active_class = ($taxonomy === $default_taxonomy) ? 'active' : '';
+        $active_class = ($taxonomy === $active_tab) ? 'active' : '';
         ?>
         <li class="nav-item" role="presentation">
           <button class="nav-link <?php echo esc_attr($active_class); ?>"
@@ -42,9 +43,9 @@ if(!$hide_filter) :
     foreach ($taxonomies as $taxonomy) :
       $taxonomy_object = get_taxonomy($taxonomy);
       $taxonomy_name = $taxonomy_object->name;
-      $active_class = ($taxonomy === $default_taxonomy) ? 'show active' : '';
+      $active_class = ($taxonomy === $active_tab) ? 'show active' : '';
       ?>
-      <div class="tab-pane fade filters-tab--<?php echo esc_attr($taxonomy_name); ?> <?php echo esc_attr($active_class); ?>"
+      <div class="tab-pane fade filters-tab--<?php echo esc_attr($taxonomy_name) . ' ' . esc_attr($active_class) ?>"
         id="filtersTabPane_<?php echo esc_attr($taxonomy_name); ?>"
         role="tabpanel"
         aria-labelledby="filtersTab_<?php echo esc_attr($taxonomy_name); ?>"
@@ -94,7 +95,7 @@ if(!$hide_filter) :
 
 <script type="text/javascript">
     function submitForm() {
-        const form = document.getElementById("recipe-filter-form");
+        const form = document.getElementById("product-filter-form");
         const selectedFilters = {};
 
         // Loop through the checkboxes and collect selected values
@@ -121,7 +122,29 @@ if(!$hide_filter) :
 
         // Submit the form
         form.submit();
+
     }
+
+    // JavaScript to store the active tab in local storage
+    document.addEventListener("DOMContentLoaded", function () {
+        const tabs = document.querySelectorAll(".nav-link");
+        tabs.forEach((tab) => {
+            tab.addEventListener("click", function () {
+                // Get the taxonomy from the clicked tab
+                const activeTab = tab.getAttribute("data-bs-target").replace("#filtersTabPane_", "");
+
+                // Store the active tab in local storage
+                localStorage.setItem("active_tab", activeTab);
+            });
+        });
+
+        // Retrieve and set the active tab from local storage
+        const storedActiveTab = localStorage.getItem("active_tab");
+        if (storedActiveTab) {
+            document.querySelector(`#filtersTab_${storedActiveTab}`).click();
+        }
+        
+    });
 </script>
 <?php endif; ?>
 

@@ -28,7 +28,7 @@
               }
           ?>
           </div>
-          <div class="product-title mt-3">
+          <div class="product-title mt-lg-3">
             <h1 class="font-retail"><?php the_title(); ?></h1>
           </div>
         </div>

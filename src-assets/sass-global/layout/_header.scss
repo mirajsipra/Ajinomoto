@@ -14,7 +14,8 @@
   }
 
   .page-home &,
-  .page-brand & {
+  .page-brand &,
+  .transparent-header & {
     position: fixed;
     left: 0;
     box-shadow: none;
@@ -26,7 +27,8 @@
     }
   }
 
-  .page-brand & {
+  .page-brand &,
+  .transparent-header & {
     background-color: rgba(0, 0, 0, .3);
   }
 

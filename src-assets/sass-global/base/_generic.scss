@@ -179,7 +179,16 @@ img {
 
   .breadcrumb {
     .breadcrumb-item {
+      @extend .text-uppercase;
+      letter-spacing: 2.8px;
+
+      @include media-breakpoint-down(lg) {
+        color: $charcoal !important;
+        letter-spacing: 2px;
+      }
+
       +.breadcrumb-item {
+
         &::before {
           content: '>';
           color: $red;

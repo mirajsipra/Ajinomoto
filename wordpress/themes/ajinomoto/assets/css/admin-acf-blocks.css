@@ -5579,7 +5579,7 @@
 .acf-block-preview .text-lowercase {
   text-transform: lowercase !important; }
 
-.acf-block-preview .text-uppercase, .acf-block-preview .site-footer .h6-lg, .acf-block-preview .site-footer .recipe-card__inner .recipe-meta h6, .acf-block-preview .recipe-card__inner .recipe-meta .site-footer h6, .acf-block-preview .site-footer .recipe-card__inner .recipe-meta .h6, .acf-block-preview .recipe-card__inner .recipe-meta .site-footer .h6 {
+.acf-block-preview .text-uppercase, .acf-block-preview .breadcrumb-wrapper .breadcrumb .breadcrumb-item, .acf-block-preview .site-footer .h6-lg, .acf-block-preview .site-footer .recipe-card__inner .recipe-meta h6, .acf-block-preview .recipe-card__inner .recipe-meta .site-footer h6, .acf-block-preview .site-footer .recipe-card__inner .recipe-meta .h6, .acf-block-preview .recipe-card__inner .recipe-meta .site-footer .h6 {
   text-transform: uppercase !important; }
 
 .acf-block-preview .text-capitalize, .acf-block-preview .btn, .acf-block-preview .site-footer h6, .acf-block-preview .site-footer .h6 {
@@ -8720,13 +8720,19 @@
 
 .acf-block-preview .breadcrumb-wrapper {
   margin-bottom: 42px; }
-  .acf-block-preview .breadcrumb-wrapper .breadcrumb .breadcrumb-item + .breadcrumb-item::before {
-    content: '>';
-    color: #C92828;
-    font-size: 19px; }
+  .acf-block-preview .breadcrumb-wrapper .breadcrumb .breadcrumb-item {
+    letter-spacing: 2.8px; }
     @media (max-width: 991.98px) {
-      .acf-block-preview .breadcrumb-wrapper .breadcrumb .breadcrumb-item + .breadcrumb-item::before {
-        font-size: 14px; } }
+      .acf-block-preview .breadcrumb-wrapper .breadcrumb .breadcrumb-item {
+        color: #1C1D19 !important;
+        letter-spacing: 2px; } }
+    .acf-block-preview .breadcrumb-wrapper .breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+      content: '>';
+      color: #C92828;
+      font-size: 19px; }
+      @media (max-width: 991.98px) {
+        .acf-block-preview .breadcrumb-wrapper .breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+          font-size: 14px; } }
 
 @media (min-width: 1200px) {
   .acf-block-preview .col {
@@ -8758,7 +8764,7 @@
 .acf-block-preview .font-bold, .acf-block-preview .btn, .acf-block-preview .site-footer h6, .acf-block-preview .site-footer .h6, .acf-block-preview .site-footer__links p, .acf-block-preview .blog-card__meta span, .acf-block-preview .collection-card__inner .badge, .acf-block-preview .filters-tab .nav-tabs .nav-item .nav-link, .acf-block-preview .our-brands__block--inner h4, .acf-block-preview .our-brands__block--inner .h4, .acf-block-preview .recipe-card__inner .recipe-meta h4, .acf-block-preview .recipe-card__inner .recipe-meta .h4 {
   font-weight: 700; }
 
-.acf-block-preview .text-uppercase, .acf-block-preview .site-footer .h6-lg, .acf-block-preview .site-footer .recipe-card__inner .recipe-meta h6, .acf-block-preview .recipe-card__inner .recipe-meta .site-footer h6, .acf-block-preview .site-footer .recipe-card__inner .recipe-meta .h6, .acf-block-preview .recipe-card__inner .recipe-meta .site-footer .h6 {
+.acf-block-preview .text-uppercase, .acf-block-preview .breadcrumb-wrapper .breadcrumb .breadcrumb-item, .acf-block-preview .site-footer .h6-lg, .acf-block-preview .site-footer .recipe-card__inner .recipe-meta h6, .acf-block-preview .recipe-card__inner .recipe-meta .site-footer h6, .acf-block-preview .site-footer .recipe-card__inner .recipe-meta .h6, .acf-block-preview .recipe-card__inner .recipe-meta .site-footer .h6 {
   text-transform: uppercase; }
 
 .acf-block-preview .text-capitalize, .acf-block-preview .btn, .acf-block-preview .site-footer h6, .acf-block-preview .site-footer .h6 {
@@ -8767,7 +8773,7 @@
 .acf-block-preview .text-center {
   text-align: center; }
 
-.acf-block-preview .font-helvetica, .acf-block-preview .blog-card__meta h4, .acf-block-preview .blog-card__meta .h4, .acf-block-preview .brand-detail__text-content h6, .acf-block-preview .brand-detail__text-content .h6, .acf-block-preview .our-brand__text-content h6, .acf-block-preview .our-brand__text-content .h6, .acf-block-preview .product-card__inner .product-meta h5, .acf-block-preview .product-card__inner .product-meta .h5, .acf-block-preview .recipe-card__inner .recipe-meta h4, .acf-block-preview .recipe-card__inner .recipe-meta .h4, .acf-block-preview .recipe-card__inner .recipe-meta h6, .acf-block-preview .recipe-card__inner .recipe-meta .h6 {
+.acf-block-preview .font-helvetica, .acf-block-preview .blog-card__meta h4, .acf-block-preview .blog-card__meta .h4, .acf-block-preview .brand-detail__text-content h6, .acf-block-preview .brand-detail__text-content .h6, .acf-block-preview .ingredients__content .ingredients-description h5, .acf-block-preview .ingredients__content .ingredients-description .h5, .acf-block-preview .our-brand__text-content h6, .acf-block-preview .our-brand__text-content .h6, .acf-block-preview .product-card__inner .product-meta h5, .acf-block-preview .product-card__inner .product-meta .h5, .acf-block-preview .recipe-card__inner .recipe-meta h4, .acf-block-preview .recipe-card__inner .recipe-meta .h4, .acf-block-preview .recipe-card__inner .recipe-meta h6, .acf-block-preview .recipe-card__inner .recipe-meta .h6 {
   font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 .acf-block-preview .font-retail {
@@ -8952,16 +8958,16 @@
   @media (max-width: 767.98px) {
     .acf-block-preview .site-header {
       padding: 12px 0; } }
-  .acf-block-preview .page-home .site-header, .acf-block-preview .page-brand .site-header {
+  .acf-block-preview .page-home .site-header, .acf-block-preview .page-brand .site-header, .acf-block-preview .transparent-header .site-header {
     position: fixed;
     left: 0;
     box-shadow: none;
     color: #fff;
     background-color: transparent; }
     @media (min-width: 992px) {
-      .acf-block-preview .page-home .site-header, .acf-block-preview .page-brand .site-header {
+      .acf-block-preview .page-home .site-header, .acf-block-preview .page-brand .site-header, .acf-block-preview .transparent-header .site-header {
         border-bottom: 1px solid #fff; } }
-  .acf-block-preview .page-brand .site-header {
+  .acf-block-preview .page-brand .site-header, .acf-block-preview .transparent-header .site-header {
     background-color: rgba(0, 0, 0, 0.3); }
   .acf-block-preview .menu-opened .site-header, .acf-block-preview .is-scrolling .site-header {
     background-color: #fff;
@@ -10129,17 +10135,19 @@
       @media (max-width: 767.98px) {
         .acf-block-preview .content-with-full-image--filled .content-with-full-image__text-content {
           padding: 64px 0; } }
-    .acf-block-preview .content-with-full-image--filled .content-with-full-image__image .container {
-      max-width: 100%;
-      padding: 0; }
-    .acf-block-preview .content-with-full-image--filled .content-with-full-image__image .image-wrapper {
-      margin: 0;
-      border-radius: 0; }
-      .acf-block-preview .content-with-full-image--filled .content-with-full-image__image .image-wrapper .image-ratio {
-        padding-top: 42.4%; }
-        @media (max-width: 767.98px) {
-          .acf-block-preview .content-with-full-image--filled .content-with-full-image__image .image-wrapper .image-ratio {
-            padding-top: 85%; } }
+    .acf-block-preview .content-with-full-image--filled .content-with-full-image__image {
+      margin: 0 !important; }
+      .acf-block-preview .content-with-full-image--filled .content-with-full-image__image .container {
+        max-width: 100%;
+        padding: 0; }
+      .acf-block-preview .content-with-full-image--filled .content-with-full-image__image .image-wrapper {
+        margin: 0;
+        border-radius: 0; }
+        .acf-block-preview .content-with-full-image--filled .content-with-full-image__image .image-wrapper .image-ratio {
+          padding-top: 42.4%; }
+          @media (max-width: 767.98px) {
+            .acf-block-preview .content-with-full-image--filled .content-with-full-image__image .image-wrapper .image-ratio {
+              padding-top: 85%; } }
     .acf-block-preview .content-with-full-image--filled .content-with-full-image__pattern {
       position: absolute;
       bottom: 0;
@@ -10269,6 +10277,11 @@
   @media (max-width: 991.98px) {
     .acf-block-preview .direction {
       padding: 56px 0 64px; } }
+  .acf-block-preview .direction .title-block {
+    padding-right: 20px; }
+    @media (max-width: 991.98px) {
+      .acf-block-preview .direction .title-block {
+        padding-right: 0; } }
   .acf-block-preview .direction__content .content-block {
     padding-top: 55px; }
     @media (max-width: 991.98px) {
@@ -11241,11 +11254,21 @@
     @media (max-width: 991.98px) {
       .acf-block-preview .ingredients__content {
         padding: 56px 0; }
-      .acf-block-preview .ingredients__content .ingredients-desp {
+      .acf-block-preview .ingredients__content .ingredients-description {
         padding-top: 32px; } }
-    .acf-block-preview .ingredients__content .ingredients-desp ul {
+    .acf-block-preview .ingredients__content .ingredients-description h5, .acf-block-preview .ingredients__content .ingredients-description .h5 {
+      margin-bottom: 60px;
+      font-weight: normal; }
+      @media (max-width: 991.98px) {
+        .acf-block-preview .ingredients__content .ingredients-description h5, .acf-block-preview .ingredients__content .ingredients-description .h5 {
+          font-size: 16px;
+          margin-bottom: 40px; } }
+    .acf-block-preview .ingredients__content .ingredients-description ul {
       padding-left: 0; }
-      .acf-block-preview .ingredients__content .ingredients-desp ul li:not(:last-child) {
+      @media (max-width: 991.98px) {
+        .acf-block-preview .ingredients__content .ingredients-description ul li {
+          line-height: 2; } }
+      .acf-block-preview .ingredients__content .ingredients-description ul li:not(:last-child) {
         margin-bottom: 12px; }
   .acf-block-preview .ingredients .ingredients-product {
     width: 100%;
@@ -11262,13 +11285,18 @@
       .acf-block-preview .ingredients .ingredients-product {
         margin-top: 40px;
         padding: 48px 24px;
-        margin-left: 0; }
-      .acf-block-preview .ingredients .ingredients-product .image-wrapper {
-        width: 100%;
-        max-width: 138px;
-        margin: 0 auto; } }
-    .acf-block-preview .ingredients .ingredients-product .image-wrapper .image-ratio {
-      padding-top: 145%; }
+        margin-left: 0; } }
+    .acf-block-preview .ingredients .ingredients-product .image-wrapper {
+      width: 100%;
+      max-width: 200px;
+      margin-left: auto;
+      margin-right: auto; }
+      @media (max-width: 991.98px) {
+        .acf-block-preview .ingredients .ingredients-product .image-wrapper {
+          width: 100%;
+          max-width: 138px; } }
+      .acf-block-preview .ingredients .ingredients-product .image-wrapper .image-ratio {
+        padding-top: 145%; }
     .acf-block-preview .ingredients .ingredients-product .product-title {
       margin-top: 30px; }
       @media (max-width: 991.98px) {
@@ -11909,18 +11937,17 @@
     .acf-block-preview .product-detail .product-meta__wrapper {
       padding: 56px 0; }
     .acf-block-preview .product-detail .breadcrumb-wrapper {
-      margin-bottom: 12px; } }
+      margin-bottom: 8px; } }
   .acf-block-preview .product-detail .breadcrumb-wrapper .breadcrumb .breadcrumb-item {
-    letter-spacing: 3.6px;
     text-transform: uppercase; }
     @media (max-width: 991.98px) {
       .acf-block-preview .product-detail .breadcrumb-wrapper .breadcrumb .breadcrumb-item {
         letter-spacing: 2px;
         font-size: 14px; }
       .acf-block-preview .product-detail .breadcrumb-wrapper .breadcrumb .breadcrumb-item + .breadcrumb-item::before {
-        color: #1C1D19; } }
-    .acf-block-preview .product-detail .breadcrumb-wrapper .breadcrumb .breadcrumb-item.active {
-      color: #1C1D19 !important; }
+        color: #1C1D19; }
+      .acf-block-preview .product-detail .breadcrumb-wrapper .breadcrumb .breadcrumb-item.active {
+        color: #1C1D19 !important; } }
 
 .acf-block-preview .product-how-to-use {
   padding-top: 110px;
@@ -12390,8 +12417,13 @@
       .acf-block-preview .recipe-detail__inner {
         padding: 56px 20px; } }
     .acf-block-preview .recipe-detail__inner .breadcrumb-wrapper {
-      padding-bottom: 16px; }
+      padding-bottom: 28px;
+      margin-bottom: 0; }
       @media (max-width: 991.98px) {
+        .acf-block-preview .recipe-detail__inner .breadcrumb-wrapper {
+          padding-bottom: 16px; }
+        .acf-block-preview .recipe-detail__inner .breadcrumb-wrapper .breadcrumb .breadcrumb-tiem {
+          color: #C92828; }
         .acf-block-preview .recipe-detail__inner .breadcrumb-wrapper a {
           font-size: 13px; }
       .acf-block-preview .recipe-detail__inner--title {
@@ -12419,7 +12451,7 @@
     .acf-block-preview .recipe-detail__inner--icons {
       width: 100%;
       max-width: 300px;
-      margin-top: 29px;
+      margin-top: 30px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -12445,7 +12477,12 @@
             font-size: 0;
             line-height: 0;
             color: #131411;
-            display: block; }
+            display: block;
+            width: 24px;
+            height: 24px; }
+            .acf-block-preview .recipe-detail__inner--icons .social-icons ul li a svg {
+              width: 100%;
+              height: 100%; }
             .acf-block-preview .recipe-detail__inner--icons .social-icons ul li a:hover {
               color: #C92828; }
     .acf-block-preview .recipe-detail__inner--meta {
@@ -12457,7 +12494,7 @@
         padding-left: 0; }
         .acf-block-preview .recipe-detail__inner--meta ul li {
           display: flex;
-          padding: 29px 0;
+          padding: 30px 0;
           border-bottom: 1px solid #000; }
           @media (max-width: 991.98px) {
             .acf-block-preview .recipe-detail__inner--meta ul li {
