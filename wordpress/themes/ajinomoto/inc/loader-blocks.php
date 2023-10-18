@@ -174,6 +174,12 @@ function register_acf_block_types() {
       'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
       'block_preview_img'  => 'block.jpg'
     ],
+    [
+        'name'               => 'generic-content',
+        'title'              => 'Generic Content',
+        'category'           => ['custom-theme', 'ajinomoto', 'acf-theme' ],
+        'block_preview_img'  => 'block.jpg'
+      ],
     
   ];
 

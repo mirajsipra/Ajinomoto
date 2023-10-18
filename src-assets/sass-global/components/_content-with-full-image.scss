@@ -89,11 +89,13 @@
       }
 
       @include media-breakpoint-down(md) {
-        padding: 64px 0 80px;
+        padding: 64px 0;
       }
     }
 
     .content-with-full-image__image {
+      margin: 0 !important;
+
       .container {
         max-width: 100%;
         padding: 0;

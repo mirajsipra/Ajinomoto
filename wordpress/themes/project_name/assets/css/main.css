@@ -11391,11 +11391,11 @@ p {
     @media (max-width: 991.98px) {
       .ingredients__content {
         padding: 56px 0; }
-      .ingredients__content .ingredients-desp {
+      .ingredients__content .ingredients-description {
         padding-top: 32px; } }
-    .ingredients__content .ingredients-desp ul {
+    .ingredients__content .ingredients-description ul {
       padding-left: 0; }
-      .ingredients__content .ingredients-desp ul li:not(:last-child) {
+      .ingredients__content .ingredients-description ul li:not(:last-child) {
         margin-bottom: 12px; }
   .ingredients .ingredients-product {
     width: 100%;

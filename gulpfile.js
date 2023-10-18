@@ -192,9 +192,9 @@ function scriptsProd() {
             webpack({
                 watch: false,
                 mode: 'production',
-                optimization: {
-                    runtimeChunk: 'single',
-                },
+                // optimization: {
+                //     runtimeChunk: 'single',
+                // },
             })
         )
         .pipe(gulpif(isStatic,dest('./static/assets/js')))

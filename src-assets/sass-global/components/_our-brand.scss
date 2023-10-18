@@ -38,8 +38,9 @@
       margin-bottom: 28px;
       @extend .font-helvetica;
       color: inherit;
+      letter-spacing: 2.85px;
 
-      @include media-breakpoint-down(xxl){
+      @include media-breakpoint-down(xxl) {
         margin-bottom: 24px;
       }
 
@@ -47,6 +48,7 @@
         font-size: 13px;
         letter-spacing: 2px;
         margin-bottom: 16px;
+        letter-spacing: 1.85px;
       }
     }
 
@@ -55,7 +57,7 @@
       margin-bottom: 57px;
       color: inherit;
 
-      @include media-breakpoint-down(xxl){
+      @include media-breakpoint-down(xxl) {
         margin-bottom: 42px;
       }
 

@@ -5,6 +5,14 @@
     padding: 56px 0 64px;
   }
 
+  .title-block {
+    padding-right: 20px;
+
+    @include media-breakpoint-down(lg) {
+        padding-right: 0;
+    }
+  }
+
   &__content {
     .content-block {
       padding-top: 55px;

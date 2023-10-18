@@ -28,7 +28,7 @@
               }
           ?>
           </div>
-          <div class="product-title mt-3">
+          <div class="product-title mt-lg-3">
             <h1 class="font-retail"><?php the_title(); ?></h1>
           </div>
         </div>
@@ -146,6 +146,7 @@
             echo '<div class="content-block"><p class="copy-md">' . $description . '</p></div>';
            }
         ?>
+      
       
         </div>
       </div>

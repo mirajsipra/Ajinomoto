@@ -17,7 +17,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
 
     $image = get_field('image');
     $mobile_image = get_field('mobile_image');
-    ?>
+?>
 
     <section class="content-with-bg">
       <?php

@@ -30,11 +30,13 @@
       margin-bottom: 28px;
       @extend .font-helvetica;
       color: inherit;
+      letter-spacing: 2.85px;
 
       @include media-breakpoint-down(md) {
         font-size: 13px;
         letter-spacing: 2px;
         margin-bottom: 16px;
+        letter-spacing: 1.85px;
       }
     }
 

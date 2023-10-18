@@ -122,12 +122,24 @@
   padding-top: 110px;
   padding-bottom: 175px;
 
-  @include media-breakpoint-down(lg){
+  @include media-breakpoint-down(lg) {
     padding: 75px 0;
   }
 
   @include media-breakpoint-down(md) {
     padding: 56px 0 40px;
+  }
+
+  .page-food-services & {
+    padding-bottom: 110px;
+
+    @include media-breakpoint-down(lg) {
+      padding: 75px 0;
+    }
+
+    @include media-breakpoint-down(md) {
+      padding: 56px 0 40px;
+    }
   }
 
   &__top-row {
@@ -140,8 +152,8 @@
         opacity: .5;
         @extend .font-regular;
 
-        &:hover{
-            opacity: 1;
+        &:hover {
+          opacity: 1;
         }
       }
     }

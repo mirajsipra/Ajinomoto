@@ -141,7 +141,7 @@
               // Social Media
               if (!$hide_social_media): ?>
               <div class="recipe-detail__inner--icons d-lg-flex d-none">
-                <div class="title-block">
+                <div class="icons-title">
                   <p class="font-bold">SHARE</p>
                 </div>
                 <div class="social-icons">

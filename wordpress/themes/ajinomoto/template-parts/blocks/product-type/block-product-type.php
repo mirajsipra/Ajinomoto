@@ -35,9 +35,10 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
               $badge = $type['badge'];
               $term = get_term($term_id);
               $image = get_field('term_image', $term);
+              $term_link = get_term_link( $term );
 
             if (!empty($term)) {
-            echo '<div class="swiper-slide"><div class="collection-card has-badge"><a href="#" class="collection-card__inner d-block">';
+            echo '<div class="swiper-slide"><div class="collection-card has-badge"><a href="' . esc_url($term_link) . '" class="collection-card__inner d-block">';
                 
               if ($badge) {
                 echo '<span class="badge">' . $badge . '</span>';

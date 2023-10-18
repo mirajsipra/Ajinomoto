@@ -69,7 +69,7 @@
         margin: 56px 0;
       }
 
-      @include media-breakpoint-down(lg){
+      @include media-breakpoint-down(lg) {
         margin: 56px 0 32px;
       }
 
@@ -103,7 +103,6 @@
       h5,
       h6,
       h4,
-      img,
       ul,
       ol {
         margin: 40px 0;
@@ -114,6 +113,26 @@
 
         @include media-breakpoint-down(lg) {
           margin: 24px 0;
+        }
+      }
+
+      &>h2,
+      &>p,
+      &>a,
+      &>h1,
+      &>h2,
+      &>h3,
+      &>h5,
+      &>h6,
+      &>h4,
+      &>ul,
+      &>ol {
+        &:first-child{
+            margin-top: 0;
+        }
+
+         &:last-child{
+            margin-bottom: 0;
         }
       }
 
@@ -130,15 +149,26 @@
       ul,
       ol {
         padding: 0;
-        margin-left: auto;
+        margin-left: 0;
         margin-right: auto;
-        padding-left: 3rem;
+        padding-left: 2rem;
         width: fit-content;
+        list-style: disc;
+
+        li {
+          list-style: disc;
+        }
 
         @include media-breakpoint-down(md) {
           padding-left: 2.4rem;
         }
       }
+    }
+  }
+
+  &.generic-content-block {
+    .generic-content {
+      margin: 0;
     }
   }
 }

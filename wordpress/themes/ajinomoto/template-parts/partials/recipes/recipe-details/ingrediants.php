@@ -28,7 +28,7 @@ if (!empty($ingredients)) :
 
         <?php if ($description) : ?>
           <div class="col-lg-4">
-            <div class="ingredients-desp text-white"><?php echo $description ?></div>
+            <div class="ingredients-description text-white"><?php echo $description ?></div>
           </div>
         <?php endif; ?>
 
@@ -37,7 +37,9 @@ if (!empty($ingredients)) :
             <div class="ingredients-product">
               <?php if (has_post_thumbnail($product)) : ?>
                 <div class="image-wrapper">
-                  <?php echo wp_get_attachment_image(get_post_thumbnail_id($product), 'full', false, ['class' => 'full']); ?>
+                    <div class="image-ratio image-ratio--square image-ratio--contain">
+                        <?php echo wp_get_attachment_image(get_post_thumbnail_id($product), 'full', false, ['class' => 'full']); ?>
+                    </div>
                 </div>
               <?php endif; ?>
 
