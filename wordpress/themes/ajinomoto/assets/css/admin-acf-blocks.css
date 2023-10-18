@@ -11191,11 +11191,11 @@
     @media (max-width: 991.98px) {
       .acf-block-preview .ingredients__content {
         padding: 56px 0; }
-      .acf-block-preview .ingredients__content .ingredients-desp {
+      .acf-block-preview .ingredients__content .ingredients-description {
         padding-top: 32px; } }
-    .acf-block-preview .ingredients__content .ingredients-desp ul {
+    .acf-block-preview .ingredients__content .ingredients-description ul {
       padding-left: 0; }
-      .acf-block-preview .ingredients__content .ingredients-desp ul li:not(:last-child) {
+      .acf-block-preview .ingredients__content .ingredients-description ul li:not(:last-child) {
         margin-bottom: 12px; }
   .acf-block-preview .ingredients .ingredients-product {
     width: 100%;

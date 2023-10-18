@@ -167,7 +167,16 @@ img {
 
   .breadcrumb {
     .breadcrumb-item {
+      @extend .text-uppercase;
+      letter-spacing: 2.8px;
+
+      @include media-breakpoint-down(lg) {
+        color: $charcoal !important;
+        letter-spacing: 2px;
+      }
+
       +.breadcrumb-item {
+
         &::before {
           content: '>';
           color: $red;
@@ -190,10 +199,10 @@ img {
 
 
 .wpcf7-response-output {
-    margin: 12px 0 0 !important;
-    border-radius: 12px;
-    border-width: 3px;
-    line-height: 1.4;
-    padding: 8px 12px !important;
-    font-size: 14px;
+  margin: 12px 0 0 !important;
+  border-radius: 12px;
+  border-width: 3px;
+  line-height: 1.4;
+  padding: 8px 12px !important;
+  font-size: 14px;
 }
