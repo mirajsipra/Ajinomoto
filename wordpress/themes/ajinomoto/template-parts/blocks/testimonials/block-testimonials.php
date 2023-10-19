@@ -24,7 +24,6 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     if (have_rows('reviews')) {
       $reviews = get_field('reviews');
       $counter = count($reviews);
-
       ?>
 
       <div class="testimonials-swiper">
@@ -47,7 +46,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
                 $description = $review['description'];
                 $bio = $review['bio'];
                 $hide_rating = $review['hide_rating'];
-  
+                $rating = $review['star_rating'];
                 echo '<div class="swiper-slide"><div class="testimonials__block"><div class="testimonials__block__inner bg-light"><div class="row align-items-center w-100 g-0">';
   
                 // Product Section
@@ -69,15 +68,34 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
                 // Reviews Content
                 if ($heading || $description || $bio) {
                   echo '<div class="col-lg-6"><div class="content-block text-block">';
-  
                   // Rating
                   if (!$hide_rating) {
                     echo '<div class="rating-stars"><ul class="list-reset d-flex">';
-                    for ($star_icon = 0; $star_icon < 5; $star_icon++) {
-                      echo '<li>';
-                      get_template_part('template-parts/svgs/svg-icon', 'rating-star');
-                      echo '</li>';
-                    }
+                      $average_stars = round( $rating * 2 ) / 2;
+                      $drawn = 5;
+                      // full star.
+                      for ( $star = 0; $star < floor( $average_stars ); $star++ ) {
+                        $drawn--;
+                        echo '<li>';
+                        get_template_part('template-parts/svgs/svg-icon', 'rating-star');
+                        echo '</li>';
+                      }
+                  
+                      // half star.
+                      if ( $rating - floor( $average_stars ) === 0.5 ) {
+                        $drawn--;
+                        echo '<li>';
+                        get_template_part('template-parts/svgs/svg-icon', 'rating-star-half');
+                        echo '</li>';
+                      }
+                  
+                      // empty star.
+                      for ( $star = 0; $star < $drawn; $star++ ) {
+                        echo '<li>';
+                        get_template_part('template-parts/svgs/svg-icon', 'rating-star-blank');
+                        echo '</li>';;
+                      }
+                
                     echo '</ul></div>';
                   }
   
@@ -162,7 +180,6 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         </div>
 
         <?php
-
         if ($counter > 1) {
           echo '<div class="swiper-button-wrapper">';
           // Swiper Next

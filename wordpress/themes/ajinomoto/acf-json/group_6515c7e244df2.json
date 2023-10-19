@@ -33,7 +33,14 @@
             {
                 "param": "taxonomy",
                 "operator": "==",
-                "value": "all"
+                "value": "product_type"
+            }
+        ],
+        [
+            {
+                "param": "taxonomy",
+                "operator": "==",
+                "value": "product_brand"
             }
         ]
     ],
@@ -46,5 +53,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1696936833
+    "modified": 1697715616
 }
