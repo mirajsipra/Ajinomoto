@@ -28,7 +28,6 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         if ($heading = get_field('heading')) {
           echo '<div class="col-md-5"><div class="title-block"><h1>' . $heading . '</h1></div></div>';
         }
-
         // Content
         if ($description || $button) {
           echo '<div class="col-md-7"><div class="content-block">';
@@ -40,10 +39,9 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             $target = ($button['target']) ? 'target="_blank"' : '';
             echo '<div class="btn-wrapper "><a href="' . $button['url'] . '" class="btn btn-black" ' . $target . '>' . $button['title'] . '</a></div>';
           }
-          echo '</div>';
+          echo '</div></div>';
         }
-
-        echo '</div></div>';
+        echo '</div>';
 
         // Pattern Image
         if ($pattern = get_field('show_content_pattern_image')) {
@@ -51,7 +49,6 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
           echo '<img src="' . get_template_directory_uri() . '/assets/img/content-with-full-image--pattern.png" alt="">';
           echo '</div></div>';
         }
-
         ?>
       </div>
     </div>

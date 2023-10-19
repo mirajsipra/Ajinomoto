@@ -167,7 +167,7 @@ var productMainSwiper = new Swiper(".product-detail .product-detail__main-swiper
 //  Product How To Use: pdp.html
 var productUsageSwiper = new Swiper(".product-how-to-use .product-usage-swiper", {
   modules: [Navigation],
-  slidesPerView: 'auto',
+  slidesPerView: "auto",
   centeredSlides: true,
   loop: true,
   grabCursor: true,

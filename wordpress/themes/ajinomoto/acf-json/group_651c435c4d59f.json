@@ -83,6 +83,26 @@
                     "parent_repeater": "field_651c444e53624"
                 },
                 {
+                    "key": "field_6531423d78da3",
+                    "label": "Star Rating",
+                    "name": "star_rating",
+                    "aria-label": "",
+                    "type": "star_rating_field",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "max_stars": 5,
+                    "return_type": 0,
+                    "allow_half": 1,
+                    "theme": "color",
+                    "parent_repeater": "field_651c444e53624"
+                },
+                {
                     "key": "field_651c446053625",
                     "label": "Heading",
                     "name": "heading",
@@ -232,5 +252,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1696357714
+    "modified": 1697730354
 }

@@ -49,31 +49,24 @@ function share_shortcode()
 {
   ob_start();
 ?>
-  <div class="c-share-icons">
-    <a href="https://www.facebook.com/sharer/sharer.php?u=<?php the_permalink(); ?>" target="_blank" class="c-share-icons__icon c-share-icons__icon-facebook">
-      <?php echo get_fontawesome_svg('fab fa-facebook-f'); ?>
-      <p>Teilen</p>
-    </a>
-
-    <a href="https://twitter.com/intent/tweet/?url=<?php the_permalink() ?>" target="_blank" class="c-share-icons__icon c-share-icons__icon-twitter">
-      <?php echo get_fontawesome_svg('fab fa-twitter'); ?>
-      <p>Tweet</p>
-    </a>
-
-    <a href="mailto:?&subject=<?php the_title() ?>&body=<?php the_title() . '-' . the_permalink() ?>" target="_blank" class="c-share-icons__icon c-share-icons__icon-mail">
-      <?php echo get_fontawesome_svg('fas fa-envelope'); ?>
-      <p>Mail</p>
-    </a>
-
-    <a href="https://www.xing.com/social_plugins/share?url=<?php the_permalink() ?>" target="_blank" class="c-share-icons__icon c-share-icons__icon-xing">
-      <?php echo get_fontawesome_svg('fab fa-xing'); ?>
-    </a>
-
-    <a href="whatsapp://send?<?php the_permalink() ?>" target="_blank" class="c-share-icons__icon c-share-icons__icon-whatsapp">
-      <?php echo get_fontawesome_svg('fab fa-whatsapp'); ?>
-    </a>
-  </div>
+ <ul>
+    <li>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=<?php the_permalink(); ?>" target="_blank">
+        <?php get_template_part('/template-parts/svgs/svg-icon', 'facebook'); ?>
+      </a>
+    </li>
+    <li>
+      <a href="https://twitter.com/intent/tweet/?url=<?php the_permalink() ?>" target="_blank">
+        <?php get_template_part('/template-parts/svgs/svg-icon', 'twitter'); ?>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.instagram.com/share?url=<?php the_permalink(); ?>" target="_blank">
+        <?php get_template_part('/template-parts/svgs/svg-icon', 'instagram'); ?>
+      </a>
+    </li>
+  </ul>
 <?php
   return ob_get_clean();
 }
-add_shortcode('goodshare', 'share_shortcode');
+add_shortcode('ajinomo_share', 'share_shortcode');

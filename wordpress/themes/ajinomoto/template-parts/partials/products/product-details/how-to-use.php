@@ -47,6 +47,50 @@ if (!$hide_section && isset($posts) && is_array($posts) && !empty($posts)) :
                         </div>
                     </div>
                 <?php endforeach; ?>
+                <?php
+                foreach ($posts as $post_id) :
+                    $post = $post_id['post']; 
+        
+                    ?>
+                    <div class="swiper-slide">
+                        <div class="product-use__card">
+                            <?php if (has_post_thumbnail($post)) : ?>
+                                <div class="image-wrapper">
+                                    <div class="image-ratio image-ratio--square">
+                                        <?php echo wp_get_attachment_image(get_post_thumbnail_id($post), 'full', false, ['class' => 'full']); ?>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+
+                            <div class="content-block">
+                                <h4><a href="<?php echo esc_url(get_permalink($post)); ?>"><?php echo get_the_title($post); ?></a></h4>
+                                <p><?php echo get_the_excerpt($post); ?></p>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+                <?php
+                foreach ($posts as $post_id) :
+                    $post = $post_id['post']; 
+        
+                    ?>
+                    <div class="swiper-slide">
+                        <div class="product-use__card">
+                            <?php if (has_post_thumbnail($post)) : ?>
+                                <div class="image-wrapper">
+                                    <div class="image-ratio image-ratio--square">
+                                        <?php echo wp_get_attachment_image(get_post_thumbnail_id($post), 'full', false, ['class' => 'full']); ?>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+
+                            <div class="content-block">
+                                <h4><a href="<?php echo esc_url(get_permalink($post)); ?>"><?php echo get_the_title($post); ?></a></h4>
+                                <p><?php echo get_the_excerpt($post); ?></p>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
             </div>
         </div>
         <?php endif; ?>

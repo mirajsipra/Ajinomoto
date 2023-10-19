@@ -23,7 +23,7 @@
 
   .product-usage-swiper {
     position: static;
-    margin-top: 85px;
+    margin-top: 95px;
 
     @include media-breakpoint-down(lg) {
       position: relative;
@@ -120,7 +120,7 @@
 
     .swiper-button-wrapper {
       position: absolute;
-      top: 10%;
+      top: 10.9%;
       left: 50%;
       transform: translateX(-50%);
       pointer-events: none;

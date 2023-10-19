@@ -6,7 +6,7 @@
   align-items: flex-end;
   padding: 250px 0 110px;
 
-  @include media-breakpoint-down(md){
+  @include media-breakpoint-down(md) {
     padding: 180px 0 80px;
   }
 

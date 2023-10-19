@@ -31,10 +31,10 @@
 
           // Button
           echo '<div class="btn-wrapper">';
-          echo '<a href="' . get_the_permalink($product) . '" class="btn btn-black">' . __('View Product', 'ajinomoto') . '</a>';
           if ($shop_now_link) {
-            echo '<a href="' . $shop_now_link . '" class="btn btn-white">' . __('Shop Now', 'ajinomoto') . '</a>';
+            echo '<a href="' . $shop_now_link . '" class="btn btn-black">' . __('Shop Now', 'ajinomoto') . '</a>';
           }
+          echo '<a href="' . get_the_permalink($product) . '" class="btn btn-white">' . __('View Product', 'ajinomoto') . '</a>';
           echo '</div>';
 
         echo '</div>';

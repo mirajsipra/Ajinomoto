@@ -40,6 +40,10 @@
       }
     }
 
+    h2 {
+      line-height: 1.2;
+    }
+
     p {
       margin-top: 63px;
 
@@ -93,8 +97,8 @@
       width: 100%;
       max-width: 29.83%;
       position: absolute;
-      bottom: 10%;
-      right: 5%;
+      bottom: 12%;
+      right: 4%;
 
       @include desktop-lg {
         max-width: 25%;
@@ -121,3 +125,89 @@
     }
   }
 }
+
+.brand-detail--1 {
+  .brand-detail {
+    &__images {
+      &--2 {
+        bottom: 12%;
+        right: 1%;
+
+        @include media-breakpoint-down(md) {
+          position: relative;
+          bottom: unset;
+          right: unset;
+          max-width: 100%;
+        }
+      }
+    }
+
+    .page-about-ajinomoto & {
+      @include media-breakpoint-up(xl) {
+        padding-bottom: 40px;
+      }
+
+      @include media-breakpoint-down(xl) {
+        padding-bottom: 10px;
+      }
+    }
+  }
+}
+
+// @include media-breakpoint-up(xxl){
+//     .brand-detail--1 {
+//         .brand-detail {
+//           padding: 385px 0 216px;
+//           overflow: hidden;
+
+//           @include media-breakpoint-down(xxl) {
+//             padding: 150px 0;
+//           }
+
+//           @include media-breakpoint-down(md) {
+//             padding: 64px 0;
+//           }
+
+//           &__images {
+//             &--1 {
+//               max-width: 62%;
+//               top: -7%;
+//               left: -22%;
+//             }
+//             &--2{
+//               max-width: 39.83%;
+//               bottom: 22%;
+//               right: -5%;
+//             }
+//           }
+//         }
+//       }
+
+
+//       .brand-detail--2 {
+//         .brand-detail {
+//           padding: 216px 0 273px;
+//           overflow: hidden;
+
+//           @include media-breakpoint-down(xxl) {
+//             padding: 150px 0;
+//           }
+
+//           @include media-breakpoint-down(md) {
+//             padding: 64px 0;
+//           }
+
+//           &__images {
+//             &--1 {
+//               top: -3%;
+//             }
+
+//             &--2 {
+//               bottom: 22%;
+//               right: 4%;
+//             }
+//           }
+//         }
+//       }
+
+// }

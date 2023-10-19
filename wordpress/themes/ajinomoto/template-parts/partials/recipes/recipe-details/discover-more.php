@@ -71,7 +71,6 @@ if (!$related_recipes->have_posts()) {
                                   </div>
                                 </div>
                             <?php endif; ?>
-                          
                             <div class="text-wrapper">
                                 <h4 class="fw-bold"><a href="<?php echo esc_url(get_permalink()); ?>"><?php echo get_the_title(); ?></a></h4>
                                 <?php
@@ -82,7 +81,54 @@ if (!$related_recipes->have_posts()) {
                                   echo ' <p>' . __('Pre Time: ', 'ajinimoto') . $pre_time . '</p>';
                                 }
                                 ?>
-                     
+                            </div>
+                        </div>
+                    </div>
+                   <?php endwhile; ?>
+                   <?php while ($related_recipes->have_posts()) : $related_recipes->the_post(); ?>
+                    <div class="swiper-slide">
+                        <div class="discover-card">
+                                <?php if (has_post_thumbnail()) : ?>
+                                <div class="image-wrapper">
+                                  <div class="image-ratio image-ratio--square">
+                                    <?php echo wp_get_attachment_image(get_post_thumbnail_id(), 'full', false, ['class' => 'full']); ?>
+                                  </div>
+                                </div>
+                            <?php endif; ?>
+                            <div class="text-wrapper">
+                                <h4 class="fw-bold"><a href="<?php echo esc_url(get_permalink()); ?>"><?php echo get_the_title(); ?></a></h4>
+                                <?php
+                                if ($serving_size= get_field('description_serving_size')) {
+                                  echo ' <p>' . __('Serving Size: ', 'ajinimoto') . $serving_size . '</p>';
+                                }
+                                if ($pre_time= get_field('description_pre_time')) {
+                                  echo ' <p>' . __('Pre Time: ', 'ajinimoto') . $pre_time . '</p>';
+                                }
+                                ?>
+                            </div>
+                        </div>
+                    </div>
+                   <?php endwhile; ?>
+                   <?php while ($related_recipes->have_posts()) : $related_recipes->the_post(); ?>
+                    <div class="swiper-slide">
+                        <div class="discover-card">
+                                <?php if (has_post_thumbnail()) : ?>
+                                <div class="image-wrapper">
+                                  <div class="image-ratio image-ratio--square">
+                                    <?php echo wp_get_attachment_image(get_post_thumbnail_id(), 'full', false, ['class' => 'full']); ?>
+                                  </div>
+                                </div>
+                            <?php endif; ?>
+                            <div class="text-wrapper">
+                                <h4 class="fw-bold"><a href="<?php echo esc_url(get_permalink()); ?>"><?php echo get_the_title(); ?></a></h4>
+                                <?php
+                                if ($serving_size= get_field('description_serving_size')) {
+                                  echo ' <p>' . __('Serving Size: ', 'ajinimoto') . $serving_size . '</p>';
+                                }
+                                if ($pre_time= get_field('description_pre_time')) {
+                                  echo ' <p>' . __('Pre Time: ', 'ajinimoto') . $pre_time . '</p>';
+                                }
+                                ?>
                             </div>
                         </div>
                     </div>

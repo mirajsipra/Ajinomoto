@@ -83,26 +83,10 @@ $counter = 1;
           if (!$hide_social_media): ?>
             <div class="product-icons">
               <div class="social-icon__title text-white">
-                <p class="copy-lg font-retail">Share</p>
+                <p class="copy-lg font-retail"><?php echo __('Share', 'ajinomoto'); ?></p>
               </div>
               <div class="social-icons">
-                <ul>
-                  <li>
-                    <a href="https://www.facebook.com/sharer/sharer.php?u=<?php the_permalink(); ?>" target="_blank">
-                      <?php get_template_part('/template-parts/svgs/svg-icon', 'facebook'); ?>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://twitter.com/intent/tweet/?url=<?php the_permalink() ?>" target="_blank">
-                      <?php get_template_part('/template-parts/svgs/svg-icon', 'twitter'); ?>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://www.instagram.com/share?url=<?php the_permalink(); ?>" target="_blank">
-                      <?php get_template_part('/template-parts/svgs/svg-icon', 'instagram'); ?>
-                    </a>
-                  </li>
-                </ul>
+                <?php echo do_shortcode('[ajinomo_share]'); ?>
               </div>
             </div>
           <?php endif; ?>

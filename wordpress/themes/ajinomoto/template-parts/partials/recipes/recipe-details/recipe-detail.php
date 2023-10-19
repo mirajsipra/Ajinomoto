@@ -32,26 +32,10 @@
         if (!$hide_social_media): ?>
           <div class="recipe-detail__inner--icons">
               <div class="title-block">
-                <p class="font-bold">SHARE</p>
+                <p class="font-bold"><?php echo __('SHARE', 'ajinomoto'); ?></p>
               </div>
               <div class="social-icons">
-              <ul>
-                <li>
-                  <a href="https://www.facebook.com/sharer/sharer.php?u=<?php the_permalink(); ?>" target="_blank">
-                    <?php get_template_part('/template-parts/svgs/svg-icon', 'facebook'); ?>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://twitter.com/intent/tweet/?url=<?php the_permalink() ?>" target="_blank">
-                    <?php get_template_part('/template-parts/svgs/svg-icon', 'twitter'); ?>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.instagram.com/share?url=<?php the_permalink(); ?>" target="_blank">
-                    <?php get_template_part('/template-parts/svgs/svg-icon', 'instagram'); ?>
-                  </a>
-                </li>
-              </ul>
+              <?php echo do_shortcode('[ajinomo_share]'); ?>>
               </div>
             </div>
         <?php endif; ?>
@@ -82,19 +66,17 @@
                   $taxonomies = get_object_taxonomies($recipe->post_type);
                   if (!empty($taxonomies)) {
                       $recipe_taxonomy = $taxonomies[0];
-                      echo '<div class="breadcrumb-wrapper">';
-                      // Get the terms associated with the current recipe
+     
                       $recipe_terms = wp_get_post_terms($recipe->ID, $recipe_taxonomy);
                       if (!empty($recipe_terms)) {
                           $recipe_term = $recipe_terms[0];
                           
-                          echo '<nav aria-label="breadcrumb">';
+                          echo '<div class="breadcrumb-wrapper"><nav aria-label="breadcrumb">';
                           echo '<ol class="breadcrumb m-0">';
                           echo '<li class="breadcrumb-item text-red font-bold active" aria-current="page">' . esc_html($recipe_term->name) . '</li>';
                           echo '</ol>';
-                          echo '</nav>';
+                          echo '</nav></div>';
                       }
-                      echo '</div>';
                   }
               }
 
@@ -142,29 +124,14 @@
               if (!$hide_social_media): ?>
               <div class="recipe-detail__inner--icons d-lg-flex d-none">
                 <div class="icons-title">
-                  <p class="font-bold">SHARE</p>
+                  <p class="font-bold"><?php echo __('SHARE', 'ajinomoto'); ?></p>
                 </div>
                 <div class="social-icons">
-                <ul>
-                  <li>
-                    <a href="https://www.facebook.com/sharer/sharer.php?u=<?php the_permalink(); ?>" target="_blank">
-                      <?php get_template_part('/template-parts/svgs/svg-icon', 'facebook'); ?>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://twitter.com/intent/tweet/?url=<?php the_permalink() ?>" target="_blank">
-                      <?php get_template_part('/template-parts/svgs/svg-icon', 'twitter'); ?>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://www.instagram.com/share?url=<?php the_permalink(); ?>" target="_blank">
-                      <?php get_template_part('/template-parts/svgs/svg-icon', 'instagram'); ?>
-                    </a>
-                  </li>
-                </ul>
+                <?php echo do_shortcode('[ajinomo_share]'); ?>
                 </div>
               </div>
             <?php endif; ?>
+
         </div>
       </div>
     </div>

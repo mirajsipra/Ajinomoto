@@ -2,7 +2,7 @@
   position: relative;
   z-index: 1;
   font-size: 16px;
-  padding: 83px 0 44px;
+  padding: 83px 0;
 
   @include media-breakpoint-down(lg) {
     padding: 40px 0 48px;
@@ -50,7 +50,7 @@
     ul {
       li {
         @include not-last {
-          margin-bottom: 20px;
+          margin-bottom: 14px;
 
           @include media-breakpoint-down(lg) {
             margin-bottom: 16px;

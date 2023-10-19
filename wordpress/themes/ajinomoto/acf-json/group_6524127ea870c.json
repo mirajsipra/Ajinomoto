@@ -53,6 +53,26 @@
                     "endpoint": 0
                 },
                 {
+                    "key": "field_65311bd1cf168",
+                    "label": "Product Size",
+                    "name": "product_size",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "12 oz",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
                     "key": "field_652415cb833b7",
                     "label": "Description",
                     "name": "product_description",
@@ -427,5 +447,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1697477289
+    "modified": 1697717367
 }

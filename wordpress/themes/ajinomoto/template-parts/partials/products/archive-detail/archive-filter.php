@@ -62,10 +62,10 @@ if(!$hide_filter) :
               $image_url = get_field('term_image', $term);
               $term_img = wp_get_attachment_image( $image_url );
              
-              // Check if the term is selected in the form submission
+              // if the term is selected 
               $checked = isset($_GET[$taxonomy_name]) && in_array($term->slug, (array)$_GET[$taxonomy_name]) ? 'checked' : '';
 
-              // Output the filter block HTML
+              // Output the filter
               echo '<input class="d-none" id="' . esc_attr($term->slug) . '" type="checkbox" name="' . esc_attr($taxonomy_name) . '[]" value="' . esc_attr($term->slug) . '" ' . $checked . ' onchange="submitForm()">';
               ?>
              
