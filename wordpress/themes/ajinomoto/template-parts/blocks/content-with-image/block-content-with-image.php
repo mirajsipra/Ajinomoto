@@ -23,29 +23,24 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         <div class="col-lg-6">
           <div class="content-block text-white" style="background:<?php echo $content_bg; ?>">
             <div class="content-block__inner">
-
               <?php
               // Heading
               if ($heading = get_field('heading')) {
                 echo '<h2 class="h1" style="color:' . $content_color . '">' . $heading . '</h2>';
               }
-
               // Description
               if ($description = get_field('description')) {
                 echo '<p style="color:' . $content_color . '">' . $description . '</p>';
               }
-
               // Button
               if ($button = get_field('button')) {
                 $target = ($button['target']) ? 'target="_blank"' : '';
                 echo '<div class="btn-wrapper mt-4 pt-lg-3"><a href="' . $button['url'] . '" class="btn ' . get_field('button_type') . '" ' . $target . '>' . $button['title'] . '</a></div>';
               }
               ?>
-
             </div>
           </div>
         </div>
-        
           <?php
           // Image
           if ($image = get_field('image')) {
@@ -54,7 +49,6 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             echo '</div></div></div>';
           }
           ?>
-
       </div>
     </div>
   </section>

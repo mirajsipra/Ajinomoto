@@ -39,9 +39,9 @@ foreach ($taxonomies as $taxonomy) {
 }
 
 
-$recipes = new WP_Query($args);
-$totalProducts = $recipes->found_posts;
-if ($recipes->have_posts()):
+$products = new WP_Query($args);
+$totalProducts = $products->found_posts;
+if ($products->have_posts()):
 
 ?>
 <section class="collections-all">
@@ -55,7 +55,7 @@ if ($recipes->have_posts()):
       </div>
     </div>
     <div class="row gx-3">
-    <?php while ($recipes->have_posts()): $recipes->the_post() ?>
+    <?php while ($products->have_posts()): $products->the_post() ?>
         <div class="col-xxl-3 col-lg-4 col-6">
             <div class="product-card">
                 <a href="<?php the_permalink(); ?>" class="product-card__inner">
