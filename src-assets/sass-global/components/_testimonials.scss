@@ -1,13 +1,13 @@
 .testimonials {
   padding-top: 247px;
-  padding-bottom: 80px;
+  padding-bottom: 90px;
 
   @include media-breakpoint-down(lg) {
     padding: 64px 0;
   }
 
   .title-block {
-    margin-bottom: 57px;
+    margin-bottom: 65px;
 
     @include media-breakpoint-down(xl) {
       margin-bottom: 125px;
@@ -24,7 +24,7 @@
     .swiper-icon-image {
       position: absolute;
       top: -90px;
-      left: 65%;
+      left: 66%;
       transform: translateX(-50%);
       width: 100%;
       max-width: 180px;
