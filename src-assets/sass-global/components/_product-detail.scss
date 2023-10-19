@@ -119,9 +119,9 @@
         img {
           border-radius: 10px !important;
           -webkit-user-select: none;
-             -moz-user-select: none;
-              -ms-user-select: none;
-                  user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
         }
       }
 
@@ -143,9 +143,9 @@
       max-width: 170px;
 
       @include media-breakpoint-down(xxl) {
-        top: 32px;
-        right: 30px;
-        max-width: 110px;
+        top: -32px;
+        right: 20px;
+        max-width: 80px;
       }
     }
   }
@@ -180,6 +180,8 @@
       padding-top: 43px;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
+      row-gap: 16px;
 
       @include media-breakpoint-down(lg) {
         flex-direction: column;
@@ -194,6 +196,8 @@
 
         ul {
           display: flex;
+          flex-wrap: wrap;
+          row-gap: 16px;
 
           @include media-breakpoint-down(lg) {
             padding-left: 0;
@@ -256,6 +260,10 @@
       }
 
       .btn {
+        @include media-breakpoint-up(xl) {
+          padding: 15px 37px 18px;
+        }
+
         @include media-breakpoint-down(lg) {
           width: 100%;
           font-size: 18px;
@@ -306,7 +314,7 @@
   .breadcrumb-wrapper {
 
     @include media-breakpoint-down(lg) {
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
     .breadcrumb {

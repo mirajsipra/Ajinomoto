@@ -1,5 +1,5 @@
 .featured-recipes {
-  padding: 108px 0 125px;
+  padding: 116px 0 150px;
   background-image: url('/assets/img/Featured-bg.png');
   background-repeat: no-repeat;
   background-position: center center;
@@ -51,6 +51,8 @@
       }
 
       .image-ratio {
+        padding-top: 96%;
+
         @include media-breakpoint-down(md) {
           padding-top: 95%;
         }

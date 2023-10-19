@@ -5,6 +5,14 @@
     padding: 64px 0;
   }
 
+  .product & {
+    padding: 96px 0;
+
+    @include media-breakpoint-down(lg) {
+      padding: 64px 0;
+    }
+  }
+
   .container {
     &.absolute-center {
       @include media-breakpoint-down(lg) {
