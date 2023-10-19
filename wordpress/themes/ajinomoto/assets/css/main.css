@@ -9017,7 +9017,7 @@ img {
     font-family: "Retail Demo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 .main-title {
-  padding: 160px 0 46px; }
+  padding: 175px 0 46px; }
   @media (max-width: 991.98px) {
     .main-title {
       padding: 120px 0 20px; } }
@@ -9316,6 +9316,9 @@ p {
   .is-scrolling .site-header {
     background-color: #fff;
     color: #131411; }
+  @media (min-width: 1400px) {
+    .site-header .site-logo {
+      padding-left: 40px !important; } }
   .site-header .site-logo img {
     height: auto; }
   @media (max-width: 991.98px) {
@@ -9364,7 +9367,7 @@ p {
         stroke-dasharray: 1px 220px; }
   @media (min-width: 1200px) {
     .site-header .navbar-collapse {
-      margin-left: 80px; } }
+      margin-left: 75px; } }
   @media (max-width: 1199.98px) {
     .site-header .navbar-collapse {
       margin-left: 32px; } }
@@ -9400,7 +9403,7 @@ p {
       margin-right: 30px; } }
   @media (min-width: 1200px) {
     .site-header .navbar-nav-wrapper .navbar-nav .nav-item:not(:last-child) {
-      margin-right: 67px; } }
+      margin-right: 69px; } }
   @media (max-width: 991.98px) {
     .site-header .navbar-nav-wrapper .navbar-nav .nav-item {
       display: flex;
@@ -10174,7 +10177,7 @@ section.blog {
   position: relative;
   overflow: hidden;
   background-color: rgba(0, 0, 0, 0.9);
-  padding: 140px 0 160px; }
+  padding: 165px 0 120px; }
   @media (max-width: 991.98px) {
     .brand-story {
       padding: 100px 0; } }
@@ -10197,14 +10200,14 @@ section.blog {
     position: relative;
     z-index: 2; }
     .brand-story__slider-with-content .brand-story__swiper {
-      padding-bottom: 40px; }
+      padding-bottom: 56px; }
       .brand-story__slider-with-content .brand-story__swiper .swiper {
         overflow: visible; }
         .brand-story__slider-with-content .brand-story__swiper .swiper .swiper-slide .brand-story-image {
           border-radius: 15px;
           overflow: hidden; }
           .brand-story__slider-with-content .brand-story__swiper .swiper .swiper-slide .brand-story-image .image-ratio {
-            padding-top: 140.7%; }
+            padding-top: 127.7%; }
     @media (max-width: 767.98px) {
       .brand-story__slider-with-content .brand-story__headline .title-block {
         margin-bottom: 24px; } }
@@ -10268,7 +10271,7 @@ section.blog {
         height: auto; } }
 
 .collections {
-  padding-top: 122px;
+  padding-top: 129px;
   padding-bottom: 42px;
   overflow: hidden; }
   @media (max-width: 991.98px) {
@@ -10354,7 +10357,7 @@ section.blog {
 
 .collections-all {
   padding-top: 110px;
-  padding-bottom: 175px; }
+  padding-bottom: 159px; }
   @media (max-width: 991.98px) {
     .collections-all {
       padding: 75px 0; } }
@@ -10554,7 +10557,7 @@ section.blog {
       height: 100%;
       width: 100%;
       max-width: 910px;
-      padding: 120px 105px; }
+      padding: 134px 105px 125px; }
       @media (max-width: 1199.98px) {
         .content-with-image .content-block__inner {
           padding: 40px 20px; } }
@@ -10882,7 +10885,7 @@ section.blog {
       padding-top: 32px; } }
   .featured-collection .title-block {
     margin: 0 auto;
-    padding: 55px 0 65px;
+    padding: 80px 0 65px;
     position: relative;
     z-index: 2; }
     @media (max-width: 1199.98px) {
@@ -10911,7 +10914,7 @@ section.blog {
       opacity: 1;
       visibility: visible; }
   .featured-collection--swiper {
-    padding-bottom: 66px;
+    padding-bottom: 115px;
     position: relative; }
     @media (max-width: 1399.98px) {
       .featured-collection--swiper {
@@ -10923,13 +10926,13 @@ section.blog {
       width: 100%;
       left: 0;
       top: 0;
-      height: 42%; }
+      height: 40%; }
       @media (max-width: 1399.98px) {
         .featured-collection--swiper::before {
           height: 30%; } }
       @media (max-width: 1199.98px) {
         .featured-collection--swiper::before {
-          height: 42%; } }
+          height: 40%; } }
   .featured-collection__block {
     height: 100%; }
     .featured-collection__block__inner {
@@ -11042,7 +11045,7 @@ section.blog {
 
 .filters-tab {
   position: relative;
-  margin-top: 80px;
+  margin-top: 90px;
   padding-bottom: 55px; }
   @media (max-width: 767.98px) {
     .filters-tab {
@@ -11311,7 +11314,8 @@ section.blog {
     height: 100%;
     min-height: calc(100vh - var(--header-height));
     min-height: calc(calc(var(--vh, 1vh) * 100) - var(--header-height)); }
-    .page-brand .hero-brand .hero-brand-wrapper {
+    .page-brand .hero-brand .hero-brand-wrapper,
+    .transparent-header .hero-brand .hero-brand-wrapper {
       min-height: 100vh;
       min-height: calc(var(--vh, 1vh) * 100); }
     .hero-brand .hero-brand-wrapper .hero-image img {
@@ -11328,7 +11332,7 @@ section.blog {
       z-index: 1; }
     .hero-brand .hero-brand-wrapper .hero-caption {
       position: relative;
-      padding: 110px 0;
+      padding: 80px 0;
       margin-top: auto;
       z-index: 2; }
       @media (max-width: 767.98px) {
@@ -11540,8 +11544,8 @@ section.blog {
     width: 100%;
     max-width: 52%;
     right: 100%;
-    transform: translateX(50%) rotate(-169deg);
-    top: -51%; }
+    transform: translateX(60%) rotate(-169deg);
+    top: -58%; }
     @media (max-width: 1600px) {
       .hero-recipe--left-image {
         top: -21%; } }
@@ -11558,10 +11562,10 @@ section.blog {
       padding-top: 81%; }
   .hero-recipe--right-image {
     left: 100%;
-    transform: translateX(-60%) rotate(-56deg);
+    transform: translateX(-61%) rotate(-56deg);
     width: 100%;
     max-width: 48%;
-    top: -49.5%; }
+    top: -64.5%; }
     @media (max-width: 1600px) {
       .hero-recipe--right-image {
         top: -19%; } }
@@ -11735,7 +11739,7 @@ section.blog {
           padding: 8px 20px; } }
 
 .insta-feed {
-  padding: 152px 0 62px; }
+  padding: 160px 0 62px; }
   @media (max-width: 991.98px) {
     .insta-feed {
       padding: 96px 0 64px; } }
@@ -11743,7 +11747,7 @@ section.blog {
     max-width: 930px; }
     .insta-feed .title-block h2, .insta-feed .title-block .h2 {
       color: #DA3732;
-      margin-bottom: 42px; }
+      margin-bottom: 51px; }
       @media (max-width: 991.98px) {
         .insta-feed .title-block h2, .insta-feed .title-block .h2 {
           word-break: break-all;
@@ -12110,7 +12114,7 @@ section.blog {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
-  padding: 185px 0 255px;
+  padding: 185px 0 226px;
   position: relative;
   z-index: 2; }
   @media (max-width: 1199.98px) {
@@ -12683,7 +12687,7 @@ section.blog {
       display: none; }
 
 .product-usage {
-  padding: 130px 0;
+  padding: 130px 0 175px;
   position: relative;
   z-index: 1; }
   @media (max-width: 767.98px) {
@@ -12997,8 +13001,8 @@ section.blog {
             margin-right: 8px; } }
     .recipe-detail__inner--icons {
       width: 100%;
-      max-width: 300px;
-      margin-top: 30px;
+      max-width: 235px;
+      margin-top: 11px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -13247,12 +13251,12 @@ section.blog {
 
 .testimonials {
   padding-top: 247px;
-  padding-bottom: 80px; }
+  padding-bottom: 90px; }
   @media (max-width: 991.98px) {
     .testimonials {
       padding: 64px 0; } }
   .testimonials .title-block {
-    margin-bottom: 57px; }
+    margin-bottom: 65px; }
     @media (max-width: 1199.98px) {
       .testimonials .title-block {
         margin-bottom: 125px; } }
@@ -13264,7 +13268,7 @@ section.blog {
     .testimonials .testimonials-swiper .swiper-icon-image {
       position: absolute;
       top: -90px;
-      left: 65%;
+      left: 66%;
       transform: translateX(-50%);
       width: 100%;
       max-width: 180px;

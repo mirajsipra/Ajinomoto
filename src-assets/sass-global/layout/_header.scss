@@ -39,6 +39,9 @@
   }
 
   .site-logo {
+    @include media-breakpoint-up(xxl) {
+        padding-left: 40px !important;
+    }
 
     img {
       height: auto;
@@ -115,7 +118,7 @@
 
   .navbar-collapse {
     @include media-breakpoint-up(xl) {
-      margin-left: 80px;
+      margin-left: 75px;
     }
 
     @include media-breakpoint-down(xl) {
@@ -163,7 +166,7 @@
           }
 
           @include media-breakpoint-up(xl) {
-            margin-right: 67px;
+            margin-right: 69px;
           }
         }
 
