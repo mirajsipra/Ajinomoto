@@ -1,7 +1,14 @@
 .hero-inner-page {
   background-color: $red;
   position: relative;
-  padding: 160px 0;
+  padding: 130px 0;
+
+  @include media-breakpoint-up(xxl) {
+    min-height: 610px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 
   @include media-breakpoint-down(xxl) {
     padding: 120px 0;
@@ -126,7 +133,7 @@
   &__bottom-image {
     position: absolute;
     right: 0%;
-    bottom: -50%;
+    bottom: -53%;
     width: 100%;
     max-width: 26.5%;
     z-index: 1;

@@ -28,6 +28,11 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
            echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
           echo '</div></div></div>';
          }
+         foreach ($gallery as $image) {
+            echo '<div class="swiper-slide"><div class="insta-feed__image"><div class="image-ratio image-ratio--square">';
+            echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
+           echo '</div></div></div>';
+          }
          echo '</div></div></div>';
      }
     ?>

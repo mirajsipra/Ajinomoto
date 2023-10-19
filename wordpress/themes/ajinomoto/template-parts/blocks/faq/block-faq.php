@@ -72,7 +72,9 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
                         aria-labelledby="faqaccordion-<?php echo $counter; ?>"
                         data-bs-parent="#<?php echo $accordion_id; ?>">
                         <div class="accordion-body">
-                            <p><?php echo esc_html($faq_item['answer']); ?></p>
+                            <div class="text-wrapper">
+                                <p><?php echo esc_html($faq_item['answer']); ?></p>
+                            </div>
                         </div>
                     </div>
                     <?php endif; ?>

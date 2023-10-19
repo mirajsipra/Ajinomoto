@@ -86,6 +86,27 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
                     </div>
                 </div>
                 <?php endforeach; ?>
+                <?php foreach ($products as $product_id) : ?>
+                <div class="swiper-slide">
+                    <div class="featured-collection__block">
+                        <div class="featured-collection__block__inner">
+                            <?php
+                            if (has_post_thumbnail($product_id)) {
+                              echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square image-ratio--contain">';
+                              echo wp_get_attachment_image(get_post_thumbnail_id($product_id), 'full', false, ['class' => 'full']);
+                              echo '</div></div>';
+                            }
+                            ?>
+                            <div class="product-meta">
+                                <h5 class="font-helvetica font-bold mb-3"><?php echo get_the_title($product_id); ?></h5>
+                                <div class="btn-wrapper mt-4">
+                                <a href="<?php echo esc_url(get_permalink($product_id)); ?>" class="btn btn-secondary"><?php echo __('View Product', 'ajinomoto'); ?></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <?php endforeach; ?>
               </div>
           </div>
       </div>
