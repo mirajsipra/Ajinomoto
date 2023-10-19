@@ -8702,7 +8702,7 @@
     font-family: "Retail Demo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 .acf-block-preview .main-title {
-  padding: 160px 0 46px; }
+  padding: 175px 0 46px; }
   @media (max-width: 991.98px) {
     .acf-block-preview .main-title {
       padding: 120px 0 20px; } }
@@ -8972,6 +8972,9 @@
   .acf-block-preview .menu-opened .site-header, .acf-block-preview .is-scrolling .site-header {
     background-color: #fff;
     color: #131411; }
+  @media (min-width: 1400px) {
+    .acf-block-preview .site-header .site-logo {
+      padding-left: 40px !important; } }
   .acf-block-preview .site-header .site-logo img {
     height: auto; }
   @media (max-width: 991.98px) {
@@ -9020,7 +9023,7 @@
         stroke-dasharray: 1px 220px; }
   @media (min-width: 1200px) {
     .acf-block-preview .site-header .navbar-collapse {
-      margin-left: 80px; } }
+      margin-left: 75px; } }
   @media (max-width: 1199.98px) {
     .acf-block-preview .site-header .navbar-collapse {
       margin-left: 32px; } }
@@ -9056,7 +9059,7 @@
       margin-right: 30px; } }
   @media (min-width: 1200px) {
     .acf-block-preview .site-header .navbar-nav-wrapper .navbar-nav .nav-item:not(:last-child) {
-      margin-right: 67px; } }
+      margin-right: 69px; } }
   @media (max-width: 991.98px) {
     .acf-block-preview .site-header .navbar-nav-wrapper .navbar-nav .nav-item {
       display: flex;
@@ -9605,6 +9608,8 @@
           letter-spacing: 2px;
           margin-bottom: 16px;
           letter-spacing: 1.85px; } }
+    .acf-block-preview .brand-detail__text-content h2, .acf-block-preview .brand-detail__text-content .h2 {
+      line-height: 1.2; }
     .acf-block-preview .brand-detail__text-content p {
       margin-top: 63px; }
       @media (max-width: 991.98px) {
@@ -9641,8 +9646,8 @@
       width: 100%;
       max-width: 29.83%;
       position: absolute;
-      bottom: 10%;
-      right: 5%; }
+      bottom: 12%;
+      right: 4%; }
       @media (max-width: 1600px) {
         .acf-block-preview .brand-detail__images--2 {
           max-width: 25%; } }
@@ -9659,6 +9664,24 @@
         padding-top: 125%; }
         .acf-block-preview .brand-detail__images--2 .image-ratio img {
           object-fit: contain; }
+
+.acf-block-preview .brand-detail--1 .brand-detail__images--2 {
+  bottom: 12%;
+  right: 1%; }
+  @media (max-width: 767.98px) {
+    .acf-block-preview .brand-detail--1 .brand-detail__images--2 {
+      position: relative;
+      bottom: unset;
+      right: unset;
+      max-width: 100%; } }
+
+@media (min-width: 1200px) {
+  .acf-block-preview .page-about-ajinomoto .brand-detail--1 .brand-detail {
+    padding-bottom: 40px; } }
+
+@media (max-width: 1199.98px) {
+  .acf-block-preview .page-about-ajinomoto .brand-detail--1 .brand-detail {
+    padding-bottom: 10px; } }
 
 .acf-block-preview .brand-featured {
   padding: 135px 0;
@@ -9806,7 +9829,7 @@
   position: relative;
   overflow: hidden;
   background-color: rgba(0, 0, 0, 0.9);
-  padding: 140px 0 160px; }
+  padding: 165px 0 120px; }
   @media (max-width: 991.98px) {
     .acf-block-preview .brand-story {
       padding: 100px 0; } }
@@ -9829,14 +9852,14 @@
     position: relative;
     z-index: 2; }
     .acf-block-preview .brand-story__slider-with-content .brand-story__swiper {
-      padding-bottom: 40px; }
+      padding-bottom: 56px; }
       .acf-block-preview .brand-story__slider-with-content .brand-story__swiper .swiper {
         overflow: visible; }
         .acf-block-preview .brand-story__slider-with-content .brand-story__swiper .swiper .swiper-slide .brand-story-image {
           border-radius: 15px;
           overflow: hidden; }
           .acf-block-preview .brand-story__slider-with-content .brand-story__swiper .swiper .swiper-slide .brand-story-image .image-ratio {
-            padding-top: 140.7%; }
+            padding-top: 127.7%; }
     @media (max-width: 767.98px) {
       .acf-block-preview .brand-story__slider-with-content .brand-story__headline .title-block {
         margin-bottom: 24px; } }
@@ -9900,7 +9923,7 @@
         height: auto; } }
 
 .acf-block-preview .collections {
-  padding-top: 122px;
+  padding-top: 129px;
   padding-bottom: 42px;
   overflow: hidden; }
   @media (max-width: 991.98px) {
@@ -9986,7 +10009,7 @@
 
 .acf-block-preview .collections-all {
   padding-top: 110px;
-  padding-bottom: 175px; }
+  padding-bottom: 159px; }
   @media (max-width: 991.98px) {
     .acf-block-preview .collections-all {
       padding: 75px 0; } }
@@ -10181,7 +10204,7 @@
       height: 100%;
       width: 100%;
       max-width: 910px;
-      padding: 120px 105px; }
+      padding: 134px 105px 125px; }
       @media (max-width: 1199.98px) {
         .acf-block-preview .content-with-image .content-block__inner {
           padding: 40px 20px; } }
@@ -10508,7 +10531,7 @@
       padding-top: 32px; } }
   .acf-block-preview .featured-collection .title-block {
     margin: 0 auto;
-    padding: 55px 0 65px;
+    padding: 80px 0 65px;
     position: relative;
     z-index: 2; }
     @media (max-width: 1199.98px) {
@@ -10537,7 +10560,7 @@
       opacity: 1;
       visibility: visible; }
   .acf-block-preview .featured-collection--swiper {
-    padding-bottom: 66px;
+    padding-bottom: 115px;
     position: relative; }
     @media (max-width: 1399.98px) {
       .acf-block-preview .featured-collection--swiper {
@@ -10549,13 +10572,13 @@
       width: 100%;
       left: 0;
       top: 0;
-      height: 42%; }
+      height: 40%; }
       @media (max-width: 1399.98px) {
         .acf-block-preview .featured-collection--swiper::before {
           height: 30%; } }
       @media (max-width: 1199.98px) {
         .acf-block-preview .featured-collection--swiper::before {
-          height: 42%; } }
+          height: 40%; } }
   .acf-block-preview .featured-collection__block {
     height: 100%; }
     .acf-block-preview .featured-collection__block__inner {
@@ -10597,7 +10620,7 @@
         pointer-events: all; }
 
 .acf-block-preview .featured-recipes {
-  padding: 108px 0 125px;
+  padding: 116px 0 150px;
   background-image: url("/assets/img/Featured-bg.png");
   background-repeat: no-repeat;
   background-position: center center;
@@ -10630,9 +10653,12 @@
     margin-bottom: 28px; }
     @media (max-width: 767.98px) {
       .acf-block-preview .featured-recipes__card .image-wrapper {
-        margin-bottom: 16px; }
-      .acf-block-preview .featured-recipes__card .image-wrapper .image-ratio {
-        padding-top: 95%; } }
+        margin-bottom: 16px; } }
+    .acf-block-preview .featured-recipes__card .image-wrapper .image-ratio {
+      padding-top: 96%; }
+      @media (max-width: 767.98px) {
+        .acf-block-preview .featured-recipes__card .image-wrapper .image-ratio {
+          padding-top: 95%; } }
   .acf-block-preview .featured-recipes__card .featured-meta h4, .acf-block-preview .featured-recipes__card .featured-meta .h4 {
     font-size: 30px;
     line-height: 1.233; }
@@ -10664,7 +10690,7 @@
 
 .acf-block-preview .filters-tab {
   position: relative;
-  margin-top: 80px;
+  margin-top: 90px;
   padding-bottom: 55px; }
   @media (max-width: 767.98px) {
     .acf-block-preview .filters-tab {
@@ -10921,7 +10947,7 @@
       @media (max-width: 767.98px) {
         .acf-block-preview .hero-about__bg .image-wrapper {
           max-width: 100%;
-          bottom: -28%; } }
+          bottom: -26%; } }
       .acf-block-preview .hero-about__bg .image-wrapper .image-ratio {
         padding-top: 72.7%; }
 
@@ -10933,7 +10959,7 @@
     height: 100%;
     min-height: calc(100vh - var(--header-height));
     min-height: calc(calc(var(--vh, 1vh) * 100) - var(--header-height)); }
-    .acf-block-preview .page-brand .hero-brand .hero-brand-wrapper {
+    .acf-block-preview .page-brand .hero-brand .hero-brand-wrapper, .acf-block-preview .transparent-header .hero-brand .hero-brand-wrapper {
       min-height: 100vh;
       min-height: calc(var(--vh, 1vh) * 100); }
     .acf-block-preview .hero-brand .hero-brand-wrapper .hero-image img {
@@ -10950,7 +10976,7 @@
       z-index: 1; }
     .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption {
       position: relative;
-      padding: 110px 0;
+      padding: 80px 0;
       margin-top: auto;
       z-index: 2; }
       @media (max-width: 767.98px) {
@@ -11142,8 +11168,8 @@
     width: 100%;
     max-width: 52%;
     right: 100%;
-    transform: translateX(50%) rotate(-169deg);
-    top: -51%; }
+    transform: translateX(60%) rotate(-169deg);
+    top: -58%; }
     @media (max-width: 1600px) {
       .acf-block-preview .hero-recipe--left-image {
         top: -21%; } }
@@ -11160,10 +11186,10 @@
       padding-top: 81%; }
   .acf-block-preview .hero-recipe--right-image {
     left: 100%;
-    transform: translateX(-60%) rotate(-56deg);
+    transform: translateX(-61%) rotate(-56deg);
     width: 100%;
     max-width: 48%;
-    top: -49.5%; }
+    top: -64.5%; }
     @media (max-width: 1600px) {
       .acf-block-preview .hero-recipe--right-image {
         top: -19%; } }
@@ -11333,7 +11359,7 @@
           padding: 8px 20px; } }
 
 .acf-block-preview .insta-feed {
-  padding: 152px 0 62px; }
+  padding: 160px 0 62px; }
   @media (max-width: 991.98px) {
     .acf-block-preview .insta-feed {
       padding: 96px 0 64px; } }
@@ -11341,7 +11367,7 @@
     max-width: 930px; }
     .acf-block-preview .insta-feed .title-block h2, .acf-block-preview .insta-feed .title-block .h2 {
       color: #DA3732;
-      margin-bottom: 42px; }
+      margin-bottom: 51px; }
       @media (max-width: 991.98px) {
         .acf-block-preview .insta-feed .title-block h2, .acf-block-preview .insta-feed .title-block .h2 {
           word-break: break-all;
@@ -11624,7 +11650,7 @@
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
-  padding: 185px 0 255px;
+  padding: 185px 0 226px;
   position: relative;
   z-index: 2; }
   @media (max-width: 1199.98px) {
@@ -11869,9 +11895,9 @@
       max-width: 170px; }
       @media (max-width: 1399.98px) {
         .acf-block-preview .product-detail__swiper .logo-wrapper {
-          top: 32px;
-          right: 30px;
-          max-width: 110px; } }
+          top: -32px;
+          right: 20px;
+          max-width: 80px; } }
   .acf-block-preview .product-detail__content {
     width: 100%;
     height: 100%;
@@ -11892,7 +11918,9 @@
     .acf-block-preview .product-detail__content .product-swatches {
       padding-top: 43px;
       display: flex;
-      align-items: center; }
+      align-items: center;
+      flex-wrap: wrap;
+      row-gap: 16px; }
       @media (max-width: 991.98px) {
         .acf-block-preview .product-detail__content .product-swatches {
           flex-direction: column;
@@ -11901,7 +11929,9 @@
         .acf-block-preview .product-detail__content .product-swatches .product-swatches__btns {
           margin-top: 16px; } }
       .acf-block-preview .product-detail__content .product-swatches .product-swatches__btns ul {
-        display: flex; }
+        display: flex;
+        flex-wrap: wrap;
+        row-gap: 16px; }
         @media (max-width: 991.98px) {
           .acf-block-preview .product-detail__content .product-swatches .product-swatches__btns ul {
             padding-left: 0; } }
@@ -11936,7 +11966,11 @@
       margin-top: 42px; }
       @media (max-width: 991.98px) {
         .acf-block-preview .product-detail__content .btn-wrapper {
-          margin-top: 0; }
+          margin-top: 0; } }
+      @media (min-width: 1200px) {
+        .acf-block-preview .product-detail__content .btn-wrapper .btn {
+          padding: 15px 37px 18px; } }
+      @media (max-width: 991.98px) {
         .acf-block-preview .product-detail__content .btn-wrapper .btn {
           width: 100%;
           font-size: 18px;
@@ -11968,7 +12002,7 @@
     .acf-block-preview .product-detail .product-meta__wrapper {
       padding: 56px 0; }
     .acf-block-preview .product-detail .breadcrumb-wrapper {
-      margin-bottom: 8px; } }
+      margin-bottom: 12px; } }
   .acf-block-preview .product-detail .breadcrumb-wrapper .breadcrumb .breadcrumb-item {
     text-transform: uppercase; }
     @media (max-width: 991.98px) {
@@ -11997,7 +12031,7 @@
       padding: 0; } }
   .acf-block-preview .product-how-to-use .product-usage-swiper {
     position: static;
-    margin-top: 85px; }
+    margin-top: 95px; }
     @media (max-width: 991.98px) {
       .acf-block-preview .product-how-to-use .product-usage-swiper {
         position: relative;
@@ -12068,7 +12102,7 @@
                   line-height: 1.5; } }
     .acf-block-preview .product-how-to-use .product-usage-swiper .swiper-button-wrapper {
       position: absolute;
-      top: 10%;
+      top: 10.9%;
       left: 50%;
       transform: translateX(-50%);
       pointer-events: none;
@@ -12173,7 +12207,7 @@
       display: none; }
 
 .acf-block-preview .product-usage {
-  padding: 130px 0;
+  padding: 130px 0 175px;
   position: relative;
   z-index: 1; }
   @media (max-width: 767.98px) {
@@ -12481,8 +12515,8 @@
             margin-right: 8px; } }
     .acf-block-preview .recipe-detail__inner--icons {
       width: 100%;
-      max-width: 300px;
-      margin-top: 30px;
+      max-width: 235px;
+      margin-top: 11px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -12649,7 +12683,12 @@
   padding: 140px 0; }
   @media (max-width: 991.98px) {
     .acf-block-preview .recommended-products {
-      padding: 64px 0; }
+      padding: 64px 0; } }
+  .acf-block-preview .product .recommended-products {
+    padding: 96px 0; }
+    @media (max-width: 991.98px) {
+      .acf-block-preview .product .recommended-products {
+        padding: 64px 0; }
     .acf-block-preview .recommended-products .container.absolute-center {
       position: static;
       transform: none; } }
@@ -12720,12 +12759,12 @@
 
 .acf-block-preview .testimonials {
   padding-top: 247px;
-  padding-bottom: 80px; }
+  padding-bottom: 90px; }
   @media (max-width: 991.98px) {
     .acf-block-preview .testimonials {
       padding: 64px 0; } }
   .acf-block-preview .testimonials .title-block {
-    margin-bottom: 57px; }
+    margin-bottom: 65px; }
     @media (max-width: 1199.98px) {
       .acf-block-preview .testimonials .title-block {
         margin-bottom: 125px; } }
@@ -12737,7 +12776,7 @@
     .acf-block-preview .testimonials .testimonials-swiper .swiper-icon-image {
       position: absolute;
       top: -90px;
-      left: 65%;
+      left: 66%;
       transform: translateX(-50%);
       width: 100%;
       max-width: 180px;
