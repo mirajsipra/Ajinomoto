@@ -51,6 +51,13 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
           ?>
       </div>
     </div>
+    <?php if (get_field('show_pattern_image')) : ?>
+    <div class="content-with-image--bottom-image">
+     <div class="image-ratio image-ratio--square image-ratio--contain">
+       <img src="<?php echo get_template_directory_uri(); ?>/assets/img/content-with-image-bottom-img.png" alt="">
+    </div>
+  </div>
+  <?php endif; ?>
   </section>
 
   <?php
