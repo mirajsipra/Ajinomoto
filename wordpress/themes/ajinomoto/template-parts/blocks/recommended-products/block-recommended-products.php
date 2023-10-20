@@ -18,6 +18,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
       $products[] = get_sub_field('product');
   }
     $heading = get_field('heading');
+    $description = get_field('description');
     $button = get_field ('button');
 
   ?>
@@ -27,13 +28,15 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
       <div class="row">
 
         <?php 
-        if ($heading || $button) {
+        if ($heading || $description || $button) {
           echo '<div class="col-lg-3"><div class="content-block">';
 
           if ($heading) {
             echo '<h2 class="font-retail">' . $heading . '</h2>';
           }
-
+          if ($description) {
+            echo '<p class="pt-5">' . $description . '</p>';
+          }
           if ($button) {
             $target = ($button['target']) ? 'target="blank"' : '';
             echo '<div class="btn-wrapper d-none d-lg-block">';
