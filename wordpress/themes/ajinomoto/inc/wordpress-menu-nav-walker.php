@@ -5,24 +5,29 @@ class Header_Nav_Menu extends Walker_Nav_Menu {
     private $parent_title = '';
     private $submenu_item_count = 0;
 
-    // Add custom CSS classes to the sub-menu ul element
+    // CSS classes to the sub-menu ul element
     function start_lvl(&$output, $depth = 0, $args = null) {
         $indent = str_repeat("\t", $depth);
-
         $nav_title = strtolower($this->parent_title);
-
         $output .= "\n$indent<div class=\"dropdown-menu mega-menu mega-menu--{$nav_title} bg-light\"><div class=\"container\"><div class=\"row gy-4 gx-3 g-lg-4\">\n";
     }
 
     function start_el(&$output, $item, $depth = 0, $args = null, $id = 0) {
+        $has_children = in_array('menu-item-has-children', $item->classes);
+        
         if ($depth === 0) {
             // Top-level menu item
             $this->parent_url = esc_attr($item->url);
             $this->parent_title = esc_attr($item->title);
             $output .= '<li class="nav-item dropdown position-static">';
             $output .= '<a class="nav-link dropdown-toggle d-none d-lg-block" href="' . esc_attr($item->url) . '">' . esc_html($item->title) . '</a>';
-            $output .= '<a class="nav-link font-retail d-lg-none" href="' . esc_attr($item->url) . '">' . esc_html($item->title) . '</a><button class="dropdown-toggle d-lg-none" type="button" data-bs-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M11.7623 10L1.48181 20L0 18.56L8.86719 9.97709L0.0236458 1.41707L1.48181 0L11.7623 10Z" fill="#131411"/>
-            </svg></button>';
+            $output .= '<a class="nav-link font-retail d-lg-none" href="' . esc_attr($item->url) . '">' . esc_html($item->title) . '</a>';
+            
+            // Dropdown Toggle Icon
+            if ($has_children) {
+              $output .= '<button class="dropdown-toggle d-lg-none" type="button" data-bs-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M11.7623 10L1.48181 20L0 18.56L8.86719 9.97709L0.0236458 1.41707L1.48181 0L11.7623 10Z" fill="#131411"/></svg></button>';
+            }
+
         } else {
             // Sub-menu item
             $this->submenu_item_count++;
