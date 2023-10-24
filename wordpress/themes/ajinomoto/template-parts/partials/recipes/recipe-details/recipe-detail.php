@@ -35,7 +35,7 @@
                 <p class="font-bold"><?php echo __('SHARE', 'ajinomoto'); ?></p>
               </div>
               <div class="social-icons">
-              <?php echo do_shortcode('[ajinomo_share]'); ?>>
+              <?php echo do_shortcode('[ajinomo_share]'); ?>
               </div>
             </div>
         <?php endif; ?>

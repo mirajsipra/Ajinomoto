@@ -28,8 +28,7 @@
 
   // How To USe
   get_template_part(
-    'template-parts/partials/products/product-details/how-to-use', '',
-    ['content' => $group_single['how_to_use']]
+    'template-parts/partials/products/product-details/how-to-use',
   );
 
   // Featured Recipe

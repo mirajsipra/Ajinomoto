@@ -9221,6 +9221,8 @@
     @media (max-width: 991.98px) {
       .acf-block-preview .site-footer__newsletter .newsletter-block {
         margin-top: 24px; } }
+    .acf-block-preview .site-footer__newsletter .newsletter-block .input-group > p, .acf-block-preview .site-footer__newsletter .newsletter-block .input-group > p > p {
+      flex-wrap: nowrap; }
     .acf-block-preview .site-footer__newsletter .newsletter-block .input-group .form-control {
       padding: 14px 24px;
       font-size: 20px;
@@ -9232,7 +9234,7 @@
       border-right: none;
       border-radius: 0;
       height: 63px;
-      border-radius: 15px; }
+      border-radius: 15px 0 0 15px; }
       @media (max-width: 767.98px) {
         .acf-block-preview .site-footer__newsletter .newsletter-block .input-group .form-control {
           height: 48px;
