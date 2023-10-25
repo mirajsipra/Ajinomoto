@@ -3,20 +3,20 @@
 function product_post_type()
 {
   $labels = array(
-    'name' => __('Products', 'lom'),
-    'name_admin_bar' => __('Product', 'lom'),
-    'menu_name' => __('Products', 'lom'),
-    'singular_name' => __('Product', 'lom'),
-    'add_new' => __('Add New', 'Product', 'lom'),
-    'add_new_item' => __('Add New Product', 'lom'),
-    'new_item' => __('New', 'Product', 'lom'),
-    'edit_item' => __('Edit Product', 'lom'),
-    'view_items' => __('View Products', 'lom'),
-    'view_item' => __('View Product', 'lom'),
-    'search_items' => __('Search Product', 'lom'),
-    'all_items' => __('All Products', 'lom'),
-    'not_found' => __('No Product found', 'lom'),
-    'not_found_in_trash' => __('No Product found in trash', 'lom'),
+    'name' => __('Products', 'ajinomoto'),
+    'name_admin_bar' => __('Product', 'ajinomoto'),
+    'menu_name' => __('Products', 'ajinomoto'),
+    'singular_name' => __('Product', 'ajinomoto'),
+    'add_new' => __('Add New', 'Product', 'ajinomoto'),
+    'add_new_item' => __('Add New Product', 'ajinomoto'),
+    'new_item' => __('New', 'Product', 'ajinomoto'),
+    'edit_item' => __('Edit Product', 'ajinomoto'),
+    'view_items' => __('View Products', 'ajinomoto'),
+    'view_item' => __('View Product', 'ajinomoto'),
+    'search_items' => __('Search Product', 'ajinomoto'),
+    'all_items' => __('All Products', 'ajinomoto'),
+    'not_found' => __('No Product found', 'ajinomoto'),
+    'not_found_in_trash' => __('No Product found in trash', 'ajinomoto'),
   );
 
   $ags = array(

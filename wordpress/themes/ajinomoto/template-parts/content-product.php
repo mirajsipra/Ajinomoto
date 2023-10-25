@@ -33,8 +33,7 @@
 
   // Featured Recipe
   get_template_part(
-    'template-parts/partials/products/product-details/featured-recipe', '',
-    ['content' => $group_single['featured_recipes']]
+    'template-parts/partials/products/product-details/featured-recipe',
   );
 
   // Related Product

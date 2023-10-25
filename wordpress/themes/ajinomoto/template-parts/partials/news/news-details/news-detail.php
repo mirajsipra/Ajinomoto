@@ -6,6 +6,7 @@
       </div>
       <div class="article-meta">
         <p><?php echo get_the_date('m/j/y '); ?> </p> 
+
         <?php
         $categories = get_the_category();
         if ($categories) {
@@ -15,6 +16,7 @@
         }
         ?>
       </div>
+
       <?php if (has_post_thumbnail()): ?>
         <div class="article-featured-image">
           <div class="image-ratio image-ratio--square">
@@ -22,9 +24,13 @@
          </div>
         </div>
       <?php endif; ?>
+
+      <?php if ($description = get_field('description_description')) : ?>
       <div class="rte generic-content">
-        <?php the_content(); ?>
+        <?php echo $description ?>
       </div>
+      <?php endif; ?>
+
     </div>
   </div>
 </section>

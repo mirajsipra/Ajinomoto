@@ -25,7 +25,6 @@
   // Featured Brand
   get_template_part(
     'template-parts/partials/news/news-details/featured', 'brand',
-    ['content' => $group_single['shop_the_product']]
   );
 
   // Discover More

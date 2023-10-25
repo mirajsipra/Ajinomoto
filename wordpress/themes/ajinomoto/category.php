@@ -1,5 +1,22 @@
 <?php get_header(); ?>
-
+<section class="hero-brand">
+    <div class="hero-brand-wrapper">
+        <div class="hero-image">
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/brand-page.png" alt="">
+        </div>
+        <div class="hero-caption">
+            <div class="container">
+                <div class="content-block text-white">
+                    <h1><?php single_term_title(); ?></h1>
+                    
+                    <div class="btn-wrapper">
+                        <a href="#" class="btn btn-white">Get in Touch</a>
+                        <a href="#" class="btn btn-outline-white">View Products</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
 <section class="blog">
     <div class="container">
         <div class="title-block text-center mx-auto">
