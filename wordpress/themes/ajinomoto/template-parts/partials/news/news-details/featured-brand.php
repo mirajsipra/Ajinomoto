@@ -1,4 +1,10 @@
-<?php extract($args['content']); ?>
+<?php 
+$featured_product = get_field('featured_product');
+if (!empty($featured_product) && !$featured_product['hide_section'] ) :
+  $product = $featured_product['product'];
+  $shop_now_link = $featured_product['shop_now_url'];
+  $hide_pattern = $featured_product['hide_pattern']
+?>
 
 <section class="brand-featured bg-red">
   <div class="container">
@@ -6,11 +12,11 @@
       <?php
 
       // Heading
-      if ($heading) {
+
         echo '<div class="brand-featured__title">';
-        echo '<h2 class="font-retail">' . $heading . '</h2>';
+        echo '<h2 class="font-retail">' . __('Featured Product', 'ajinomoto') . '</h2>';
         echo '</div>';
-      }
+
 
       if ($product) {
         // Featured Image
@@ -52,3 +58,4 @@
     </div>
   <?php endif; ?>
 </section>
+<?php endif; ?>

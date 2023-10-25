@@ -19,6 +19,10 @@ const heroBgSwiper = new Swiper(".hero-bg-swiper .swiper", {
   fadeEffect: {
     crossFade: true
   },
+  autoplay: {
+    delay: 2000,
+    disableOnInteraction: false,
+  },
 });
 
 const heroSwiper = new Swiper(".hero-caption .swiper", {

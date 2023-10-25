@@ -47,13 +47,14 @@
                 foreach ($taxonomies as $taxonomy):
                   $taxonomy_object = get_taxonomy($taxonomy);
                   $taxonomy_name = $taxonomy_object->name;
+                  $taxonomy_label = $taxonomy_object->label;
                   $active_class = ($taxonomy === $default_taxonomy) ? 'show active' : '';
                 ?>
                   <div class="col-lg-3 col-6">
                     <div class="recipe-filter-options">
                       <div class="filter-category-title d-lg-none">
                         <p class="copy-md">
-                          <?php echo $taxonomy_name; ?>
+                          <?php echo $taxonomy_label; ?>
                         </p>
                       </div>
                       <?php

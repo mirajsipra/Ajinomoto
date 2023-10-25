@@ -1,4 +1,9 @@
-<?php extract($args['content']); ?>
+<?php
+$featured_recipes_group = get_field('featured_recipes');
+if ( !empty( $featured_recipes_group ) && !$featured_recipes_group['hide_section'] ) :
+ $heading_featured = $featured_recipes_group['heading'];
+ $featured_recipes = $featured_recipes_group['recipes'];
+?>
 
 <section class="featured-recipes bg-charcoal">
   <div class="container">
@@ -53,3 +58,4 @@
     <img src="<?php echo get_template_directory_uri(); ?>/assets/img/get-in-touch-pattern.png" alt="">
   </div>
 </section>
+<?php endif; ?>

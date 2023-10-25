@@ -16,12 +16,18 @@ $args = array(
 $query = new WP_Query($args); 
 
 ?>
-<section class="main-title">
-    <div class="container">
-        <div class="title-block text-center mx-auto">
-            <h2><?php echo $term->name; ?></h2>
+<section class="hero-brand">
+    <div class="hero-brand-wrapper">
+        <div class="hero-image">
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/brand-page.png" alt="">
         </div>
-    </div>
+        <div class="hero-caption">
+            <div class="container">
+                <div class="content-block text-white">
+                    <h1><?php echo $term->name; ?></h1>
+                </div>
+            </div>
+        </div>
 </section>
 
 <?php if ($query->have_posts()) :  ?>

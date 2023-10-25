@@ -2,7 +2,9 @@
 
 $hide_social_media = get_field('group_product_single_hide_social_media', 'option');
 $accordion_heading = get_field('accordion_heading');
+$accordion_type = get_field('accordion_type');
 $accordion_image = get_field('accordion_image');
+$accordion_video = get_field('accordion_video');
 $accordion_data = get_field('accordion_accordions');
 $counter = 1;
 ?>
@@ -10,11 +12,27 @@ $counter = 1;
 <section class="accordion-with-image bg-red">
   <div class="container">
     <div class="row flex-lg-row-reverse">
-      <?php if ($accordion_image): ?>
+
+      <!-- Image  -->
+      <?php if ($accordion_type == 'image' && $accordion_image): ?>
         <div class="col-lg-6">
           <div class="image-wrapper">
             <div class="image-ratio image-ratio--square">
               <?php echo wp_get_attachment_image($accordion_image, 'full', false, ['class' => 'full']); ?>
+            </div>
+          </div>
+        </div>
+      <?php endif; ?>
+
+      <!-- Video -->
+      <?php if ($accordion_type == 'video' && $accordion_video): ?>
+        <div class="col-lg-6">
+          <div class="image-wrapper">
+            <div class="image-ratio image-ratio--square">
+            <video loop autoplay muted playsinline>
+                <source src="<?php echo $accordion_video ?>" type="video/mp4">
+                <?php echo __('Your browser does not support the video tag.', 'ajinomoto'); ?>
+            </video>
             </div>
           </div>
         </div>
@@ -90,6 +108,7 @@ $counter = 1;
               </div>
             </div>
           <?php endif; ?>
+          
         </div>
       </div>
     </div>

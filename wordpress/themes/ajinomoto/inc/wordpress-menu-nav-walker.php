@@ -71,6 +71,16 @@ class Header_Nav_Menu extends Walker_Nav_Menu {
                 </div>
                HTML;
             }
+
+            if ($this->parent_title == 'Food Services'){
+                $output .= <<<HTML
+                <div class="btn-wrapper text-center text-lg-start mt-5">
+                    <a href="{$this->parent_url}" class="btn btn-secondary">
+                        View All Products
+                    </a>
+                </div>
+               HTML;
+            }
             
             $output .= '</div></div>';
             $this->submenu_item_count = 0;

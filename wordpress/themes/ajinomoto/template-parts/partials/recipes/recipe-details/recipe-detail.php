@@ -35,7 +35,7 @@
                 <p class="font-bold"><?php echo __('SHARE', 'ajinomoto'); ?></p>
               </div>
               <div class="social-icons">
-              <?php echo do_shortcode('[ajinomo_share]'); ?>>
+              <?php echo do_shortcode('[ajinomo_share]'); ?>
               </div>
             </div>
         <?php endif; ?>
@@ -59,27 +59,28 @@
         <div class="content-block">
             <?php
 
-              // Breadcumbs
+              // Breadcrumbs
               $recipe = get_queried_object();
               if (is_a($recipe, 'WP_Post') && 'recipe' === $recipe->post_type) {
 
                   $taxonomies = get_object_taxonomies($recipe->post_type);
                   if (!empty($taxonomies)) {
-                      $recipe_taxonomy = $taxonomies[0];
-     
-                      $recipe_terms = wp_get_post_terms($recipe->ID, $recipe_taxonomy);
-                      if (!empty($recipe_terms)) {
-                          $recipe_term = $recipe_terms[0];
-                          
-                          echo '<div class="breadcrumb-wrapper"><nav aria-label="breadcrumb">';
-                          echo '<ol class="breadcrumb m-0">';
-                          echo '<li class="breadcrumb-item text-red font-bold active" aria-current="page">' . esc_html($recipe_term->name) . '</li>';
-                          echo '</ol>';
-                          echo '</nav></div>';
+                      echo '<div class="breadcrumb-wrapper"><nav aria-label="breadcrumb">';
+                      echo '<ol class="breadcrumb m-0">';
+                      foreach ($taxonomies as $taxonomy) {
+                          $recipe_terms = wp_get_post_terms($recipe->ID, $taxonomy);
+                          if (!empty($recipe_terms)) {
+                              $recipe_term = $recipe_terms[0];
+                              echo '<li class="breadcrumb-item text-red font-bold active" aria-current="page">' . esc_html($recipe_term->name) . '</li>';
+                              break;
+                          }
                       }
+                      echo '</ol>';
+                      echo '</nav></div>';
                   }
               }
 
+              
               // Title
               echo '<div class="recipe-detail__inner--title"><h1>' . get_the_title() . '</h1></div>';
               

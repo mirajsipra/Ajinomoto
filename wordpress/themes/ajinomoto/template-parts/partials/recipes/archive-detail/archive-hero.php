@@ -10,12 +10,24 @@
         if ($description) {
             echo '<p>' . $description . '</p>';
         }
-        if ($button) {
+        $args = array(
+            'post_type' => 'recipe',
+            'posts_per_page' => -1,
+          );
+          $query = new WP_Query($args);
+          $all_posts = $query->get_posts();
+          shuffle($all_posts);
+          $random_post = reset($all_posts);
+  
+          // Display the random post
+          if ($random_post) {
             echo '<div class="btn-wrapper">';
-            $target = ($button['target']) ? 'target="_blank"' : '';
-            echo '<a href="' . $button['url'] . '" class="btn btn-secondary" ' . $target . '>' . $button['title'] . '</a>';
-            echo '</div>';
-        }
+            echo '<a href="' . get_permalink($random_post) . '" class="btn btn-secondary">' . $button_text . '</a>';
+            echo ' </div>';
+          } else {
+            esc_html_e('Sorry, no random posts found.');
+          }
+
         echo '</div> </div>';
     }
 

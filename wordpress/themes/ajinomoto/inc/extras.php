@@ -40,3 +40,10 @@ function add_transparent_header_class_to_body() {
 	}
   }
   add_action('wp', 'add_transparent_header_class_to_body');
+
+  function disable_gutenberg_for_post_type() {
+    if (get_current_screen()->post_type === 'post') {
+        remove_post_type_support('post', 'editor');
+    }
+  }
+ add_action('current_screen', 'disable_gutenberg_for_post_type');
