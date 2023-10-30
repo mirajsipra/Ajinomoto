@@ -13,7 +13,8 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
   }
   
   $products = [];
-  
+  $product_counter = 1;
+  $hover_counter = 1;
   if (get_field('data_type') == 'custom') {
       while (have_rows('products')) {
           the_row();
@@ -22,7 +23,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
   } else {
       $args = [
           'post_type' => 'product',
-          'posts_per_page' => -1,
+          'posts_per_page' => 5,
       ];
   
       $products_query = new WP_Query($args);
@@ -44,15 +45,18 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
       }
   
       // Products Hover Images
-      $gallery = get_field('banner_images');
-      if (!empty($gallery)) {
+      if (have_rows('products')) {
+        
         echo '<div class="featured-collection__images-wrapper">';
-          foreach ($gallery as $image) {
-            if ($image) {
-              echo '<div class="image-wrapper">';
-              echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
+         while (have_rows('products')) {
+            the_row();
+            $hover_image = get_sub_field('hover_image');
+            if ($hover_image) {
+              echo '<div class="image-wrapper product-' . $hover_counter . '">';
+              echo wp_get_attachment_image($hover_image, 'full', false, ['class' => 'full']);
               echo '</div>';
             }
+          $hover_counter++;
           }
         echo '</div>';
       }
@@ -66,48 +70,29 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
           <div class="swiper-init swiper">
               <div class="swiper-wrapper">
                 <?php foreach ($products as $product_id) : ?>
-                <div class="swiper-slide">
+                <div class="swiper-slide" data-hover="product-<?php echo $product_counter; ?>">
                     <div class="featured-collection__block">
                         <div class="featured-collection__block__inner">
                             <?php
                             if (has_post_thumbnail($product_id)) {
-                              echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square image-ratio--contain">';
+                              echo '<a href="'. esc_url(get_permalink($product_id)) .'" class="image-wrapper"><div class="image-ratio image-ratio--square image-ratio--contain">';
                               echo wp_get_attachment_image(get_post_thumbnail_id($product_id), 'full', false, ['class' => 'full']);
-                              echo '</div></div>';
+                              echo '</div></a>';
                             }
                             ?>
                             <div class="product-meta">
-                                <h5 class="font-helvetica font-bold mb-3"><?php echo get_the_title($product_id); ?></h5>
-                                <div class="btn-wrapper mt-4">
+                                <h5 class="font-helvetica font-bold"><?php echo get_the_title($product_id); ?></h5>
+                                <div class="btn-wrapper">
                                 <a href="<?php echo esc_url(get_permalink($product_id)); ?>" class="btn btn-secondary"><?php echo __('View Product', 'ajinomoto'); ?></a>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <?php endforeach; ?>
-                <?php foreach ($products as $product_id) : ?>
-                <div class="swiper-slide">
-                    <div class="featured-collection__block">
-                        <div class="featured-collection__block__inner">
-                            <?php
-                            if (has_post_thumbnail($product_id)) {
-                              echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square image-ratio--contain">';
-                              echo wp_get_attachment_image(get_post_thumbnail_id($product_id), 'full', false, ['class' => 'full']);
-                              echo '</div></div>';
-                            }
-                            ?>
-                            <div class="product-meta">
-                                <h5 class="font-helvetica font-bold mb-3"><?php echo get_the_title($product_id); ?></h5>
-                                <div class="btn-wrapper mt-4">
-                                <a href="<?php echo esc_url(get_permalink($product_id)); ?>" class="btn btn-secondary"><?php echo __('View Product', 'ajinomoto'); ?></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <?php $product_counter++; ?>
                 <?php endforeach; ?>
               </div>
+              <div class="swiper-scrollbar d-lg-none"></div>
           </div>
       </div>
   </section>

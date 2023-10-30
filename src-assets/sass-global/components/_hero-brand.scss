@@ -9,7 +9,7 @@
 
     .page-brand &,
     .transparent-header &,
-    .page-food-services & {
+    .page-food-services &    {
       min-height: 100vh;
 
       @include media-breakpoint-down(md) {

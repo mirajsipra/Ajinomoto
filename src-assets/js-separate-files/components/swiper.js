@@ -7,7 +7,8 @@ import {
   Pagination,
   Navigation,
   Thumbs,
-  Controller
+  Controller,
+  Scrollbar
 } from 'swiper/modules';
 
 const heroBgSwiper = new Swiper(".hero-bg-swiper .swiper", {
@@ -56,21 +57,24 @@ var collectionSwiper = new Swiper(".collections-swiper .swiper-init", {
 });
 
 function showImages(index) {
-  let allImages = document.querySelectorAll(".featured-collection__images-wrapper .image-wrapper");
+  let featuredImages = document.querySelector(".featured-collection__images-wrapper");
+  let allImages = featuredImages.querySelectorAll(".featured-collection__images-wrapper .image-wrapper");
   if (allImages) {
     allImages.forEach(element => {
       element.classList.remove("show");
     });
-    allImages[index].classList.add("show");
+    console.log(index);
+
+    let imageToShow = featuredImages.querySelector("." + index);
+    if (imageToShow) {
+      imageToShow.classList.add("show");
+    }
   }
 }
 
 var featuredCollectionSwiper = new Swiper(".featured-collection--swiper .swiper-init", {
-  slidesPerView: 3.2,
-  spaceBetween: 30,
-  centeredSlides: true,
-  loop: true,
-  grabCursor: true,
+  modules: [Scrollbar],
+  slidesPerView: 'auto',
   on: {
     init: function () {
       // Initialize the swiper
@@ -82,9 +86,9 @@ var featuredCollectionSwiper = new Swiper(".featured-collection--swiper .swiper-
       // Attach mouseenter event listeners to each slide
       slides.forEach(function (slide, index) {
         slide.addEventListener('mouseenter', function () {
-          var slideIndexString = slide.getAttribute('data-swiper-slide-index');
-          var slideIndex = parseInt(slideIndexString, 10);
-          showImages(slideIndex);
+          var slideIndexString = slide.getAttribute('data-hover');
+          console.log(slideIndexString);
+          showImages(slideIndexString);
         });
         slide.addEventListener('mouseleave', function () {
           let activeImage = document.querySelector(".featured-collection__images-wrapper .image-wrapper.show");
@@ -95,19 +99,8 @@ var featuredCollectionSwiper = new Swiper(".featured-collection--swiper .swiper-
       });
     }
   },
-  breakpoints: {
-    768: {
-      slidesPerView: 3.5,
-      spaceBetween: 40,
-    },
-    992: {
-      slidesPerView: 3.7,
-      spaceBetween: 60,
-    },
-    1200: {
-      slidesPerView: 4.7,
-      spaceBetween: 80,
-    },
+  scrollbar: {
+    el: ".swiper-scrollbar",
   },
 });
 

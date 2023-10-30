@@ -25,6 +25,7 @@ $query = new WP_Query($args);
             <div class="container">
                 <div class="content-block text-white">
                     <h1><?php echo $term->name; ?></h1>
+                    <p><?php echo $term->description; ?></p>
                 </div>
             </div>
         </div>
