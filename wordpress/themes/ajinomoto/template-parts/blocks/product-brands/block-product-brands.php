@@ -36,7 +36,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         $image = get_field('term_image', $term);
         
         if ($brand)  {
-          echo '<div class="col-lg-3 col-md-6 py-3"><div class="our-brands__block"><div class="our-brands__block--inner bg-white">';
+          echo '<div class="col-lg-3 col-md-6 py-md-3"><div class="our-brands__block"><div class="our-brands__block--inner bg-white">';
 
           // Title
           echo '<h4>' . esc_html($term->name) . '</h4>';

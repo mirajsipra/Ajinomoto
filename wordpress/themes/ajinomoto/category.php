@@ -8,11 +8,6 @@
             <div class="container">
                 <div class="content-block text-white">
                     <h1><?php single_term_title(); ?></h1>
-                    
-                    <div class="btn-wrapper">
-                        <a href="#" class="btn btn-white">Get in Touch</a>
-                        <a href="#" class="btn btn-outline-white">View Products</a>
-                    </div>
                 </div>
             </div>
         </div>

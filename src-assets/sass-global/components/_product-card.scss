@@ -2,7 +2,7 @@
   height: 100%;
   padding: 45px 0;
 
-  @include media-breakpoint-down(lg){
+  @include media-breakpoint-down(lg) {
     padding: 32px 0;
   }
 
@@ -33,6 +33,33 @@
       .image-ratio {
         >img {
           object-fit: contain;
+          transition: .2s all ease;
+
+          &.product-thumbnail--2 {
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+          }
+        }
+      }
+    }
+
+    &:hover {
+      .product-thumbnail {
+        .image-ratio {
+          &>img {
+            &.product-thumbnail--1 {
+              visibility: hidden;
+              opacity: 0;
+              pointer-events: none;
+            }
+
+            &.product-thumbnail--2 {
+              visibility: visible;
+              opacity: 1;
+              pointer-events: all;
+            }
+          }
         }
       }
     }

@@ -51,7 +51,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
               }
 
               if ($term->name) {
-                echo '<div class="text-wrapper mt-3 pt-2"><p>View All ' . esc_html($term->name) . '</p></div>';
+                echo '<div class="text-wrapper mt-md-3 pt-2"><p>View All ' . esc_html($term->name) . '</p></div>';
               }
 
             echo '</a></div></div>';
