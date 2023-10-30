@@ -48,6 +48,8 @@
     margin-top: 73px;
 
     @include media-breakpoint-down(md) {
+      margin: 0;
+
       .container {
         padding: 0;
       }

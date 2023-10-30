@@ -16,7 +16,7 @@
 
 <?php if($text_max_width): ?><span class="text-max-width inline-block"><?php endif; ?>
 
-<?php 
+  <?php 
   if(get_field('mode') == 'simple') {
     echo get_field('header'); 
   } 
@@ -25,7 +25,7 @@
   } 
 ?>
 
-<?php if($text_max_width): ?></span><?php endif; ?>
+  <?php if($text_max_width): ?></span><?php endif; ?>
 
 <?php
   endif;

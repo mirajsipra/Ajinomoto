@@ -43,7 +43,8 @@ $query = new WP_Query($args);
                     <?php if (has_post_thumbnail()): ?>
                     <div class="product-thumbnail bg-light">
                         <div class="image-ratio image-ratio--square image-ratio--contain">
-                        <?php echo wp_get_attachment_image(get_post_thumbnail_id(), 'full', false, ['class' => 'full']); ?>
+                            <?php echo wp_get_attachment_image(get_post_thumbnail_id(), 'full', false, ['class' => 'full product-thumbnail--1']); ?>
+                           <img class="product-thumbnail--2" src="<?php echo get_template_directory_uri(); ?>./assets/img/product-thumbnail-4.png" alt="">
                         </div>
                     </div>
                     <?php endif; ?>

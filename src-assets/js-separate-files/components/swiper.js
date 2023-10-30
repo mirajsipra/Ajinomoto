@@ -43,6 +43,10 @@ const heroSwiper = new Swiper(".hero-caption .swiper", {
     by: 'slide',
     control: heroBgSwiper,
   },
+  autoplay: {
+    delay: 2000,
+    disableOnInteraction: false,
+  },
 });
 
 var collectionSwiper = new Swiper(".collections-swiper .swiper-init", {
@@ -183,10 +187,10 @@ var productUsageSwiper = new Swiper(".product-how-to-use .product-usage-swiper",
 
 //  Brand Story: brand-story.html
 var brandStory = new Swiper(".brandStory", {
+  modules: [Autoplay],
   slidesPerView: 1.15,
   spaceBetween: 16,
   grabCursor: true,
-
   breakpoints: {
     768: {
       slidesPerView: 2,
@@ -197,6 +201,10 @@ var brandStory = new Swiper(".brandStory", {
     1200: {
       slidesPerView: 4,
     },
+  },
+  autoplay: {
+    delay: 2000,
+    disableOnInteraction: false,
   },
 });
 

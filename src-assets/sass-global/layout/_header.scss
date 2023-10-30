@@ -15,7 +15,8 @@
 
   .page-home &,
   .page-brand &,
-  .transparent-header & {
+  .transparent-header &,
+  .page-food-services & {
     position: fixed;
     left: 0;
     box-shadow: none;
@@ -28,8 +29,13 @@
   }
 
   .page-brand &,
-  .transparent-header & {
+  .transparent-header &,
+  .page-food-services & {
     background-color: rgba(0, 0, 0, .3);
+
+    @include media-breakpoint-down(md) {
+      background-color: transparent;
+    }
   }
 
   .menu-opened &,
@@ -40,7 +46,7 @@
 
   .site-logo {
     @include media-breakpoint-up(xxl) {
-        padding-left: 40px !important;
+      padding-left: 40px !important;
     }
 
     img {
@@ -132,7 +138,7 @@
     @include media-breakpoint-down(lg) {
       display: flex !important;
       opacity: 1 !important;
-      height: 100vh !important;
+      height: var(--doc-height) !important;
       width: 100% !important;
       position: fixed;
       top: 0;
@@ -142,8 +148,7 @@
       overflow-x: hidden;
       overflow-y: scroll;
       background-color: $white;
-      min-height: 100vh;
-      padding: var(--header-height) 20px 0;
+      padding: 20px;
       color: $dim_black;
       align-items: unset;
     }
@@ -190,7 +195,7 @@
             font-size: 32px;
             font-weight: 500;
             line-height: 1;
-            padding: 18px 0 22px;
+            padding: 20px 0;
           }
 
           &::after {
@@ -221,26 +226,14 @@
         }
 
         .dropdown-toggle {
-          @include media-breakpoint-up(lg) {
-            &::before {
-              content: '';
-              position: absolute;
-              left: 0;
-              top: 0;
-              bottom: -11px;
-              width: 100%;
-              pointer-events: none;
-            }
-          }
-
           @include media-breakpoint-down(lg) {
-            border: 0;
-            background: transparent;
-            box-shadow: none;
-            display: block;
-            line-height: 0;
-            font-size: 0;
-            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+
+            svg {
+              margin-left: 16px;
+              margin-bottom: -2px;
+            }
           }
 
           &[aria-expanded="true"] {

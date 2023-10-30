@@ -123,6 +123,14 @@
         }
       }
     }
+
+    &--3 {
+      .image-ratio {
+        img {
+          object-fit: contain;
+        }
+      }
+    }
   }
 }
 
@@ -138,6 +146,12 @@
           bottom: unset;
           right: unset;
           max-width: 100%;
+        }
+      }
+
+      &--3 {
+        @include media-breakpoint-down(md) {
+          margin: 0 -22px;
         }
       }
     }

@@ -44,3 +44,11 @@ window.addEventListener('resize', function (e) {
   setHeaderHeight();
 });
 
+const documentHeight = () => {
+    document.documentElement.style.setProperty('--doc-height', `${window.innerHeight}px`);
+};
+
+window.addEventListener('load', documentHeight);
+window.addEventListener('resize', documentHeight);
+window.addEventListener('orientationchange', documentHeight);
+documentHeight();
