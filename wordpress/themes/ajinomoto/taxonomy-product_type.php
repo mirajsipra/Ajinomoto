@@ -18,9 +18,15 @@ $query = new WP_Query($args);
 ?>
 <section class="hero-brand">
     <div class="hero-brand-wrapper">
+        <?php if ($term_banner = get_field('banner_image', $term)) : ?>
+        <div class="hero-image">
+            <?php echo wp_get_attachment_image($term_banner, 'full', false, ['class'=> 'full']) ; ?>
+        </div>
+        <?php else : ?>
         <div class="hero-image">
             <img src="<?php echo get_template_directory_uri(); ?>/assets/img/brand-page.png" alt="">
         </div>
+        <?php endif ; ?>
         <div class="hero-caption">
             <div class="container">
                 <div class="content-block text-white">
