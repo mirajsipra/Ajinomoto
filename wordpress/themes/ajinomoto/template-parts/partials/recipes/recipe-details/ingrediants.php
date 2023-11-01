@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   cookModeCheckbox.addEventListener("change", function () {
     if (this.checked) {
-      noSleep.enable(); /
+      noSleep.enable();
     } else {
       noSleep.disable(); 
     }
