@@ -52,7 +52,7 @@ $args = array(
 
               $taxonomies = get_object_taxonomies($product->post_type);
               if (!empty($taxonomies)) {
-                $product_taxonomy = $taxonomies;
+                $product_taxonomy = $taxonomies[0];
 
                 // Get the terms associated with the current product
                 $product_terms = wp_get_post_terms($product->ID, $product_taxonomy);
@@ -139,7 +139,7 @@ $args = array(
 
               $taxonomies = get_object_taxonomies($product->post_type);
               if (!empty($taxonomies)) {
-                $product_taxonomy = $taxonomies;
+                $product_taxonomy = $taxonomies[0];
 
                 // Get the terms associated with the current product
                 $product_terms = wp_get_post_terms($product->ID, $product_taxonomy);

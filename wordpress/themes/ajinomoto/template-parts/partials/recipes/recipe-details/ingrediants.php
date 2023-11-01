@@ -7,6 +7,7 @@ if (!empty($ingredients)) :
   $product = $ingredients['product'];
   $background = $ingredients['background'];
 ?>
+<script src="https://cdn.rawgit.com/richtr/NoSleep.js/v0.7.1/dist/NoSleep.min.js"></script>
 
 <section class="ingredients">
   <?php if ($background) : ?>
@@ -29,12 +30,10 @@ if (!empty($ingredients)) :
         <div class="col-lg-4">
           <div class="ingredients-description text-white"><?php echo $description ?></div>
           <div class="cook-mode d-md-none">
-            <form action="">
               <div class="form-check">
-                <input type="checkbox">
-                <label for="">Cook Mode</label>
+                <input id="cookmode" type="checkbox">
+                <label for=""><?php echo __('Cook Mode', 'ajinomoto'); ?></label>
               </div>
-            </form>
           </div>
         </div>
         <?php endif; ?>
@@ -52,7 +51,7 @@ if (!empty($ingredients)) :
               <h5><?php echo get_the_title($product) ?></h5>
             </div>
             <div class="btn-wrapper">
-              <a href="<?php echo get_permalink($product) ?>" class="btn btn-black">View Product</a>
+              <a href="<?php echo get_permalink($product) ?>" class="btn btn-black"><?php echo __('View Prodcut', 'ajinomoto'); ?></a>
             </div>
           </div>
         </div>
@@ -62,3 +61,17 @@ if (!empty($ingredients)) :
   </div>
 </section>
 <?php endif; ?>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const cookModeCheckbox = document.getElementById("cookmode");
+  const noSleep = new NoSleep();
+
+  cookModeCheckbox.addEventListener("change", function () {
+    if (this.checked) {
+      noSleep.enable(); /
+    } else {
+      noSleep.disable(); 
+    }
+  });
+});
+</script>

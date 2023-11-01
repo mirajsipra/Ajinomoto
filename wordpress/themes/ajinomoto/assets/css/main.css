@@ -9016,9 +9016,6 @@ img {
   .title-block .h6 {
     font-family: "Retail Demo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
-a {
-  cursor: url(../img/cursor-100.png), auto !important; }
-
 .main-title {
   padding: 175px 0 46px; }
   @media (max-width: 991.98px) {

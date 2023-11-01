@@ -3,20 +3,20 @@
 function recipe_post_type()
 {
   $labels = array(
-    'name' => __('Recipes', 'lom'),
-    'name_admin_bar' => __('Recipe', 'lom'),
-    'menu_name' => __('Recipes', 'lom'),
-    'singular_name' => __('Recipe', 'lom'),
-    'add_new' => __('Add New', 'Recipe', 'lom'),
-    'add_new_item' => __('Add New Recipe', 'lom'),
-    'new_item' => __('New', 'Recipe', 'lom'),
-    'edit_item' => __('Edit Recipe', 'lom'),
-    'view_items' => __('View Recipes', 'lom'),
-    'view_item' => __('View Recipe', 'lom'),
-    'search_items' => __('Search Recipe', 'lom'),
-    'all_items' => __('All Recipes', 'lom'),
-    'not_found' => __('No Recipe found', 'lom'),
-    'not_found_in_trash' => __('No Recipe found in trash', 'lom'),
+    'name' => __('Recipes', 'ajinomot'),
+    'name_admin_bar' => __('Recipe', 'ajinomot'),
+    'menu_name' => __('Recipes', 'ajinomot'),
+    'singular_name' => __('Recipe', 'ajinomot'),
+    'add_new' => __('Add New', 'Recipe', 'ajinomot'),
+    'add_new_item' => __('Add New Recipe', 'ajinomot'),
+    'new_item' => __('New', 'Recipe', 'ajinomot'),
+    'edit_item' => __('Edit Recipe', 'ajinomot'),
+    'view_items' => __('View Recipes', 'ajinomot'),
+    'view_item' => __('View Recipe', 'ajinomot'),
+    'search_items' => __('Search Recipe', 'ajinomot'),
+    'all_items' => __('All Recipes', 'ajinomot'),
+    'not_found' => __('No Recipe found', 'ajinomot'),
+    'not_found_in_trash' => __('No Recipe found in trash', 'ajinomot'),
   );
 
   $ags = array(
