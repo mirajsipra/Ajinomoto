@@ -11210,10 +11210,10 @@ section.blog {
           right: -9px; } }
   .filters-tab__content input:checked + .filter-block .filter-block__inner .filter-meta h6, .filters-tab__content input:checked + .filter-block .filter-block__inner .filter-meta .h6 {
     color: #C92828; }
-  .filters-tab .filters-tab--product_brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper {
+  .filters-tab .filters-tab--product_brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper, .filters-tab .filters-tab--food_brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper {
     background: #fff;
     border: 1px solid #D9C39C; }
-    .filters-tab .filters-tab--product_brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper img {
+    .filters-tab .filters-tab--product_brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper img, .filters-tab .filters-tab--food_brand .filters-tab__content .filter-block .filter-block__inner .image-wrapper img {
       object-fit: contain; }
 
 .get-in-touch {
