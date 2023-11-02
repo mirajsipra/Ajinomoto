@@ -249,6 +249,25 @@
               }
             }
           }
+
+          &::before {
+            content: '';
+            display: block;
+            position: absolute;
+            width: 100%;
+            bottom: -17px;
+            left: 0;
+            height: 66px;
+            pointer-events: none;
+
+            @include media-breakpoint-down(lg){
+                display: none;
+            }
+          }
+
+          &::hover {
+            pointer-events: all;
+          }
         }
       }
 

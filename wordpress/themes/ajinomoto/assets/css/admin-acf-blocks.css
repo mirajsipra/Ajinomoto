@@ -9108,6 +9108,20 @@
     @media (min-width: 992px) {
       .acf-block-preview .site-header .navbar-nav-wrapper .navbar-nav .nav-item .dropdown-toggle[aria-expanded="true"]::after {
         width: 100%; } }
+  .acf-block-preview .site-header .navbar-nav-wrapper .navbar-nav .nav-item .dropdown-toggle::before {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 100%;
+    bottom: -17px;
+    left: 0;
+    height: 66px;
+    pointer-events: none; }
+    @media (max-width: 991.98px) {
+      .acf-block-preview .site-header .navbar-nav-wrapper .navbar-nav .nav-item .dropdown-toggle::before {
+        display: none; } }
+  .acf-block-preview .site-header .navbar-nav-wrapper .navbar-nav .nav-item .dropdown-toggle::hover {
+    pointer-events: all; }
   @media (max-width: 991.98px) {
     .acf-block-preview .site-header .navbar-nav-wrapper .navbar-nav .dropdown .dropdown-menu {
       position: absolute;

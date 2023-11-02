@@ -248,7 +248,7 @@ if ($products->have_posts()):
                         <?php
                           $gallery = get_field('description_gallery', get_the_ID());
                           if (!empty($gallery)) {
-                            $thirdImage = wp_get_attachment_image($gallery[2], 'full', false, ['class' => 'full product-thumbnail--2']);
+                            $thirdImage = wp_get_attachment_image($gallery[1], 'full', false, ['class' => 'full product-thumbnail--2']);
                             echo $thirdImage;
                           }
                         ?>
