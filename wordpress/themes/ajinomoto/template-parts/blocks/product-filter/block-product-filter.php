@@ -246,13 +246,14 @@ if ($products->have_posts()):
                            <?php 
                             $gallery = get_field('description_gallery', get_the_ID());
                              echo wp_get_attachment_image(get_post_thumbnail_id(), 'full', false, ['class' => 'full product-thumbnail--1']);
-                             // Hover Image
-                             if (!empty($gallery)) {
-                              $firstImage = wp_get_attachment_image($gallery[0], 'full', false, ['class' => 'full product-thumbnail--2']);
-                              echo $firstImage;
-                             }
                             ?>
                         </div>
+                        <?php
+                            if (!empty($gallery)) {
+                              $firstImage = wp_get_attachment_image($gallery[0], 'full', false, ['class' => 'full product-thumbnail--2']);
+                              echo $firstImage;
+                            }
+                        ?>
                     </div>
                     <?php endif; ?>
                     <div class="product-meta text-center">

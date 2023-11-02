@@ -15,27 +15,44 @@ $args = array(
 
 $query = new WP_Query($args); 
 
+$term_name = $term->name;
+$term_description = $term->description;
 ?>
+
+<?php if ($term_banner = get_field('banner_image', $term)) : ?>
+<!-- Banner With Image -->
 <section class="hero-brand">
     <div class="hero-brand-wrapper">
-        <?php if ($term_banner = get_field('banner_image', $term)) : ?>
         <div class="hero-image">
             <?php echo wp_get_attachment_image($term_banner, 'full', false, ['class'=> 'full']) ; ?>
         </div>
-        <?php else : ?>
-        <div class="hero-image">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/brand-page.png" alt="">
-        </div>
-        <?php endif ; ?>
+        <?php if ($term_name || $term_description): ?>
         <div class="hero-caption">
             <div class="container">
                 <div class="content-block text-white">
-                    <h1><?php echo $term->name; ?></h1>
-                    <p><?php echo $term->description; ?></p>
+                    <h1><?php echo $term_name; ?></h1>
+                    <p><?php echo $term_description; ?></p>
                 </div>
             </div>
         </div>
+        <?php endif; ?>
 </section>
+<?php else : ?>
+<!-- Simple Title -->
+<section class="main-title">
+    <div class="container">
+        <?php if ($term_name || $term_description): ?>
+            <div class="title-block text-center mx-auto">
+              <h2><?php echo $term_name; ?></h2>
+              <!-- Descrripton -->
+              <?php if ($term_description) : ?>
+                <p class="mt-3 mt-lg-4"><?php echo $term_description; ?></p>
+              <?php endif; ?>
+            </div>
+        <?php endif; ?>
+    </div>
+</section>
+<?php endif; ?>
 
 <?php if ($query->have_posts()) :  ?>
 <section class="collections-all">
@@ -52,13 +69,14 @@ $query = new WP_Query($args);
                            <?php 
                             $gallery = get_field('description_gallery', get_the_ID());
                              echo wp_get_attachment_image(get_post_thumbnail_id(), 'full', false, ['class' => 'full product-thumbnail--1']);
-                             // Hover Image
-                             if (!empty($gallery)) {
-                              $firstImage = wp_get_attachment_image($gallery[0], 'full', false, ['class' => 'full product-thumbnail--2']);
-                              echo $firstImage;
-                             }
                             ?>
                         </div>
+                        <?php
+                            if (!empty($gallery)) {
+                              $firstImage = wp_get_attachment_image($gallery[0], 'full', false, ['class' => 'full product-thumbnail--2']);
+                              echo $firstImage;
+                            }
+                        ?>
                     </div>
                     <?php endif; ?>
                     <div class="product-meta text-center">
