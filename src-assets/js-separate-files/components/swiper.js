@@ -14,14 +14,14 @@ import {
 const heroBgSwiper = new Swiper(".hero-bg-swiper .swiper", {
   modules: [Pagination, Autoplay, EffectFade, EffectCards],
   speed: 1000,
-  loop: true,
+//   loop: true,
   slidesPerView: "auto",
   effect: 'fade',
   fadeEffect: {
     crossFade: true
   },
   autoplay: {
-    delay: 2000,
+    delay: 3000,
     disableOnInteraction: false,
   },
 });
@@ -29,10 +29,10 @@ const heroBgSwiper = new Swiper(".hero-bg-swiper .swiper", {
 const heroSwiper = new Swiper(".hero-caption .swiper", {
   modules: [Pagination, Autoplay, EffectFade, Controller],
   speed: 1000,
-  loop: true,
+//   loop: true,
   slidesPerView: "auto",
   effect: 'fade',
-  grabCursor: true,
+//   grabCursor: true,
   fadeEffect: {
     crossFade: true
   },
@@ -45,7 +45,7 @@ const heroSwiper = new Swiper(".hero-caption .swiper", {
     control: heroBgSwiper,
   },
   autoplay: {
-    delay: 2000,
+    delay: 3000,
     disableOnInteraction: false,
   },
 });

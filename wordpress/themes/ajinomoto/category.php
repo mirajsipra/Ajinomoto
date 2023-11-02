@@ -19,10 +19,8 @@
                 <?php single_cat_title(); ?>
             </h2>
         </div>
-
         <?php
         echo '<div class="blog--isotope-wrapper">';
-
         // Post
         if (have_posts()):
             echo '<div class="blog-wrapper"><div class="grid">';
