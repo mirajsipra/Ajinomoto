@@ -57,7 +57,7 @@
                     "label": "Product Size",
                     "name": "product_size",
                     "aria-label": "",
-                    "type": "text",
+                    "type": "repeater",
                     "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
@@ -66,11 +66,54 @@
                         "class": "",
                         "id": ""
                     },
-                    "default_value": "",
-                    "maxlength": "",
-                    "placeholder": "12 oz",
-                    "prepend": "",
-                    "append": ""
+                    "layout": "table",
+                    "pagination": 0,
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "",
+                    "button_label": "Add Row",
+                    "rows_per_page": 20,
+                    "sub_fields": [
+                        {
+                            "key": "field_6544d4028f345",
+                            "label": "Size",
+                            "name": "size",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_65311bd1cf168"
+                        },
+                        {
+                            "key": "field_6544d4158f346",
+                            "label": "Product Url",
+                            "name": "product_url",
+                            "aria-label": "",
+                            "type": "url",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "parent_repeater": "field_65311bd1cf168"
+                        }
+                    ]
                 },
                 {
                     "key": "field_652415cb833b7",
@@ -858,5 +901,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1698245748
+    "modified": 1699009592
 }

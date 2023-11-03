@@ -1,45 +1,4 @@
-<?php
 
-// Product Size
-$current_product_id = get_the_ID();
-$current_product_size = get_field('description_product_size', $current_product_id);
-$product_type = 'product_type';
-$product_brand = 'product_brand';
-$product_type_terms = get_the_terms($current_product_id, $product_type);
-$product_brand_terms = get_the_terms($current_product_id, $product_brand);
-
-if (empty($product_brand_terms) && empty($product_type_terms)) {
-  return;
-}
-
-// Query for other products with the size
-$args = array(
-  'post_type' => 'product',
-  'posts_per_page' => -1,
-  'meta_query' => [
-    [
-      'key' => 'description_product_size',
-      'value' => $current_product_size,
-      'compare' => '!='
-    ]
-  ],
-
-  'tax_query' => [
-    'relation' => 'OR',
-    [
-      'taxonomy' => $product_type,
-      'field' => 'id',
-      'terms' => wp_list_pluck($product_type_terms, 'term_id'),
-    ],
-    [
-      'taxonomy' => $product_brand,
-      'field' => 'id',
-      'terms' => wp_list_pluck($product_brand_terms, 'term_id'),
-    ],
-  ],
-
-);
-?>
 <section class="product-detail">
   <div class="row height-100 g-0">
     <div class="col-lg-6">
@@ -156,39 +115,39 @@ $args = array(
               }
             }
             ?>
-
           <div class="product-title d-none d-lg-block">
             <h1 class="font-retail">
               <?php the_title(); ?>
             </h1>
           </div>
-
           <?php
-
-          $related_products_size = new WP_Query($args);
-          if ($related_products_size->have_posts()) {
+          // Product Size
+          if (have_rows('description_product_size')) {
             echo '<div class="product-swatches">';
             echo '<div class="product-swatches__title"><h5 class="font-bold">' . __('Available Sizes:', 'ajinomoto') . '</h5></div>';
-
             echo '<div class="product-swatches__btns"><ul>';
-            if ($current_product_size) {
-              echo '<li><div class="form-radio"><input type="radio" name="size" id="size-1" checked="">';
-              echo '<label for="size-' . $current_product_id . '">' . $current_product_size . '</label>';
-              echo '</div></li>';
-            }
-          
-            while ($related_products_size->have_posts()) {
-              $related_products_size->the_post();
-              $product_size = get_field('description_product_size', get_the_ID());
-               if ($product_size) {
+            while (have_rows('description_product_size')) { 
+              the_row();
+
+              $product_size = get_sub_field('size');
+              $product_link = get_sub_field('product_url');
+              $product_id = get_the_ID();
+              $permalink = get_permalink($product_id);
+
+              $checked = '';
+              if ($permalink == $product_link) { 
+                $checked = '<input type="radio" checked="">';
+              }
+
+              if ($product_size) {
                 echo '<li><div class="form-radio">';
-                echo '<a href="' . get_the_permalink(get_the_ID()) . '">';
-                echo '<label for="size-' . get_the_ID() . '">' . $product_size . '</label>'; // Assuming the product title contains the size
+                echo '<a href="' . esc_url($product_link) . '">';
+                echo '' . $checked. '<label for="size-' . $product_size . '">' . $product_size . '</label>'; 
                 echo '</a></div></li>';
               }
+              
             }
             echo '</ul></div></div>';
-            wp_reset_postdata();
           }
 
           // Button
