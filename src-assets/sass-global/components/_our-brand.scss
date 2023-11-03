@@ -131,9 +131,10 @@
     }
 
     &--2 {
-      max-width: 94%;
+      width: 94%;
       bottom: 0;
       left: -36%;
+      max-width: 1900px;
 
       @include media-breakpoint-down(xl) {
         // max: 60px;
