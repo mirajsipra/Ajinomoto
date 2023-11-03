@@ -14,7 +14,42 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
   if (!have_rows('hero_banner')) return;
   $video_output = $content_output = '';
   $counter = count(get_field('hero_banner'));
-  
+
+  while (have_rows('hero_banner')) {
+    the_row();
+
+    
+    $image = get_sub_field('image');
+    $video = get_sub_field('video');
+    $type = get_sub_field('type');
+    if ($type === 'video' && $video) {
+        $video_output .= '<div class="swiper-slide w-100 h-100"><div class="image-ratio image-ratio--16-9 h-100"><video loop autoplay muted playsinline>';
+        $video_output .= '<source src="' . $video . '" data-wf-ignore="true">';
+        $video_output .= '</video></div></div>';
+      } elseif($type === 'image' && $image) {
+        $video_output .= '<div class="swiper-slide w-100 h-100"><div class="image-ratio image-ratio--16-9 h-100">';
+        $video_output .= wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
+        $video_output .= '</div></div>';
+
+    }
+    
+
+    // Description Section
+    $content_output .= ' <div class="swiper-slide w-100"><div class="content-block text-white">';
+    if ($heading = get_sub_field('heading')) {
+      $content_output .= '<h1>' . $heading . '</h1>';
+    }
+    if ($description = get_sub_field('description')) {
+      $content_output .= '<p>' . $description . '</p>';
+    }
+    if ($button = get_sub_field('button')) {
+      $content_output .= '<div class="btn-wrapper">';
+      $content_output .= '<a href="' . $button['url'] . '" target="' . $button['target'] . '" class="btn btn-white">' . $button['title'] . '</a>';
+      $content_output .= '</div>';
+    }
+    $content_output .= '</div></div>';
+
+  }
   ?>
 
   <section class="hero">
@@ -22,42 +57,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
       <div class="swiper h-100">
         <div class="swiper-wrapper h-100">
           <?php
-
-          while (have_rows('hero_banner')) {
-            the_row();
-
-            if (get_sub_field('type') == 'video') {
-              if ($video = get_sub_field('video')) {
-                $video_output .= '<div class="swiper-slide w-100 h-100"><div class="image-ratio image-ratio--16-9 h-100"><video loop autoplay muted playsinline>';
-                $video_output .= '<source src="' . $video . '" data-wf-ignore="true">';
-                $video_output .= '</video></div></div>';
-              }
-            } else {
-              if ($image = get_sub_field('image')) {
-                $video_output .= '<div class="swiper-slide w-100 h-100"><div class="image-ratio image-ratio--16-9 h-100">';
-                $video_output .= wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
-                $video_output .= '</div></div>';
-              }
-            }
-            // Video
-            echo $video_output;
-
-            // Description Section
-            $content_output .= ' <div class="swiper-slide w-100"><div class="content-block text-white">';
-            if ($heading = get_sub_field('heading')) {
-              $content_output .= '<h1>' . $heading . '</h1>';
-            }
-            if ($description = get_sub_field('description')) {
-              $content_output .= '<p>' . $description . '</p>';
-            }
-            if ($button = get_sub_field('button')) {
-              $content_output .= '<div class="btn-wrapper">';
-              $content_output .= '<a href="' . $button['url'] . '" target="' . $button['target'] . '" class="btn btn-white">' . $button['title'] . '</a>';
-              $content_output .= '</div>';
-            }
-            $content_output .= '</div></div>';
-
-          }
+echo $video_output; 
           ?>
 
         </div>
