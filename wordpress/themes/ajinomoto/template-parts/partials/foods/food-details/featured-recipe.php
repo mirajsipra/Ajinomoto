@@ -28,13 +28,15 @@ if ( !empty( $featured_recipes_group ) && !$featured_recipes_group['hide_section
             <div class="featured-recipes__card">
               <!-- Featured Image -->
               <?php if (has_post_thumbnail($recipe)) : ?>
+              <a href="<?php echo get_the_permalink($recipe); ?>">
               <div class="image-wrapper">
                 <div class="image-ratio image-ratio--square">
                   <?php echo wp_get_attachment_image(get_post_thumbnail_id($recipe), 'full', false, ['class' => 'full']); ?>
                 </div>
               </div>
+              </a>
               <?php endif; ?>
-
+              
               <div class="featured-meta text-white">
               <h4 class="fw-bold pb-lg-4 pb-2"><a href="<?php echo esc_url(get_permalink($recipe)); ?>"><?php echo get_the_title($recipe); ?></a></h4>
                 <?php

@@ -1,7 +1,7 @@
 .brand-detail {
   position: relative;
   padding: 205px 0;
-  overflow: hidden;
+  overflow-x: clip;
 
   @include media-breakpoint-down(xxl) {
     padding: 150px 0;
