@@ -73,7 +73,7 @@ class Header_Nav_Menu extends Walker_Nav_Menu {
                HTML;
             }
 
-            if ($this->parent_title == 'Food Services'){
+            if ($this->parent_title == 'Food Service'){
                 $output .= <<<HTML
                 <div class="btn-wrapper text-center text-lg-start mt-5">
                     <a href="{$this->parent_url}" class="btn btn-secondary">

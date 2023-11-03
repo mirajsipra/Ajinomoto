@@ -57,6 +57,33 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             echo '</a></div></div>';
             }
             }
+            foreach ($types as $type) {
+                $term_id = $type['type'];
+                $badge = $type['badge'];
+                $term = get_term($term_id);
+                $image = get_field('term_image', $term);
+                $term_link = get_term_link( $term );
+  
+              if (!empty($term)) {
+              echo '<div class="swiper-slide"><div class="collection-card has-badge"><a href="' . esc_url($term_link) . '" class="collection-card__inner d-block">';
+                  
+                if ($badge) {
+                  echo '<span class="badge">' . $badge . '</span>';
+                }
+  
+                if ($image) {
+                  echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square">';
+                  echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
+                  echo '</div></div>';
+                }
+  
+                if ($term->name) {
+                  echo '<div class="text-wrapper mt-md-3 pt-2"><p>View All ' . esc_html($term->name) . '</p></div>';
+                }
+  
+              echo '</a></div></div>';
+              }
+              }
             ?>
             </div>
         </div>

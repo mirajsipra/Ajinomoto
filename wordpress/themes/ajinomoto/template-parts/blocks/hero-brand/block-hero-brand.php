@@ -33,15 +33,23 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         echo '<p>' . $description . '</p>';
       }
 
-      if ($button = get_field('button')) {
-
-        $type = get_field('button_type');
-        $target = ($button['target']) ? 'target="_blank"' : '';
-
+       // Button
+       if (have_rows('button')){
         echo '<div class="btn-wrapper">';
-        echo '<a href="' . $button['url'] . '" class="btn ' . $type . '" ' . $target . '>' . $button['title'] . '</a>';
+        while(have_rows('button')){
+          the_row();
+
+          $button = get_sub_field('link');
+          $type = get_sub_field('type');
+
+          if ($button) {
+            $target = ($button['target']) ? 'target="_blank"' : '';
+            echo '<a href="' . $button['url'] . '" class="btn ' . $type . '" ' . $target . '>' . $button['title'] . '</a>';
+          }
+        }
         echo '</div>';
       }
+
       echo '</div></div></div>';
       ?>
 

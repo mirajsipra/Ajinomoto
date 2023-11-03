@@ -243,15 +243,8 @@ if ($products->have_posts()):
                 <?php if (has_post_thumbnail()): ?>
                     <div class="product-thumbnail bg-light">
                         <div class="image-ratio image-ratio--square image-ratio--contain">
-                          <?php echo wp_get_attachment_image(get_post_thumbnail_id(), 'full', false, ['class' => 'full product-thumbnail--1']); ?>
+                          <?php echo wp_get_attachment_image(get_post_thumbnail_id(), 'full', false, ['class' => 'full']); ?>
                         </div>
-                        <?php
-                          $gallery = get_field('description_gallery', get_the_ID());
-                          if (!empty($gallery)) {
-                            $thirdImage = wp_get_attachment_image($gallery[1], 'full', false, ['class' => 'full product-thumbnail--2']);
-                            echo $thirdImage;
-                          }
-                        ?>
                     </div>
                     <?php endif; ?>
                     <div class="product-meta text-center">

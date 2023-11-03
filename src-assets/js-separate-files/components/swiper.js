@@ -12,27 +12,22 @@ import {
 } from 'swiper/modules';
 
 const heroBgSwiper = new Swiper(".hero-bg-swiper .swiper", {
-  modules: [Pagination, Autoplay, EffectFade, EffectCards],
+  modules: [Pagination, EffectFade, EffectCards],
   speed: 1000,
-//   loop: true,
+  loop: true,
   slidesPerView: "auto",
   effect: 'fade',
   fadeEffect: {
     crossFade: true
   },
-  autoplay: {
-    delay: 3000,
-    disableOnInteraction: false,
-  },
 });
 
 const heroSwiper = new Swiper(".hero-caption .swiper", {
-  modules: [Pagination, Autoplay, EffectFade, Controller],
+  modules: [Pagination, EffectFade, Controller, Autoplay],
   speed: 1000,
-//   loop: true,
+  loop: true,
   slidesPerView: "auto",
   effect: 'fade',
-//   grabCursor: true,
   fadeEffect: {
     crossFade: true
   },
@@ -47,13 +42,14 @@ const heroSwiper = new Swiper(".hero-caption .swiper", {
   autoplay: {
     delay: 3000,
     disableOnInteraction: false,
+    pauseOnMouseEnter: false
   },
 });
 
 var collectionSwiper = new Swiper(".collections-swiper .swiper-init", {
   slidesPerView: 'auto',
-  // loop: true,
   grabCursor: true,
+  // loop: true,
 });
 
 function showImages(index) {
