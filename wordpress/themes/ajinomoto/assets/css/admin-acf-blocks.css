@@ -11988,6 +11988,8 @@
           left: 0;
           transform: none;
           padding: 24px 20px 0; } }
+      .acf-block-preview .product-detail__swiper .product-detail__thumbs-nav .swiper-wrapper {
+        justify-content: center; }
       .acf-block-preview .product-detail__swiper .product-detail__thumbs-nav .swiper-slide {
         width: 100%;
         max-width: 50px;
