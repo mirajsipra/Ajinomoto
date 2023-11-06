@@ -37,9 +37,9 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
             <div class="featured-recipes__card">
             <?php
             if (has_post_thumbnail($recipe_id)) {
-              echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square"><a href="' . get_the_permalink($recipe_id) . '">';
+              echo '<a href="' . get_the_permalink($recipe_id) . '" class="image-wrapper d-block"><div class="image-ratio image-ratio--square">';
               echo wp_get_attachment_image(get_post_thumbnail_id($recipe_id), 'full', false, ['class' => 'full']);
-              echo '</a></div></div>';
+              echo '</div></a>';
             }
 
             echo '<div class="featured-meta text-white">';

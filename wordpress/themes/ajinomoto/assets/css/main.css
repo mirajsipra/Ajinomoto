@@ -12131,6 +12131,9 @@ section.blog {
   padding: 160px 0 200px;
   background: #C92828;
   color: #fff; }
+  @media only screen and (min-width: 1921px) {
+    .our-brand {
+      padding: 250px 0 200px; } }
   @media (max-width: 1399.98px) {
     .our-brand {
       overflow: hidden; } }
@@ -12227,6 +12230,9 @@ section.blog {
       @media (max-width: 767.98px) {
         .our-brand__bg--2 {
           bottom: 60px; } }
+      @media only screen and (min-width: 1921px) {
+        .our-brand__bg--2 {
+          max-width: 2000px; } }
       .our-brand__bg--2 .image-ratio {
         padding-top: 87.8%; }
 
@@ -12466,6 +12472,8 @@ section.blog {
           left: 0;
           transform: none;
           padding: 24px 20px 0; } }
+      .product-detail__swiper .product-detail__thumbs-nav .swiper-wrapper {
+        justify-content: center; }
       .product-detail__swiper .product-detail__thumbs-nav .swiper-slide {
         width: 100%;
         max-width: 50px;
@@ -13334,6 +13342,8 @@ section.blog {
     .recommended-products .container.absolute-center {
       position: static;
       transform: none; } }
+  .recommended-products .container-xl {
+    max-width: 100%; }
   .recommended-products .content-block {
     width: 100%;
     max-width: 355px;
@@ -13354,7 +13364,11 @@ section.blog {
       .recommended-products__slider {
         padding: 0 20px; } }
     .recommended-products__slider .swiper {
-      overflow: visible; }
+      overflow: visible;
+      margin-right: 5px; }
+      @media (max-width: 767.98px) {
+        .recommended-products__slider .swiper {
+          margin-right: 0; } }
       .recommended-products__slider .swiper .swiper-wrapper .swiper-slide {
         height: auto; }
   @media (max-width: 991.98px) {
