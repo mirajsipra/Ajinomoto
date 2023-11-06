@@ -13342,6 +13342,8 @@ section.blog {
     .recommended-products .container.absolute-center {
       position: static;
       transform: none; } }
+  .recommended-products .container-xl {
+    max-width: 100%; }
   .recommended-products .content-block {
     width: 100%;
     max-width: 355px;
@@ -13362,7 +13364,11 @@ section.blog {
       .recommended-products__slider {
         padding: 0 20px; } }
     .recommended-products__slider .swiper {
-      overflow: visible; }
+      overflow: visible;
+      margin-right: 5px; }
+      @media (max-width: 767.98px) {
+        .recommended-products__slider .swiper {
+          margin-right: 0; } }
       .recommended-products__slider .swiper .swiper-wrapper .swiper-slide {
         height: auto; }
   @media (max-width: 991.98px) {

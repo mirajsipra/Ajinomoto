@@ -22,6 +22,10 @@
     }
   }
 
+  .container-xl{
+    max-width: 100%;
+  }
+
   .content-block {
     width: 100%;
     max-width: 355px;
@@ -50,6 +54,11 @@
 
     .swiper {
       overflow: visible;
+      margin-right: 5px;
+
+      @include media-breakpoint-down(md){
+        margin-right: 0;
+      }
 
       .swiper-wrapper {
         .swiper-slide {

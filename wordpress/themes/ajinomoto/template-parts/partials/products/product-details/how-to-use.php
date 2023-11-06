@@ -89,6 +89,60 @@ if (!empty($how_to_use) && $how_to_use['show_section']):
                             }
                             echo '</div></div>';
                         }
+                        foreach ($posts as $post_id) {
+
+                            $image = $post_id['image'];
+                            $title = $post_id['title'];
+                            $description = $post_id['description'];
+
+                            echo '<div class="swiper-slide"><div class="product-use__card">';
+                            // Image
+                            if ($image) {
+                                echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square">';
+                                echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
+                                echo '</div></div>';
+                            }
+
+                            // Description
+                            if ($title || $description) {
+                                echo '<div class="content-block">';
+                                if ($title) {
+                                    echo '<h4>' . $title . '</h4>';
+                                }
+                                if ($description) {
+                                    echo '<p>' . $description . '</p>';
+                                }
+                                echo '</div>';
+                            }
+                            echo '</div></div>';
+                        }
+                        foreach ($posts as $post_id) {
+
+                            $image = $post_id['image'];
+                            $title = $post_id['title'];
+                            $description = $post_id['description'];
+
+                            echo '<div class="swiper-slide"><div class="product-use__card">';
+                            // Image
+                            if ($image) {
+                                echo '<div class="image-wrapper"><div class="image-ratio image-ratio--square">';
+                                echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
+                                echo '</div></div>';
+                            }
+
+                            // Description
+                            if ($title || $description) {
+                                echo '<div class="content-block">';
+                                if ($title) {
+                                    echo '<h4>' . $title . '</h4>';
+                                }
+                                if ($description) {
+                                    echo '<p>' . $description . '</p>';
+                                }
+                                echo '</div>';
+                            }
+                            echo '</div></div>';
+                        }
                         ?>
 
                     </div>

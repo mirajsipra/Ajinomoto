@@ -11656,6 +11656,9 @@
   padding: 160px 0 200px;
   background: #C92828;
   color: #fff; }
+  @media only screen and (min-width: 1921px) {
+    .acf-block-preview .our-brand {
+      padding: 250px 0 200px; } }
   @media (max-width: 1399.98px) {
     .acf-block-preview .our-brand {
       overflow: hidden; } }
@@ -11752,6 +11755,9 @@
       @media (max-width: 767.98px) {
         .acf-block-preview .our-brand__bg--2 {
           bottom: 60px; } }
+      @media only screen and (min-width: 1921px) {
+        .acf-block-preview .our-brand__bg--2 {
+          max-width: 2000px; } }
       .acf-block-preview .our-brand__bg--2 .image-ratio {
         padding-top: 87.8%; }
 
