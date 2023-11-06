@@ -12839,6 +12839,8 @@
     .acf-block-preview .recommended-products .container.absolute-center {
       position: static;
       transform: none; } }
+  .acf-block-preview .recommended-products .container-xl {
+    max-width: 100%; }
   .acf-block-preview .recommended-products .content-block {
     width: 100%;
     max-width: 355px;
@@ -12859,7 +12861,11 @@
       .acf-block-preview .recommended-products__slider {
         padding: 0 20px; } }
     .acf-block-preview .recommended-products__slider .swiper {
-      overflow: visible; }
+      overflow: visible;
+      margin-right: 5px; }
+      @media (max-width: 767.98px) {
+        .acf-block-preview .recommended-products__slider .swiper {
+          margin-right: 0; } }
       .acf-block-preview .recommended-products__slider .swiper .swiper-wrapper .swiper-slide {
         height: auto; }
   @media (max-width: 991.98px) {
