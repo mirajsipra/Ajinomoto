@@ -4,6 +4,10 @@
   background: $red;
   color: $white;
 
+  @media only screen and (min-width: 1921px) {
+    padding: 250px 0 200px;
+  }
+
   @include media-breakpoint-down(xxl) {
     overflow: hidden;
   }
@@ -142,6 +146,10 @@
 
       @include media-breakpoint-down(md) {
         bottom: 60px;
+      }
+
+      @media only screen and (min-width: 1921px) {
+        max-width: 2000px;
       }
 
       .image-ratio {
