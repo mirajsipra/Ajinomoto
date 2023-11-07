@@ -151,10 +151,10 @@
         },
         {
             "key": "field_6525987f72fd3",
-            "label": "Hide Pattern",
-            "name": "hide_pattern",
+            "label": "Pattern Image",
+            "name": "pattern_image",
             "aria-label": "",
-            "type": "true_false",
+            "type": "image",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -163,11 +163,16 @@
                 "class": "",
                 "id": ""
             },
-            "message": "",
-            "default_value": 0,
-            "ui_on_text": "",
-            "ui_off_text": "",
-            "ui": 1
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
         }
     ],
     "location": [
@@ -188,5 +193,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1696962795
+    "modified": 1699356801
 }
