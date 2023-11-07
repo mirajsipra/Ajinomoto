@@ -19,17 +19,23 @@
       color: inherit;
 
 
-      @include media-breakpoint-down(xxl){
+      @include media-breakpoint-down(xxl) {
         margin-bottom: 42px;
       }
 
-      @include media-breakpoint-down(lg){
+      @include media-breakpoint-down(lg) {
         margin-bottom: 32px;
       }
 
-      @include media-breakpoint-down(md){
+      @include media-breakpoint-down(md) {
         margin-bottom: 16px;
       }
+    }
+
+    h1,
+    h2,
+    p {
+      text-shadow: #00000057 1px 0 10px;
     }
   }
 
@@ -52,7 +58,7 @@
         bottom: -29.4%;
       }
 
-      @include media-breakpoint-down(md){
+      @include media-breakpoint-down(md) {
         max-width: 100%;
         bottom: -26%;
       }
