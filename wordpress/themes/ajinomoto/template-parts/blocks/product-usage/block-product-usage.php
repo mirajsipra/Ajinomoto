@@ -11,7 +11,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
   if (!empty($block['data']['block_preview_img']))
     echo '<img src="' . get_template_directory_uri() . '/assets/img/block-preview/' . $block['data']['block_preview_img'] . '" alt="">';
 
-  $hide_pattern = get_field('hide_pattern');
+  $pattern_image = get_field('pattern_image');
   $swiper_image_output = $swiper_content_output = '';
   $swiper_icon = get_field('product_usage');
 
@@ -104,10 +104,10 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
       </div>
     </div>
 
-    <?php if (!$hide_pattern): ?>
+    <?php if ($pattern_image): ?>
       <div class="product-usage__pattern">
         <div class="image-ratio image-ratio--square">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/img/usage-pattern.png" alt="">
+          <?php echo wp_get_attachment_image($pattern_image,'full', false, ['class'=> 'full']); ?>
         </div>
       </div>
     <?php endif; ?>
