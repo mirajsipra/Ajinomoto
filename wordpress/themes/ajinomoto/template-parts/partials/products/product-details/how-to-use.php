@@ -2,7 +2,7 @@
 $how_to_use = get_field('how_to_use');
 if (!empty($how_to_use) && $how_to_use['show_section']):
     $heading = $how_to_use['heading'];
-    $hide_pattern = $how_to_use['hide_pattern'];
+    $pattern_image = $how_to_use['pattern_image'];
     $posts = $how_to_use['how_to_use'];
     $counter = count($posts);
 
@@ -149,10 +149,10 @@ if (!empty($how_to_use) && $how_to_use['show_section']):
                 </div>
             </div>
 
-            <?php if (!$hide_pattern): ?>
+            <?php if ($pattern_image): ?>
                 <div class="product-bottom-image">
                     <div class="image-ratio image-ratio--square">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/img/spoon-img.png" alt="">
+                       <?php echo wp_get_attachment_image($pattern_image,'full', false, ['class'=> 'full']); ?>
                     </div>
                 </div>
             <?php endif; ?>

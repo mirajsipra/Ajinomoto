@@ -9,7 +9,7 @@
 
     .page-brand &,
     .transparent-header &,
-    .page-food-services &    {
+    .page-food-services & {
       min-height: 100vh;
 
       @include media-breakpoint-down(md) {
@@ -47,6 +47,12 @@
       .content-block {
         width: 100%;
         max-width: 705px;
+
+        h1,
+        h2,
+        p {
+          text-shadow: #000000 1px 0 10px;
+        }
 
         h1,
         h2,

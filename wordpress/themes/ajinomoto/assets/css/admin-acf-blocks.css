@@ -10972,6 +10972,8 @@
       @media (max-width: 767.98px) {
         .acf-block-preview .hero-about__text-content h1, .acf-block-preview .hero-about__text-content .h1 {
           margin-bottom: 16px; } }
+    .acf-block-preview .hero-about__text-content h1, .acf-block-preview .hero-about__text-content .h1, .acf-block-preview .hero-about__text-content h2, .acf-block-preview .hero-about__text-content .h2, .acf-block-preview .hero-about__text-content p {
+      text-shadow: #00000057 1px 0 10px; }
   .acf-block-preview .hero-about__bg {
     pointer-events: none; }
     .acf-block-preview .hero-about__bg .image-wrapper {
@@ -11034,6 +11036,8 @@
       .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block {
         width: 100%;
         max-width: 705px; }
+        .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block h1, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block .h1, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block h2, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block .h2, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block p {
+          text-shadow: #000000 1px 0 10px; }
         .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block h1, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block .h1, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block h2, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block .h2, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block h3, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block .h3, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block h4, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block .h4, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block h5, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block .h5, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block h6, .acf-block-preview .hero-brand .hero-brand-wrapper .hero-caption .content-block .h6 {
           margin-bottom: 42px; }
           @media (max-width: 767.98px) {
@@ -11053,6 +11057,7 @@
 .acf-block-preview .hero-inner-page {
   background-color: #C92828;
   position: relative;
+  overflow: hidden;
   padding: 130px 0; }
   @media (min-width: 1400px) {
     .acf-block-preview .hero-inner-page {
@@ -11124,6 +11129,8 @@
       @media (max-width: 767.98px) {
         .acf-block-preview .hero-inner-page .content-block h1, .acf-block-preview .hero-inner-page .content-block .h1 {
           margin-bottom: 16px; } }
+    .acf-block-preview .hero-inner-page .content-block h1, .acf-block-preview .hero-inner-page .content-block .h1, .acf-block-preview .hero-inner-page .content-block h2, .acf-block-preview .hero-inner-page .content-block .h2, .acf-block-preview .hero-inner-page .content-block p {
+      text-shadow: #000000 1px 0 10px; }
   .acf-block-preview .hero-inner-page__image {
     pointer-events: none;
     width: 100%; }

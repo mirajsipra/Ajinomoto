@@ -13,7 +13,8 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     $hide_filter = get_field('hide_filter');
   
   ?>
-
+  <!-- Block Id -->
+<div id ="<?php the_field('block_id'); ?>">
 <?php if ($heading = get_field('heading')) : ?>
 <section class="main-title">
     <div class="container">
@@ -227,6 +228,7 @@ if ($products->have_posts()):
 ?>
 <section class="collections-all">
   <div class="container">
+    <?php if (!$hide_filter) : ?>
     <div class="collections-all__top-row mb-4 mb-md-2">
       <div class="products-count">
         <p><?php echo $totalProducts . __(' Products', 'ajinomoto')  ?> </p>
@@ -235,6 +237,7 @@ if ($products->have_posts()):
         <a href="?clear_filters=1" class="btn btn-reset"><?php echo __('Clear All Filters X', 'ajinomoto'); ?></a>
       </div>
     </div>
+    <?php endif; ?>
     <div class="row gx-3">
     <?php while ($products->have_posts()): $products->the_post() ?>
         <div class="col-xxl-3 col-lg-4 col-6">
@@ -258,6 +261,7 @@ if ($products->have_posts()):
   </div>
 </section>
 
+</div>
 <?php
 else: ?>
 <section class="collections-all">

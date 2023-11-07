@@ -1,6 +1,7 @@
 .hero-inner-page {
   background-color: $red;
   position: relative;
+  overflow: hidden;
   padding: 130px 0;
 
   @include media-breakpoint-up(xxl) {
@@ -98,6 +99,12 @@
       @include media-breakpoint-down(md) {
         margin-bottom: 16px;
       }
+    }
+
+    h1,
+    h2,
+    p {
+      text-shadow: #000000 1px 0 10px;
     }
   }
 
