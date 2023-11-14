@@ -40,7 +40,7 @@ const heroSwiper = new Swiper(".hero-caption .swiper", {
     control: heroBgSwiper,
   },
   autoplay: {
-    delay: 3000,
+    delay: 5500,
     disableOnInteraction: false,
     pauseOnMouseEnter: false
   },
@@ -193,7 +193,7 @@ var brandStory = new Swiper(".brandStory", {
     },
   },
   autoplay: {
-    delay: 2000,
+    delay: 4000,
     disableOnInteraction: false,
   },
 });
