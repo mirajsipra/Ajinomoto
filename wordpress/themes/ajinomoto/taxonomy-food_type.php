@@ -4,6 +4,7 @@ get_header();
 $term = get_queried_object();
 $args = array(
     'post_type' => 'food',
+    'posts_per_page' => -1,
     'tax_query' => array(
         array(
             'taxonomy' => 'food_type', 

@@ -10972,8 +10972,6 @@
       @media (max-width: 767.98px) {
         .acf-block-preview .hero-about__text-content h1, .acf-block-preview .hero-about__text-content .h1 {
           margin-bottom: 16px; } }
-    .acf-block-preview .hero-about__text-content h1, .acf-block-preview .hero-about__text-content .h1, .acf-block-preview .hero-about__text-content h2, .acf-block-preview .hero-about__text-content .h2, .acf-block-preview .hero-about__text-content p {
-      text-shadow: #00000057 1px 0 10px; }
   .acf-block-preview .hero-about__bg {
     pointer-events: none; }
     .acf-block-preview .hero-about__bg .image-wrapper {

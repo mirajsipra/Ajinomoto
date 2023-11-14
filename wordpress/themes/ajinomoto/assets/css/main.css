@@ -11332,11 +11332,6 @@ section.blog {
       @media (max-width: 767.98px) {
         .hero-about__text-content h1, .hero-about__text-content .h1 {
           margin-bottom: 16px; } }
-    .hero-about__text-content h1, .hero-about__text-content .h1,
-    .hero-about__text-content h2,
-    .hero-about__text-content .h2,
-    .hero-about__text-content p {
-      text-shadow: #00000057 1px 0 10px; }
   .hero-about__bg {
     pointer-events: none; }
     .hero-about__bg .image-wrapper {

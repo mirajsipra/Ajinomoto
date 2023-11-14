@@ -3,12 +3,12 @@ extract($args['content']);
 
 $post_id = get_the_ID();
 $product_type = 'product_type'; 
-$product_brand = 'product_brand'; 
+
 
 $product_type_terms = get_the_terms($post_id, $product_type); 
-$product_brand_terms = get_the_terms($post_id, $product_brand);
 
-if (empty($product_brand_terms) && empty($product_type_terms)) {
+
+if (empty($product_type_terms)) {
   return;
 }
 
@@ -23,11 +23,7 @@ $related_args = [
       'field' => 'id', 
       'terms' => wp_list_pluck($product_type_terms, 'term_id'), 
     ],
-    [
-      'taxonomy' => $product_brand,
-      'field' => 'id',
-      'terms' => wp_list_pluck($product_brand_terms, 'term_id'), 
-    ],
+    
   ],
 ];
 
