@@ -16,7 +16,7 @@
     <div class="row">
       
         <?php
-        echo '<div class="col-xl-9 col-12"><div class="row">';
+        echo '<div class="col-xl-9 col-12"><div class="row site-footer--links-row">';
           if ( $logo = get_field('footer_logo', 'option')){
             echo '<div class="col col-12"><div class="site-footer__logo mb-4 pb-3 mb-xl-0 pb-xl-0"><a href="' . get_site_url() . '">';
             echo wp_get_attachment_image($logo, 'full', false, ['class'=> 'full']);
@@ -35,7 +35,12 @@
               echo '<div class="site-footer__links">';
 
               if ($menu_object) {
-                echo '<h6>' . esc_html($menu_object->name) . '</h6>';
+                if($menu_object->name === 'Food Service'){
+
+                }else {
+                  
+                  echo '<h6>' . esc_html($menu_object->name) . '</h6>';
+                }
                 echo '<ul class="list-reset">';
                 $menu_items = wp_get_nav_menu_items($menu_object->term_id);
                 foreach ($menu_items as $menu_item) {
@@ -46,7 +51,7 @@
 
               $about_info = get_field('about_us_description', 'option');
               if ($location === 'about' && $about_info) {
-                echo '<p>' . $about_info . '</p>';
+                echo '<a class="north-america" href="https://www.ajinomotofoods.com/">' . $about_info . '</a>';
               }
               echo '</div>';
               echo '</div>';
