@@ -36,7 +36,7 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
         }
         
         // Pattern Image
-        if ($counter > 1 && $left_image = get_field('image_left')) {
+        if ($left_image = get_field('image_left')) {
           echo '<div class="faq__pattern--left">';
           echo wp_get_attachment_image($left_image, 'full', false, ['class' => 'full']);
           echo '</div>';

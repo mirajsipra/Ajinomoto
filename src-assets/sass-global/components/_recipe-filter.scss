@@ -68,6 +68,11 @@
     }
 
     p {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+
       @include media-breakpoint-down(lg) {
         font-size: 20px;
         line-height: 26px;

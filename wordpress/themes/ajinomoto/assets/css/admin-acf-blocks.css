@@ -56,7 +56,7 @@
   font-display: swap; }
 
 @font-face {
-  font-family: 'Retail Demo';
+  font-family: 'Retail';
   src: url("../fonts/RetailDemo-Bold.eot");
   src: url("../fonts/RetailDemo-Bold.eot?#iefix") format("embedded-opentype"), url("../fonts/RetailDemo-Bold.woff2") format("woff2"), url("../fonts/RetailDemo-Bold.woff") format("woff"), url("../fonts/RetailDemo-Bold.ttf") format("truetype"), url("../fonts/RetailDemo-Bold.svg#RetailDemo-Bold") format("svg");
   font-weight: bold;
@@ -64,7 +64,7 @@
   font-display: swap; }
 
 @font-face {
-  font-family: 'Retail Demo';
+  font-family: 'Retail';
   src: url("../fonts/RetailDemo-Semibold.eot");
   src: url("../fonts/RetailDemo-Semibold.eot?#iefix") format("embedded-opentype"), url("../fonts/RetailDemo-Semibold.woff2") format("woff2"), url("../fonts/RetailDemo-Semibold.woff") format("woff"), url("../fonts/RetailDemo-Semibold.ttf") format("truetype"), url("../fonts/RetailDemo-Semibold.svg#RetailDemo-Semibold") format("svg");
   font-weight: 600;
@@ -72,9 +72,17 @@
   font-display: swap; }
 
 @font-face {
-  font-family: 'Retail Demo';
-  src: url("../fonts/RetailDemo-Medium.eot");
-  src: url("../fonts/RetailDemo-Medium.eot?#iefix") format("embedded-opentype"), url("../fonts/RetailDemo-Medium.woff2") format("woff2"), url("../fonts/RetailDemo-Medium.woff") format("woff"), url("../fonts/RetailDemo-Medium.ttf") format("truetype"), url("../fonts/RetailDemo-Medium.svg#RetailDemo-Medium") format("svg");
+  font-family: 'Retail';
+  src: url("../fonts/Retail-MediumItalic.eot");
+  src: url("../fonts/Retail-MediumItalic.eot?#iefix") format("embedded-opentype"), url("../fonts/Retail-MediumItalic.woff2") format("woff2"), url("../fonts/Retail-MediumItalic.woff") format("woff"), url("../fonts/Retail-MediumItalic.ttf") format("truetype"), url("../fonts/Retail-MediumItalic.svg#Retail-MediumItalic") format("svg");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap; }
+
+@font-face {
+  font-family: 'Retail';
+  src: url("../fonts/Retail-Medium.eot");
+  src: url("../fonts/Retail-Medium.eot?#iefix") format("embedded-opentype"), url("../fonts/Retail-Medium.woff2") format("woff2"), url("../fonts/Retail-Medium.woff") format("woff"), url("../fonts/Retail-Medium.ttf") format("truetype"), url("../fonts/Retail-Medium.svg#Retail-Medium") format("svg");
   font-weight: 500;
   font-style: normal;
   font-display: swap; }
@@ -8699,7 +8707,7 @@
   width: 100%;
   max-width: 855px; }
   .acf-block-preview .title-block h1, .acf-block-preview .title-block .h1, .acf-block-preview .title-block h2, .acf-block-preview .title-block .h2, .acf-block-preview .title-block h3, .acf-block-preview .title-block .h3, .acf-block-preview .title-block h4, .acf-block-preview .title-block .h4, .acf-block-preview .title-block h5, .acf-block-preview .title-block .h5, .acf-block-preview .title-block h6, .acf-block-preview .title-block .h6 {
-    font-family: "Retail Demo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
+    font-family: "Retail", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 .acf-block-preview .main-title {
   padding: 175px 0 46px; }
@@ -8777,7 +8785,7 @@
   font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 .acf-block-preview .font-retail {
-  font-family: "Retail Demo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
+  font-family: "Retail", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 .acf-block-preview .font-myriadpro {
   font-family: "Myriad Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
@@ -8790,7 +8798,7 @@
 
 .acf-block-preview h1, .acf-block-preview .h1, .acf-block-preview .h1, .acf-block-preview h2, .acf-block-preview .h2, .acf-block-preview .h2, .acf-block-preview h3, .acf-block-preview .h3, .acf-block-preview .h3, .acf-block-preview h4, .acf-block-preview .h4, .acf-block-preview .h4, .acf-block-preview h5, .acf-block-preview .h5, .acf-block-preview .h5, .acf-block-preview h6, .acf-block-preview .h6, .acf-block-preview .h6 {
   margin: 0;
-  font-family: "Retail Demo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
+  font-family: "Retail", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 .acf-block-preview h1, .acf-block-preview .h1, .acf-block-preview .h1 {
   font-size: 80px;
@@ -10500,7 +10508,7 @@
           max-width: 848px; }
     .acf-block-preview .faq-accordion__blocks--inner .faq__pattern--left {
       position: absolute;
-      top: 9%;
+      top: 22%;
       left: -14%;
       width: 100%;
       max-width: 50%;
@@ -11055,7 +11063,7 @@
 .acf-block-preview .hero-inner-page {
   background-color: #C92828;
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
   padding: 130px 0; }
   @media (min-width: 1400px) {
     .acf-block-preview .hero-inner-page {
@@ -12775,11 +12783,17 @@
       box-shadow: none; }
   @media (max-width: 991.98px) {
     .acf-block-preview .recipe-filter .filter-category-title {
-      margin-bottom: 24px; }
-    .acf-block-preview .recipe-filter .filter-category-title p {
-      font-size: 20px;
-      line-height: 26px;
-      color: #000; } }
+      margin-bottom: 24px; } }
+  .acf-block-preview .recipe-filter .filter-category-title p {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none; }
+    @media (max-width: 991.98px) {
+      .acf-block-preview .recipe-filter .filter-category-title p {
+        font-size: 20px;
+        line-height: 26px;
+        color: #000; } }
   .acf-block-preview .recipe-filter .filter-collapse {
     position: absolute;
     left: 0;
