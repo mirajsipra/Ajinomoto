@@ -69,9 +69,10 @@
       }
     }
 
-    p {
+    .north-america {
       margin-top: 68px;
       @extend .font-bold;
+      display: table;
     }
   }
 
@@ -236,6 +237,20 @@
             &::after {
               content: '|';
               line-height: 1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &--links-row{
+    .col{
+      &:nth-last-child(2){
+        ul{
+          li{
+            a{
+              font-weight: bold;
             }
           }
         }
