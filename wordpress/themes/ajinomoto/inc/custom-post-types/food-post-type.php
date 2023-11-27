@@ -30,7 +30,7 @@ function food_post_type()
     'hierarchical' => true,
     'has_archive' => true,
     'rewrite' => [
-      'slug' => 'food',
+      'slug' => 'food-service',
       'with_front' => true,
     ],
     'menu_position' => null,

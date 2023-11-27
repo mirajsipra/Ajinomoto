@@ -1,7 +1,7 @@
 .hero-inner-page {
   background-color: $red;
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
   padding: 130px 0;
 
   @include media-breakpoint-up(xxl) {

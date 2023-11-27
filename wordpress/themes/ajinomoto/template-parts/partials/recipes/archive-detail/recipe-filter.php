@@ -26,7 +26,7 @@
         
           <div class="col-lg-3">
             <div class="filter-category-title d-none d-lg-block d-none">
-              <p class="copy-md">
+              <p class="copy-md" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse" aria-expanded="false" aria-controls="filterCollapse">
               <?php echo esc_attr($taxonomy_label); ?>
               </p>
             </div>

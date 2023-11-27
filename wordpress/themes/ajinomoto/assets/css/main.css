@@ -56,7 +56,7 @@
   font-display: swap; }
 
 @font-face {
-  font-family: 'Retail Demo';
+  font-family: 'Retail';
   src: url("../fonts/RetailDemo-Bold.eot");
   src: url("../fonts/RetailDemo-Bold.eot?#iefix") format("embedded-opentype"), url("../fonts/RetailDemo-Bold.woff2") format("woff2"), url("../fonts/RetailDemo-Bold.woff") format("woff"), url("../fonts/RetailDemo-Bold.ttf") format("truetype"), url("../fonts/RetailDemo-Bold.svg#RetailDemo-Bold") format("svg");
   font-weight: bold;
@@ -64,7 +64,7 @@
   font-display: swap; }
 
 @font-face {
-  font-family: 'Retail Demo';
+  font-family: 'Retail';
   src: url("../fonts/RetailDemo-Semibold.eot");
   src: url("../fonts/RetailDemo-Semibold.eot?#iefix") format("embedded-opentype"), url("../fonts/RetailDemo-Semibold.woff2") format("woff2"), url("../fonts/RetailDemo-Semibold.woff") format("woff"), url("../fonts/RetailDemo-Semibold.ttf") format("truetype"), url("../fonts/RetailDemo-Semibold.svg#RetailDemo-Semibold") format("svg");
   font-weight: 600;
@@ -72,9 +72,17 @@
   font-display: swap; }
 
 @font-face {
-  font-family: 'Retail Demo';
-  src: url("../fonts/RetailDemo-Medium.eot");
-  src: url("../fonts/RetailDemo-Medium.eot?#iefix") format("embedded-opentype"), url("../fonts/RetailDemo-Medium.woff2") format("woff2"), url("../fonts/RetailDemo-Medium.woff") format("woff"), url("../fonts/RetailDemo-Medium.ttf") format("truetype"), url("../fonts/RetailDemo-Medium.svg#RetailDemo-Medium") format("svg");
+  font-family: 'Retail';
+  src: url("../fonts/Retail-MediumItalic.eot");
+  src: url("../fonts/Retail-MediumItalic.eot?#iefix") format("embedded-opentype"), url("../fonts/Retail-MediumItalic.woff2") format("woff2"), url("../fonts/Retail-MediumItalic.woff") format("woff"), url("../fonts/Retail-MediumItalic.ttf") format("truetype"), url("../fonts/Retail-MediumItalic.svg#Retail-MediumItalic") format("svg");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap; }
+
+@font-face {
+  font-family: 'Retail';
+  src: url("../fonts/Retail-Medium.eot");
+  src: url("../fonts/Retail-Medium.eot?#iefix") format("embedded-opentype"), url("../fonts/Retail-Medium.woff2") format("woff2"), url("../fonts/Retail-Medium.woff") format("woff"), url("../fonts/Retail-Medium.ttf") format("truetype"), url("../fonts/Retail-Medium.svg#Retail-Medium") format("svg");
   font-weight: 500;
   font-style: normal;
   font-display: swap; }
@@ -9014,7 +9022,7 @@ img {
   .title-block .h5,
   .title-block h6,
   .title-block .h6 {
-    font-family: "Retail Demo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
+    font-family: "Retail", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 .main-title {
   padding: 175px 0 46px; }
@@ -9092,7 +9100,7 @@ img {
   font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 .font-retail {
-  font-family: "Retail Demo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
+  font-family: "Retail", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 .font-myriadpro {
   font-family: "Myriad Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
@@ -9114,7 +9122,7 @@ h1, .h1,
 .h5, h6, .h6,
 .h6 {
   margin: 0;
-  font-family: "Retail Demo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
+  font-family: "Retail", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", serif, sans-serif; }
 
 h1, .h1,
 .h1 {
@@ -10858,7 +10866,7 @@ section.blog {
           max-width: 848px; }
     .faq-accordion__blocks--inner .faq__pattern--left {
       position: absolute;
-      top: 9%;
+      top: 22%;
       left: -14%;
       width: 100%;
       max-width: 50%;
@@ -11442,7 +11450,7 @@ section.blog {
 .hero-inner-page {
   background-color: #C92828;
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
   padding: 130px 0; }
   @media (min-width: 1400px) {
     .hero-inner-page {
@@ -13278,11 +13286,17 @@ section.blog {
       box-shadow: none; }
   @media (max-width: 991.98px) {
     .recipe-filter .filter-category-title {
-      margin-bottom: 24px; }
-    .recipe-filter .filter-category-title p {
-      font-size: 20px;
-      line-height: 26px;
-      color: #000; } }
+      margin-bottom: 24px; } }
+  .recipe-filter .filter-category-title p {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none; }
+    @media (max-width: 991.98px) {
+      .recipe-filter .filter-category-title p {
+        font-size: 20px;
+        line-height: 26px;
+        color: #000; } }
   .recipe-filter .filter-collapse {
     position: absolute;
     left: 0;
