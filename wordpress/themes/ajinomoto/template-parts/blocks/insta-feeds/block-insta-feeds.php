@@ -20,21 +20,9 @@ if (!$block_disabled && empty($block['data']['block_preview_img'])):
     }
 
      // Gallery
-     $gallery = get_field('gallery');
-     if (!empty($gallery)) {
-         echo '<div class="insta-feed__swiper"><div class="swiper-init swiper"><div class="swiper-wrapper">';
-         foreach ($gallery as $image) {
-           echo '<div class="swiper-slide"><div class="insta-feed__image"><div class="image-ratio image-ratio--square">';
-           echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
-          echo '</div></div></div>';
-         }
-         foreach ($gallery as $image) {
-            echo '<div class="swiper-slide"><div class="insta-feed__image"><div class="image-ratio image-ratio--square">';
-            echo wp_get_attachment_image($image, 'full', false, ['class' => 'full']);
-           echo '</div></div></div>';
-          }
-         echo '</div></div></div>';
-     }
+     $feed_shortcode = get_field('feed_shortcode');
+     echo do_shortcode($feed_shortcode);
+    
     ?>
     
 </section>

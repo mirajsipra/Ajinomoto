@@ -23,11 +23,11 @@
             "append": ""
         },
         {
-            "key": "field_652d5a34742bf",
-            "label": "Gallery",
-            "name": "gallery",
+            "key": "field_656ddec649c4f",
+            "label": "Feed Shortcode",
+            "name": "feed_shortcode",
             "aria-label": "",
-            "type": "gallery",
+            "type": "text",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -36,19 +36,11 @@
                 "class": "",
                 "id": ""
             },
-            "return_format": "id",
-            "library": "all",
-            "min": "",
-            "max": "",
-            "min_width": "",
-            "min_height": "",
-            "min_size": "",
-            "max_width": "",
-            "max_height": "",
-            "max_size": "",
-            "mime_types": "",
-            "insert": "append",
-            "preview_size": "medium"
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -69,5 +61,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1697471051
+    "modified": 1701699279
 }
