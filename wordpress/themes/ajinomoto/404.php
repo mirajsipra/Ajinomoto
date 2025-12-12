@@ -9,11 +9,12 @@
 
 get_header(); ?>
 
-<div id="primary" class="l-wrap">
-	<main id="main" class="site-main py-8 sm:py-12 lg:py-35">
-        <div class="section-404">
-            <div class="container">
-                <div class="bg-white">
+
+
+    <section class="news-articles generic-content-block">
+  <div class="container">
+    <div class="news-articles__wrapper bg-white">
+
                     <div class="max-w-max mx-auto">
                         <main class="sm:flex">
                         <p class="h4 my-0 c-title c-title--large text-brand -mb-2 sm:mb-0">404</p>
@@ -40,9 +41,7 @@ get_header(); ?>
                     </div>
                 </div>
             </div>
-        </div>
-	</main><!-- #main -->
-</div><!-- #primary -->
+    </section>
 
 <?php
 get_footer();

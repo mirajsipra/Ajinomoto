@@ -8769,7 +8769,7 @@
 .acf-block-preview .font-demi {
   font-weight: 600; }
 
-.acf-block-preview .font-bold, .acf-block-preview .btn, .acf-block-preview .site-footer h6, .acf-block-preview .site-footer .h6, .acf-block-preview .site-footer__links p, .acf-block-preview .blog-card__meta span, .acf-block-preview .collection-card__inner .badge, .acf-block-preview .filters-tab .nav-tabs .nav-item .nav-link, .acf-block-preview .our-brands__block--inner h4, .acf-block-preview .our-brands__block--inner .h4, .acf-block-preview .recipe-card__inner .recipe-meta h4, .acf-block-preview .recipe-card__inner .recipe-meta .h4 {
+.acf-block-preview .font-bold, .acf-block-preview .btn, .acf-block-preview .site-footer h6, .acf-block-preview .site-footer .h6, .acf-block-preview .site-footer__links .north-america, .acf-block-preview .blog-card__meta span, .acf-block-preview .collection-card__inner .badge, .acf-block-preview .filters-tab .nav-tabs .nav-item .nav-link, .acf-block-preview .our-brands__block--inner h4, .acf-block-preview .our-brands__block--inner .h4, .acf-block-preview .recipe-card__inner .recipe-meta h4, .acf-block-preview .recipe-card__inner .recipe-meta .h4 {
   font-weight: 700; }
 
 .acf-block-preview .text-uppercase, .acf-block-preview .breadcrumb-wrapper .breadcrumb .breadcrumb-item, .acf-block-preview .site-footer .h6-lg, .acf-block-preview .site-footer .recipe-card__inner .recipe-meta h6, .acf-block-preview .recipe-card__inner .recipe-meta .site-footer h6, .acf-block-preview .site-footer .recipe-card__inner .recipe-meta .h6, .acf-block-preview .recipe-card__inner .recipe-meta .site-footer .h6 {
@@ -9208,8 +9208,9 @@
     @media (max-width: 991.98px) {
       .acf-block-preview .site-footer__links ul li a {
         font-size: 15px; } }
-  .acf-block-preview .site-footer__links p {
-    margin-top: 68px; }
+  .acf-block-preview .site-footer__links .north-america {
+    margin-top: 68px;
+    display: table; }
   @media (max-width: 1199.98px) {
     .acf-block-preview .site-footer__newsletter {
       width: 100%;
@@ -9326,6 +9327,8 @@
       .acf-block-preview .site-footer__bottom .policy-links ul li:not(:last-child)::after {
         content: '|';
         line-height: 1; }
+  .acf-block-preview .site-footer--links-row .col:nth-last-child(2) ul li a {
+    font-weight: bold; }
 
 .acf-block-preview .section-404 {
   padding: 80px 0;

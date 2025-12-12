@@ -30,9 +30,7 @@
             ?>
           
           <div class="product-title mt-lg-3">
-            <h1 class="font-retail">
-              <?php the_title(); ?>
-            </h1>
+          <h1 class="font-retail"><?php echo get_field('title_override') ?: get_the_title(); ?> </h1>
           </div>
 
         </div>
@@ -116,9 +114,7 @@
             }
             ?>
           <div class="product-title d-none d-lg-block">
-            <h1 class="font-retail">
-              <?php the_title(); ?>
-            </h1>
+            <h1 class="font-retail"><?php echo get_field('title_override') ?: get_the_title(); ?> </h1>
           </div>
           <?php
           // Product Size

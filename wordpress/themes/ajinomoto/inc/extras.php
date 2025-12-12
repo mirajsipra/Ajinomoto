@@ -47,3 +47,4 @@ function add_transparent_header_class_to_body() {
     }
   }
  add_action('current_screen', 'disable_gutenberg_for_post_type');
+
