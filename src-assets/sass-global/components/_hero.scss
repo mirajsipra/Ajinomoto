@@ -6,6 +6,11 @@
   align-items: flex-end;
   padding: 250px 0 110px;
 
+  @include media-breakpoint-down(md) {
+    padding: 224px 0 80px;
+    min-height: auto;
+  }
+
   .hero-bg-swiper {
     position: absolute;
     width: 100%;
@@ -28,8 +33,19 @@
       width: 100%;
       max-width: 705px;
 
+      h1,
+      h2,
+      p {
+        text-shadow: #000000 1px 0 10px;
+      }
+
+      h1,
       h2 {
-        margin-bottom: 42px;
+        margin-bottom: 35px;
+
+        @include media-breakpoint-down(md) {
+          margin-bottom: 24px;
+        }
       }
 
       p {
@@ -39,6 +55,10 @@
 
       .btn-wrapper {
         margin-top: 40px;
+
+        @include media-breakpoint-down(md) {
+          margin-top: 32px;
+        }
       }
     }
 

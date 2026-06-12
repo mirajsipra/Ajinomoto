@@ -1,5 +1,5 @@
 .insta-feed {
-  padding: 152px 0 62px;
+  padding: 160px 0 62px;
 
   @include media-breakpoint-down(lg) {
     padding: 96px 0 64px;
@@ -10,20 +10,58 @@
 
     h2 {
       color: $red_secondary;
-      margin-bottom: 42px;
+      margin-bottom: 51px;
 
       @include media-breakpoint-down(lg) {
         word-break: break-all;
         margin-bottom: 24px;
       }
+
+      @include media-breakpoint-down(md) {
+        a {
+          font-size: 20px;
+          line-height: 1.4;
+          display: block;
+          width: fit-content;
+          margin-top: 8px;
+        }
+      }
     }
   }
 
   &__swiper {
+
+    @include media-breakpoint-down(md) {
+      padding: 0 20px;
+    }
+
+    .swiper-wrapper {
+      @include media-breakpoint-down(md) {
+        transform: none !important;
+        flex-wrap: wrap;
+        row-gap: 18px;
+        column-gap: 18px;
+      }
+    }
+
     .swiper-slide {
       width: 100%;
       max-width: 262px;
       margin-right: 20px;
+
+      @include media-breakpoint-down(md) {
+        max-width: 200px;
+        margin-right: 0;
+        width: calc(50% - 9px);
+        display: none;
+
+        &:first-child,
+        &:nth-child(2),
+        &:nth-child(3),
+        &:nth-child(4) {
+          display: block;
+        }
+      }
     }
   }
 }

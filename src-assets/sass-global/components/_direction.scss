@@ -1,47 +1,97 @@
 .direction {
-    padding: 127px 0 102px;
+  padding: 127px 0 102px;
 
-    &__content {
-        .content-block {
-            padding-top: 55px;
+  @include media-breakpoint-down(lg) {
+    padding: 56px 0 64px;
+  }
 
-            ul {
-                padding-left: 0;
+  .title-block {
+    padding-right: 20px;
 
-                li {
-                    @include not-last {
-                        margin-bottom: 45px;
-                    }
-                }
-            }
-        }
-
-        .video-block {
-
-            .video-wrapper {
-                position: relative;
-                width: 100%;
-                max-width: 1140px;
-                margin: 0 auto;
-
-                .image-ratio {
-                    padding-top: 57.3%;
-                }
-
-                .about-video-cta {
-                    position: absolute;
-                    top: 50%;
-                    left: 50%;
-                    transform: translate(-50%, -50%);
-                    cursor: pointer;
-                    outline: none !important;
-                    box-shadow: none !important;
-
-                    &--pause {
-                        display: none;
-                    }
-                }
-            }
-        }
+    @include media-breakpoint-down(lg) {
+        padding-right: 0;
     }
+  }
+
+  &__content {
+    .content-block {
+      padding-top: 55px;
+
+      @include media-breakpoint-down(lg) {
+        padding-top: 32px;
+      }
+
+      ul {
+        padding-left: 0;
+
+        li {
+          @include not-last {
+            margin-bottom: 45px;
+
+            @include media-breakpoint-down(lg) {
+              margin-bottom: 30px;
+            }
+
+            @include media-breakpoint-down(md) {
+              margin-bottom: 18px;
+            }
+          }
+        }
+      }
+    }
+
+    .video-block {
+      @include media-breakpoint-down(lg) {
+        margin-top: 40px;
+      }
+
+      .video-wrapper {
+        position: relative;
+
+        .image-ratio {
+          padding-top: 56%;
+        }
+
+        &:hover {
+          .direction-video-cta {
+            opacity: 1 !important;
+            visibility: visible !important;
+          }
+        }
+
+        .direction-video-cta {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          cursor: pointer;
+          width: 100%;
+          max-width: 129px;
+
+          @include media-breakpoint-down(md) {
+            max-width: 80px;
+          }
+
+          &.active {
+            opacity: 0;
+            visibility: hidden;
+          }
+
+          svg {
+            position: absolute;
+            top: 50%;
+            left: calc(50%);
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: auto;
+            display: none;
+
+            &.show {
+              display: block;
+            }
+          }
+        }
+      }
+    }
+  }
 }

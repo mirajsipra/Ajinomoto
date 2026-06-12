@@ -2,7 +2,7 @@
   position: relative;
   z-index: 1;
   font-size: 16px;
-  padding: 83px 0 44px;
+  padding: 83px 0;
 
   @include media-breakpoint-down(lg) {
     padding: 40px 0 48px;
@@ -10,7 +10,17 @@
   }
 
   &__logo {
-    @include media-breakpoint-down(md) {
+
+    // img {
+    //   width: 100%;
+    //   height: auto;
+    // }
+
+    img {
+      height: auto;
+    }
+
+    @include media-breakpoint-down(xl) {
       width: 100%;
       max-width: 140px;
     }
@@ -20,6 +30,7 @@
     margin-bottom: 24px;
     @extend .font-bold;
     @extend .text-capitalize;
+    font-family: $body_font;
 
     @include media-breakpoint-down(lg) {
       margin-bottom: 16px;
@@ -39,7 +50,7 @@
     ul {
       li {
         @include not-last {
-          margin-bottom: 20px;
+          margin-bottom: 14px;
 
           @include media-breakpoint-down(lg) {
             margin-bottom: 16px;
@@ -58,9 +69,10 @@
       }
     }
 
-    p {
+    .north-america {
       margin-top: 68px;
       @extend .font-bold;
+      display: table;
     }
   }
 
@@ -98,6 +110,11 @@
       }
 
       .input-group {
+        &>p {
+          @extend .input-group;
+          flex-wrap: nowrap;
+        }
+
         .form-control {
           padding: 14px 24px;
           font-size: 20px;
@@ -109,7 +126,7 @@
           border-right: none;
           border-radius: 0;
           height: 63px;
-          border-radius: 15px;
+          border-radius: 15px 0 0 15px;
 
           @include media-breakpoint-down(md) {
             height: 48px;
@@ -118,10 +135,14 @@
 
           @include placeholder {
             color: $red;
+
+            @include media-breakpoint-down(lg) {
+              color: $charcoal;
+            }
           }
 
           &:focus {
-            box-shadow: none;
+            box-shadow: none; 
             outline: none;
           }
         }
@@ -135,6 +156,9 @@
           border-left: none;
           border-radius: 15px;
           padding: 14px 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
 
           @include media-breakpoint-down(md) {
             height: 48px;
@@ -213,6 +237,20 @@
             &::after {
               content: '|';
               line-height: 1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &--links-row{
+    .col{
+      &:nth-last-child(2){
+        ul{
+          li{
+            a{
+              font-weight: bold;
             }
           }
         }

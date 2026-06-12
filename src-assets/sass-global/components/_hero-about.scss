@@ -1,0 +1,71 @@
+.hero-about {
+  position: relative;
+  padding: 124px 0 162px;
+  background: $yellow;
+  color: $dim_black;
+
+  @include media-breakpoint-down(md) {
+    padding: 64px 0 211px;
+  }
+
+  &__text-content {
+    width: 100%;
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+
+    h1 {
+      margin-bottom: 70px;
+      color: inherit;
+
+
+      @include media-breakpoint-down(xxl) {
+        margin-bottom: 42px;
+      }
+
+      @include media-breakpoint-down(lg) {
+        margin-bottom: 32px;
+      }
+
+      @include media-breakpoint-down(md) {
+        margin-bottom: 16px;
+      }
+    }
+
+    // h1,
+    // h2,
+    // p {
+    //   text-shadow: #00000057 1px 0 10px;
+    // }
+  }
+
+  &__bg {
+    pointer-events: none;
+
+    .image-wrapper {
+      width: 63%;
+      position: absolute;
+      bottom: -40.4%;
+      right: 0;
+      z-index: 1;
+      max-width: 1190px;
+
+      @include desktop-lg {
+        bottom: -31.4%;
+      }
+
+      @include media-breakpoint-down(xxl) {
+        bottom: -29.4%;
+      }
+
+      @include media-breakpoint-down(md) {
+        max-width: 100%;
+        bottom: -26%;
+      }
+
+      .image-ratio {
+        padding-top: 72.7%;
+      }
+    }
+  }
+}

@@ -1,25 +1,227 @@
 .brand-detail {
-    padding: 205px 0 90px;
-    overflow: hidden;
+  position: relative;
+  padding: 205px 0;
+  overflow-x: clip;
 
-    .left-image {
-        margin-left: -210px;
+  @include media-breakpoint-down(xxl) {
+    padding: 150px 0;
+  }
+
+  @include media-breakpoint-down(md) {
+    padding: 64px 0;
+  }
+
+  .left-image {
+    margin-left: -210px;
+  }
+
+  &__text-content {
+    width: 100%;
+    max-width: 590px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+
+    h6 {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.33;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      @extend .font-helvetica;
+      color: inherit;
+      letter-spacing: 2.85px;
+
+      @include media-breakpoint-down(md) {
+        font-size: 13px;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+        letter-spacing: 1.85px;
+      }
     }
 
-    .content-block {
-        width: 100%;
-        max-width: 590px;
+    h2 {
+      line-height: 1.2;
+    }
 
-        h6 {
-            padding-bottom: 28px;
-        }
+    p {
+      margin-top: 63px;
 
-        p {
-            padding-top: 63px;
-        }
+      @include media-breakpoint-down(lg) {
+        margin-top: 36px;
+      }
+
+      @include media-breakpoint-down(md) {
+        margin-top: 24px;
+      }
     }
 
     .btn-wrapper {
-        margin-top: 58px;
+      margin-top: 58px;
+
+
+      @include media-breakpoint-down(md) {
+        margin-top: 32px;
+      }
     }
+  }
+
+  &__images {
+    pointer-events: none;
+
+    @include media-breakpoint-down(md) {
+      margin-top: 40px;
+    }
+
+    &--1 {
+      width: 100%;
+      max-width: 41%;
+      position: absolute;
+      top: 4%;
+      left: -11%;
+
+      @include desktop-lg {
+        max-width: 34%;
+      }
+
+      @include media-breakpoint-down(lg) {
+        max-width: 25%;
+      }
+
+      img {
+        object-fit: contain;
+      }
+    }
+
+    &--2 {
+      width: 100%;
+      max-width: 29.83%;
+      position: absolute;
+      bottom: 12%;
+      right: 4%;
+
+      @include desktop-lg {
+        max-width: 25%;
+      }
+
+      @include media-breakpoint-down(lg) {
+        max-width: 20%;
+      }
+
+      @include media-breakpoint-down(md) {
+        position: relative;
+        bottom: unset;
+        right: unset;
+        max-width: 100%;
+      }
+
+      .image-ratio {
+        padding-top: 125%;
+
+        img {
+          object-fit: contain;
+        }
+      }
+    }
+
+    &--3 {
+      .image-ratio {
+        img {
+          object-fit: contain;
+        }
+      }
+    }
+  }
 }
+
+.brand-detail--1 {
+  .brand-detail {
+    &__images {
+      &--2 {
+        bottom: 12%;
+        right: 1%;
+
+        @include media-breakpoint-down(md) {
+          position: relative;
+          bottom: unset;
+          right: unset;
+          max-width: 100%;
+        }
+      }
+
+      &--3 {
+        @include media-breakpoint-down(md) {
+          margin: 0 -22px;
+        }
+      }
+    }
+
+    .page-about-ajinomoto & {
+      @include media-breakpoint-up(xl) {
+        padding-bottom: 40px;
+      }
+
+      @include media-breakpoint-down(xl) {
+        padding-bottom: 10px;
+      }
+    }
+  }
+}
+
+// @include media-breakpoint-up(xxl){
+//     .brand-detail--1 {
+//         .brand-detail {
+//           padding: 385px 0 216px;
+//           overflow: hidden;
+
+//           @include media-breakpoint-down(xxl) {
+//             padding: 150px 0;
+//           }
+
+//           @include media-breakpoint-down(md) {
+//             padding: 64px 0;
+//           }
+
+//           &__images {
+//             &--1 {
+//               max-width: 62%;
+//               top: -7%;
+//               left: -22%;
+//             }
+//             &--2{
+//               max-width: 39.83%;
+//               bottom: 22%;
+//               right: -5%;
+//             }
+//           }
+//         }
+//       }
+
+
+//       .brand-detail--2 {
+//         .brand-detail {
+//           padding: 216px 0 273px;
+//           overflow: hidden;
+
+//           @include media-breakpoint-down(xxl) {
+//             padding: 150px 0;
+//           }
+
+//           @include media-breakpoint-down(md) {
+//             padding: 64px 0;
+//           }
+
+//           &__images {
+//             &--1 {
+//               top: -3%;
+//             }
+
+//             &--2 {
+//               bottom: 22%;
+//               right: 4%;
+//             }
+//           }
+//         }
+//       }
+
+// }

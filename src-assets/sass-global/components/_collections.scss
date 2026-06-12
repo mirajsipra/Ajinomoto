@@ -1,5 +1,5 @@
 .collections {
-  padding-top: 122px;
+  padding-top: 129px;
   padding-bottom: 42px;
   overflow: hidden;
 
@@ -9,7 +9,7 @@
   }
 
   .title-block {
-    margin-bottom: 120px;
+    margin-bottom: 62px;
 
     @include media-breakpoint-down(lg) {
       margin-bottom: 40px;
@@ -23,7 +23,7 @@
 
     .swiper-slide {
       width: 100%;
-      max-width: 430px;
+      max-width: 432px;
       padding-right: 15px;
 
       @include media-breakpoint-down(lg) {
@@ -120,7 +120,27 @@
 
 .collections-all {
   padding-top: 110px;
-  padding-bottom: 175px;
+  padding-bottom: 159px;
+
+  @include media-breakpoint-down(lg) {
+    padding: 75px 0;
+  }
+
+  @include media-breakpoint-down(md) {
+    padding: 56px 0 40px;
+  }
+
+  .page-food-services & {
+    padding-bottom: 110px;
+
+    @include media-breakpoint-down(lg) {
+      padding: 75px 0;
+    }
+
+    @include media-breakpoint-down(md) {
+      padding: 56px 0 40px;
+    }
+  }
 
   &__top-row {
     display: flex;
@@ -131,6 +151,31 @@
       .btn {
         opacity: .5;
         @extend .font-regular;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+
+    .products-count,
+    .filter-close-button {
+      line-height: 1;
+
+      @include media-breakpoint-down(md) {
+
+        p,
+        .btn {
+          font-size: 14px;
+          line-height: 1.428;
+          font-weight: 500;
+          color: $black;
+          opacity: 1;
+        }
+
+        .btn {
+          text-decoration: underline !important;
+        }
       }
     }
   }

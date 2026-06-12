@@ -1,6 +1,12 @@
 .filters-tab {
   position: relative;
-  padding-bottom: 30px;
+  margin-top: 90px;
+  padding-bottom: 55px;
+
+  @include media-breakpoint-down(md) {
+    padding-bottom: 42px;
+    margin-top: 36px;
+  }
 
   &::before {
     content: '';
@@ -10,7 +16,7 @@
     width: 100%;
     display: block;
     background-color: $dim_yellow;
-    height: 50%;
+    height: 45%;
     z-index: -1;
     pointer-events: none;
   }
@@ -18,18 +24,32 @@
   .nav-tabs {
     border: none;
     justify-content: center;
-    margin-bottom: 44px;
+    margin-bottom: 50px;
+
+    @include media-breakpoint-down(md) {
+      margin-bottom: 28px;
+    }
 
     .nav-item {
       margin: 0 54px;
 
+      @include media-breakpoint-down(md) {
+        margin: 0;
+      }
+
       .nav-link {
-        padding: 10px 25px;
+        padding: 10px 25px 13px;
         font-size: 28px;
         line-height: 1;
         border: 1px solid transparent;
         border-radius: 50px;
         @extend .font-bold;
+
+        @include media-breakpoint-down(md) {
+          font-size: 16px;
+          line-height: 1.33;
+          padding: 10px 22px;
+        }
 
         &.active {
           border-color: $red;
@@ -40,30 +60,149 @@
   }
 
   &__content {
+    .filter-blocks {
+      display: flex;
+      align-items: start;
+      flex-wrap: nowrap;
+      justify-content: center;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0 20px;
+
+      @include media-breakpoint-down(xl) {
+        justify-content: start;
+      }
+    }
+
     .filter-block {
       height: 100%;
       width: 100%;
-      max-width: 272px;
-      margin: 0 auto;
+      max-width: 288px;
+      padding-top: 20px;
+
+      @include media-breakpoint-down(md) {
+        &:not(:last-child) {
+          margin-right: 16px;
+        }
+      }
 
       &__inner {
         display: flex;
         flex-direction: column;
+        width: 100%;
+        min-width: 194px;
+        margin: 0 auto;
         height: 100%;
         text-align: center;
+        cursor: pointer;
+
+        @include media-breakpoint-down(md) {
+          max-width: 140px;
+          min-width: 140px;
+        }
 
         .image-wrapper {
+          position: relative;
           width: 100%;
           border-radius: 15px;
-          overflow: hidden;
           width: 100%;
           max-width: 172px;
           margin: 0 auto 27px;
+
+          &::before {
+            content: '';
+            display: block;
+            position: absolute;
+            left: -1px;
+            top: -1px;
+            width: calc(100% + 2px);
+            height: calc(100% + 2px);
+            border-radius: 15px;
+            border: 5px solid transparent;
+            z-index: 2;
+
+            @include media-breakpoint-down(md) {
+              border-width: 4px;
+            }
+          }
+
+          img {
+            border-radius: 15px;
+          }
+
+          @include media-breakpoint-down(md) {
+            margin-bottom: 16px;
+          }
         }
 
         .filter-meta {
           h6 {
             font-size: 21px;
+
+            @include media-breakpoint-down(md) {
+              font-size: 15px;
+              line-height: 1.375;
+              font-weight: 700;
+            }
+          }
+        }
+
+        &:hover {
+            color: $red;
+        }
+      }
+    }
+
+    input:checked+.filter-block {
+      .filter-block__inner {
+        .image-wrapper {
+          border-color: $red;
+
+          &::before {
+            border-color: $red;
+          }
+
+          &:after {
+            content: '';
+            display: block;
+            position: absolute;
+            top: -17px;
+            right: -18px;
+            width: 39px;
+            height: 39px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='39' height='39' viewBox='0 0 39 39'%3E%3Cg id='Group_392' data-name='Group 392' transform='translate(-305 -623)'%3E%3Cg id='Group_256' data-name='Group 256' transform='translate(4 30.404)'%3E%3Ccircle id='Ellipse_5' data-name='Ellipse 5' cx='19.5' cy='19.5' r='19.5' transform='translate(301 592.595)' fill='%23c92828'/%3E%3C/g%3E%3Cpath id='Path_3' data-name='Path 3' d='M-8171.542-10574.632l5.065,5.065,9.134-9.135' transform='translate(8488.942 11216.634)' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 3;
+
+            @include media-breakpoint-down(md) {
+              top: -11px;
+              right: -9px;
+            }
+          }
+        }
+
+        .filter-meta {
+          h6 {
+            color: $red;
+          }
+        }
+      }
+    }
+  }
+
+  .filters-tab--product_brand, .filters-tab--food_brand {
+    .filters-tab__content {
+      .filter-block {
+        .filter-block__inner {
+          .image-wrapper {
+            background: $white;
+            border: 1px solid #D9C39C;
+
+            img {
+              object-fit: contain;
+            }
           }
         }
       }

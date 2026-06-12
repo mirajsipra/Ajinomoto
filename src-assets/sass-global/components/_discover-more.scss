@@ -1,9 +1,17 @@
-.discover-more {
+.discover-more-recipe {
     padding: 125px 0 105px;
     overflow: hidden;
 
+    @include media-breakpoint-down(lg) {
+        padding: 56px 0;
+    }
+
     &__swiper {
-        padding-top: 50px;
+        margin-top: 50px;
+
+        @include media-breakpoint-down(lg) {
+            margin-top: 40px;
+        }
 
         .swiper {
             overflow: visible;
@@ -14,13 +22,35 @@
                         border-radius: 15px;
                         overflow: hidden;
 
+                        @include media-breakpoint-down(md){
+                            border-radius: 10px;
+                        }
+
                         .image-ratio {
                             padding-top: 128%;
                         }
                     }
 
                     .text-wrapper {
-                        padding-top: 26px;
+                        margin-top: 26px;
+
+                        @include media-breakpoint-down(md){
+                            margin-top: 16px;
+                        }
+
+                        h4 {
+                            margin-bottom: 24px;
+                            @include media-breakpoint-down(lg) {
+                                font-size: 16px;
+                                margin-bottom: 2px;
+                            }
+                        }
+                        p {
+                            @include media-breakpoint-down(md) {
+                                font-size: 13px;
+                                line-height: 1.538;
+                            }
+                        }
                     }
                 }
             }
